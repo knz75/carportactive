@@ -38,6 +38,7 @@ CFG = '''        <aside class="cfg" aria-label="Wyposażenie wiaty">
           <label><input type="checkbox" data-opt="shed"><span>Pomieszczenie gospodarcze</span><small>z tyłu wiaty</small></label>
           <label><input type="checkbox" data-opt="garage"><span>Garaż</span><small>ściany z 3 stron, bramy z przodu</small></label>
           <a class="cfg-open" href="/konfigurator/" target="_blank" rel="noopener">Otwórz w osobnym oknie &#8599;</a>
+          <a class="cfg-plot" href="/wiata-na-dzialce/" target="_blank" rel="noopener">Postaw na swojej działce &#8599;</a>
         </aside>'''
 
 VIEWS = '''        <figure class="view">
@@ -62,7 +63,7 @@ def build_app():
     body = f'''<header class="app-bar">
   <a class="island-logo" href="/"><img class="island-icon" src="/favicon.svg" alt="" width="26" height="26">Carport<span>Active</span></a>
   <span class="app-name">Konfigurator wiaty</span>
-  <nav class="app-links"><a class="app-quote" href="/#wycena">Wycena tej wiaty</a><a class="app-back" href="/">Wróć do arkusza</a></nav>
+  <nav class="app-links"><a class="cfg-plot" href="/wiata-na-dzialce/" target="_blank" rel="noopener">Na działce</a><a class="app-quote" href="/#wycena">Wycena tej wiaty</a><a class="app-back" href="/">Wróć do arkusza</a></nav>
 </header>
 <main class="app-sheet">
   <h1 class="visually-hidden">Konfigurator wiaty CarportActive</h1>
@@ -74,6 +75,47 @@ def build_app():
 <script src="{ver("/js/arkusz.js")}" defer></script>'''
     return page("Konfigurator wiaty | CarportActive", "Konfigurator stalowej wiaty CarportActive: wymiary, ściany, rynna, pomieszczenie gospodarcze i garaż.",
                 SITE + "/konfigurator/", body, robots="noindex, follow").replace("<body>", '<body class="app">', 1)
+
+def build_plot():
+    """Wiata na działce: ortofotomapa Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry.
+       Bez podawania adresu - użytkownik sam przybliża i szuka domu (opcjonalnie miejscowość albo GPS)."""
+    body = f'''<header class="app-bar">
+  <a class="island-logo" href="/"><img class="island-icon" src="/favicon.svg" alt="" width="26" height="26">Carport<span>Active</span></a>
+  <span class="app-name">Wiata na działce</span>
+  <nav class="app-links"><a href="/konfigurator/">Konfigurator</a><a href="/#wycena">Wycena</a><a href="/">Wróć do arkusza</a></nav>
+</header>
+<div class="plot">
+  <aside class="plot-side">
+    <h1>Wiata na działce</h1>
+    <p>Zdjęcie lotnicze Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry. Przybliż mapę do swojego domu - adresu nie trzeba podawać.</p>
+    <form id="pfind" class="plot-find" role="search"><input id="pq" type="search" placeholder="Miejscowość (opcjonalnie)" autocomplete="off" aria-label="Miejscowość"><button type="submit">Szukaj</button></form>
+    <ul id="pres" class="plot-res"></ul>
+    <button type="button" id="pgps" class="plot-btn plot-ghost">Moja lokalizacja (GPS)</button>
+    <button type="button" id="pput" class="plot-btn">Postaw wiatę na środku mapy</button>
+    <label>Szerokość, m <input type="number" id="pwid" step="0.1" min="3" max="20"></label>
+    <label>Długość, m <input type="number" id="plen" step="0.1" min="3" max="20"></label>
+    <label>Obrót, ° <input type="number" id="pa" step="1"></label>
+    <div class="plot-row"><button type="button" data-r="-90">&#8630; 90°</button><button type="button" data-r="-5">&#8630; 5°</button><button type="button" data-r="5">5° &#8631;</button><button type="button" data-r="90">90° &#8631;</button></div>
+    <label>Krycie dachu <input type="range" id="pop" min="0.2" max="1" step="0.05" value="0.85"></label>
+    <div class="plot-info"><span>Powierzchnia: <b id="i-area">-</b></span><span>Słupy 100 × 100: <b id="i-posts">-</b></span>
+      <span>Przerywana zielona linia - wjazd, biały pas - rynna z tyłu.</span></div>
+    <button type="button" id="pprint" class="plot-btn plot-ghost">Drukuj / zapisz PDF</button>
+    <p class="plot-note">Przeciągnij mapę, kółkiem przybliż. Wiatę przeciągnij, obróć zielonym uchwytem albo kółkiem nad dachem. Zdjęcie lotnicze może być sprzed kilku lat.</p>
+  </aside>
+  <div class="plot-map" id="pmap">
+    <img id="pimg" alt="" draggable="false">
+    <svg id="psvg" aria-hidden="true"><g id="pw"></g><text id="plab" class="pw-lab" text-anchor="middle"></text>
+      <circle id="prot" class="pw-rot" r="9" style="display:none"><title>obróć</title></circle></svg>
+    <div class="plot-zoom"><button type="button" id="pzin" aria-label="Przybliż">+</button><button type="button" id="pzout" aria-label="Oddal">&#8722;</button></div>
+    <div class="plot-scale"><span id="pscale-bar"></span><b id="pscale-txt"></b></div>
+    <div class="plot-north" aria-hidden="true">N</div>
+    <p class="plot-attr">Ortofotomapa &copy; <a href="https://www.geoportal.gov.pl/" target="_blank" rel="noopener">GUGiK, geoportal.gov.pl</a></p>
+  </div>
+</div>
+<script src="{ver("/js/dzialka.js")}" defer></script>'''
+    return page("Wiata na działce - zobacz wiatę w skali na zdjęciu lotniczym | CarportActive",
+                "Postaw wiatę CarportActive w prawdziwej skali na zdjęciu lotniczym swojej działki (Geoportal). Bez podawania adresu.",
+                SITE + "/wiata-na-dzialce/", body, robots="noindex, follow").replace("<body>", '<body class="app">', 1)
 
 def build(robots="index, follow", guides_html=""):
     # --- dokumenty nad arkuszem ---
@@ -192,7 +234,7 @@ def build(robots="index, follow", guides_html=""):
                     "availability": "https://schema.org/MadeToOrder", "url": SITE + "/#wymiary"}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
     body = desk(field, active="konfigurator", home=True, docs=docs, code="CA-01-W6000×6000×2700",
-                strip_items=[("#wycena", "Wycena wiaty"), ("#wymiary", "Specyfikacja i ceny"), ("#jak-kupic", "Jak kupić"), ("#faq", "Pytania i porady"), ("#kontakt", "Kontakt"), ("#ai", "Wizualizacja AI")]) + \
+                strip_items=[("#wycena", "Wycena wiaty"), ("/wiata-na-dzialce/", "Wiata na działce"), ("#wymiary", "Specyfikacja i ceny"), ("#jak-kupic", "Jak kupić"), ("#faq", "Pytania i porady"), ("#kontakt", "Kontakt"), ("#ai", "Wizualizacja AI")]) + \
         '\n<script src="' + ver("/js/arkusz.js") + '" defer></script>'
     return page("CarportActive - Nowoczesne Wiaty Garażowe i Modułowe Carporty Stalowe",
                 "Stalowe wiaty garażowe S235 ocynkowane ogniowo. Modułowa konstrukcja: carport pod fotowoltaikę (Solar Box), moduł sportowy, warsztat, plac zabaw i ogród wertykalny. Sprawdź wizualizację AI!",
@@ -208,3 +250,6 @@ if __name__ == "__main__":
         os.makedirs("static/konfigurator", exist_ok=True)
         open("static/konfigurator/index.html", "w", encoding="utf-8").write(build_app())
         print("ok static/konfigurator/index.html")
+        os.makedirs("static/wiata-na-dzialce", exist_ok=True)
+        open("static/wiata-na-dzialce/index.html", "w", encoding="utf-8").write(build_plot())
+        print("ok static/wiata-na-dzialce/index.html")

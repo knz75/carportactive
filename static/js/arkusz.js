@@ -878,6 +878,7 @@
     var h = enc();
     if (isApp && history.replaceState) history.replaceState(null, '', '#' + h);
     document.querySelectorAll('.cfg-open').forEach(function (a) { a.href = '/konfigurator/#' + h; });
+    document.querySelectorAll('.cfg-plot').forEach(function (a) { a.href = '/wiata-na-dzialce/?w=' + S.w + '&l=' + Lmax(); });   // ta sama wiata na zdjęciu działki
     fillSpec();
   }
 

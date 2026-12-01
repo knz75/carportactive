@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiata na działce - zobacz wiatę w skali na zdjęciu lotniczym | CarportActive</title>
+<meta name="description" content="Postaw wiatę CarportActive w prawdziwej skali na zdjęciu lotniczym swojej działki (Geoportal). Bez podawania adresu.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://carportactive.pl/wiata-na-dzialce/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carportactive.pl/wiata-na-dzialce/">
+<meta property="og:title" content="Wiata na działce - zobacz wiatę w skali na zdjęciu lotniczym | CarportActive">
+<meta property="og:description" content="Postaw wiatę CarportActive w prawdziwej skali na zdjęciu lotniczym swojej działki (Geoportal). Bez podawania adresu.">
+<meta property="og:image" content="https://carportactive.pl/img/solar.jpg">
+<meta property="og:locale" content="pl_PL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.css?v=544477fd">
+<link rel="stylesheet" href="/css/kulman.css?v=7b972b2f">
+
+</head>
+<body class="app">
+<header class="app-bar">
+  <a class="island-logo" href="/"><img class="island-icon" src="/favicon.svg" alt="" width="26" height="26">Carport<span>Active</span></a>
+  <span class="app-name">Wiata na działce</span>
+  <nav class="app-links"><a href="/konfigurator/">Konfigurator</a><a href="/#wycena">Wycena</a><a href="/">Wróć do arkusza</a></nav>
+</header>
+<div class="plot">
+  <aside class="plot-side">
+    <h1>Wiata na działce</h1>
+    <p>Zdjęcie lotnicze Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry. Przybliż mapę do swojego domu - adresu nie trzeba podawać.</p>
+    <form id="pfind" class="plot-find" role="search"><input id="pq" type="search" placeholder="Miejscowość (opcjonalnie)" autocomplete="off" aria-label="Miejscowość"><button type="submit">Szukaj</button></form>
+    <ul id="pres" class="plot-res"></ul>
+    <button type="button" id="pgps" class="plot-btn plot-ghost">Moja lokalizacja (GPS)</button>
+    <button type="button" id="pput" class="plot-btn">Postaw wiatę na środku mapy</button>
+    <label>Szerokość, m <input type="number" id="pwid" step="0.1" min="3" max="20"></label>
+    <label>Długość, m <input type="number" id="plen" step="0.1" min="3" max="20"></label>
+    <label>Obrót, ° <input type="number" id="pa" step="1"></label>
+    <div class="plot-row"><button type="button" data-r="-90">&#8630; 90°</button><button type="button" data-r="-5">&#8630; 5°</button><button type="button" data-r="5">5° &#8631;</button><button type="button" data-r="90">90° &#8631;</button></div>
+    <label>Krycie dachu <input type="range" id="pop" min="0.2" max="1" step="0.05" value="0.85"></label>
+    <div class="plot-info"><span>Powierzchnia: <b id="i-area">-</b></span><span>Słupy 100 × 100: <b id="i-posts">-</b></span>
+      <span>Przerywana zielona linia - wjazd, biały pas - rynna z tyłu.</span></div>
+    <button type="button" id="pprint" class="plot-btn plot-ghost">Drukuj / zapisz PDF</button>
+    <p class="plot-note">Przeciągnij mapę, kółkiem przybliż. Wiatę przeciągnij, obróć zielonym uchwytem albo kółkiem nad dachem. Zdjęcie lotnicze może być sprzed kilku lat.</p>
+  </aside>
+  <div class="plot-map" id="pmap">
+    <img id="pimg" alt="" draggable="false">
+    <svg id="psvg" aria-hidden="true"><g id="pw"></g><text id="plab" class="pw-lab" text-anchor="middle"></text>
+      <circle id="prot" class="pw-rot" r="9" style="display:none"><title>obróć</title></circle></svg>
+    <div class="plot-zoom"><button type="button" id="pzin" aria-label="Przybliż">+</button><button type="button" id="pzout" aria-label="Oddal">&#8722;</button></div>
+    <div class="plot-scale"><span id="pscale-bar"></span><b id="pscale-txt"></b></div>
+    <div class="plot-north" aria-hidden="true">N</div>
+    <p class="plot-attr">Ortofotomapa &copy; <a href="https://www.geoportal.gov.pl/" target="_blank" rel="noopener">GUGiK, geoportal.gov.pl</a></p>
+  </div>
+</div>
+<script src="/js/dzialka.js?v=bf0f4e22" defer></script>
+</body>
+</html>

@@ -317,7 +317,7 @@ def desk(field, active="", strip_items=None, docs="", home=False, code="CarportA
        dokumenty nad arkuszem. Ramka jest taka sama na każdej stronie - to stały punkt odniesienia.
        field = zawartość ramki (siatka .fg z widokami, uwagami i tabliczką)."""
     if strip_items is None:
-        strip_items = [("/#wycena", "Wycena wiaty"), ("/#wymiary", "Specyfikacja i ceny"), ("#kontakt", "Kontakt"), ("/ai/", "Wizualizacja AI")]
+        strip_items = [("/#wycena", "Wycena wiaty"), ("/wiata-na-dzialce/", "Wiata na działce"), ("/#wymiary", "Specyfikacja i ceny"), ("#kontakt", "Kontakt"), ("/ai/", "Wizualizacja AI")]
     return f'''{island(active, home, strip_items)}
 <div class="desk">
   <div class="board">

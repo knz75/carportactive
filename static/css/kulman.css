@@ -812,7 +812,9 @@ body:has(> .desk) { background: #1d2124 radial-gradient(ellipse 90% 60% at 50% 0
 .cfg label:hover { background: #fff; }
 .cfg input { width: 15px; height: 15px; margin: 1px 0 0; accent-color: var(--green); cursor: pointer; }
 .cfg small { grid-column: 2; font-size: 11px; color: #6b7378; font-style: italic; }
-.cfg-open { display: block; padding: 7px 8px; font-size: 12px; color: var(--green); text-decoration: none; }
+.cfg-open, .cfg .cfg-plot { display: block; padding: 7px 8px; font-size: 12px; color: var(--green); text-decoration: none; }
+.cfg .cfg-plot { padding-top: 0; }
+.cfg .cfg-plot:hover { text-decoration: underline; }
 .cfg-open:hover { text-decoration: underline; }
 .dw-wall { fill: #d3d8db; stroke: var(--ink); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
 .dw-wall-far { fill: #e2e4df; stroke: #7d868c; stroke-width: .9px; vector-effect: non-scaling-stroke; }
@@ -830,7 +832,7 @@ body:has(> .desk) { background: #1d2124 radial-gradient(ellipse 90% 60% at 50% 0
 .dw-plus:hover circle { fill: var(--green); }
 .dw-plus:hover .dw-plus-sign, .dw-plus.on .dw-plus-sign { stroke: #fff; }
 .dw-plus.on circle { fill: var(--green); }
-@media print { .cfg-open, .dw-plus { display: none !important; } }
+@media print { .cfg-open, .cfg-plot, .dw-plus { display: none !important; } }
 
 /* ---------- Konfigurator w osobnym oknie (/konfigurator/) ---------- */
 body.app { margin: 0; background: #1c2023; overflow: hidden; }
@@ -897,7 +899,7 @@ html.printing .desk, html.printing .board { padding: 0 !important; margin: 0 !im
 }
 @media print { .iso-hint, .dw-hint, .dw-handle, .dw-car-opt, .cfg small, .g-quote, .cfg-open, .dw-plus { display: none !important; } }
 html.printing .iso-hint, html.printing .dw-hint, html.printing .dw-handle, html.printing .dw-car-opt, html.printing .cfg small,
-html.printing .g-quote, html.printing .cfg-open, html.printing .dw-plus { display: none !important; }
+html.printing .g-quote, html.printing .cfg-open, html.printing .cfg-plot, html.printing .dw-plus { display: none !important; }
 /* druk: obok rysunku kolumna "Wyposażenie" (trzy kolumny), data w tabliczce mieści się w rubryce */
 @media print { .fg-cfg { grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); } .stamp .c5[data-k="date"] { font-size: 1.8mm; letter-spacing: -.02em; } }
 html.printing .fg-cfg { grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); }
