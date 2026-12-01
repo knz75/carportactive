@@ -182,7 +182,7 @@ def build(robots="index, follow", guides_html=""):
       </div>'''
 
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "@id": SITE + "/#organization", "name": "CarportActive", "url": SITE + "/",
+        {"@type": "Organization", "@id": SITE + "/#organization", "name": "CarportActive", "url": SITE + "/", "email": EMAIL,
          "description": "Producent stalowych wiat modułowych i carportów fotowoltaicznych ze stali konstrukcyjnej S235.", "areaServed": "PL"},
         {"@type": "Product", "name": "Modułowa Wiata Garażowa CarportActive S235",
          "description": "Stalowa wiata samochodowa (carport) ocynkowana ogniowo z możliwością rozbudowy o moduł fotowoltaiczny Solar Box, moduł sportowy, warsztat, ogród wertykalny i plac zabaw.",

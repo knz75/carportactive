@@ -274,9 +274,13 @@ def gost_margin(home=False):
 def extra_box(code):
     return f'<div class="g-extra" aria-hidden="true"><span>{e(code)}</span></div>'
 
+EMAIL = "kontakt@carportactive.pl"
+MAIL_LINE = f'<p class="doc-mail">Wolisz e-mail? Napisz: <a href="mailto:{EMAIL}">{EMAIL}</a></p>'
+
 def contact_doc(text="Napisz, jaki rozmiar i moduł Cię interesują. Odezwiemy się w ciągu 24 godzin z propozycją techniczną i wyceną.", placeholder="Wymiary (np. 4x6 m), miejscowość, pytania"):
     inner = f'''<p class="doc-lead">{e(text)}</p>
     <p class="doc-small">Masz zdjęcie podjazdu? <a href="/ai/">Wizualizator AI pokaże wiatę na Twoim podwórku w 3 wariantach.</a></p>
+    {MAIL_LINE}
     {form(MODULE_OPTIONS, placeholder=placeholder, button="Wyślij")}'''
     return doc("kontakt", "Kontakt", inner, "Kontakt")
 
@@ -303,7 +307,7 @@ def island(active="", home=False, doc_items=None):
     <div><h3>Arkusze</h3>{main}</div>
     <div><h3>Dokumenty</h3>{docs}</div>
     <div><h3>Moduły i dodatki</h3>{mods}</div>
-    <p class="island-copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Pruszków, Warszawa i Mazowsze</p>
+    <p class="island-copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Pruszków, Warszawa i Mazowsze - <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </nav>
 </header>'''
 
@@ -599,7 +603,7 @@ def legacy_to_sheet(body, canonical):
         intro = g(r'<p class="sec-intro">(.*?)</p>', c)
         extras = "".join(f'<p class="doc-small">{p}</p>' for p in _re.findall(r'<p style="[^"]*">(.*?)</p>', c, _re.S))
         fm = _re.search(r'(<form.*?</form>\s*<div class="form-ok".*?</div>)', c, _re.S)
-        docs = doc("kontakt", ctitle, f'<p class="doc-lead">{intro}</p>{extras}{fm.group(1) if fm else ""}', "Karta zapytania")
+        docs = doc("kontakt", ctitle, f'<p class="doc-lead">{intro}</p>{extras}{MAIL_LINE}{fm.group(1) if fm else ""}', "Karta zapytania")
     else:
         docs = contact_doc()
     sec = path.strip("/").split("/")[0]
