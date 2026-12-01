@@ -1,50 +1,43 @@
 {
- "tytul": "Wiata na ukosnych podporach - jak to dziala w praktyce",
- "opis_meta": "Zastanawiasz sie, jak dziala wiata na ukosnych podporach? Sprawdz, na czym polega ta konstrukcja, jak dzialaja sily i co wplywa na projekt.",
- "wstep": "Wiata na ukosnych podporach zastepuje tradycyjne pionowe slupy zupelnie innym ukladem przenoszenia ciezaru. Zamiast prostego nacisku w dol, konstrukcja musi poradzic sobie z silami zginajacymi. Pokazujemy, jak dziala takie zadaszenie i na co trzeba zwrocic uwage na wlasnej dzialce.",
+ "tytul": "Wiata na ukośnych podporach - jak to działa i na co uważać",
+ "opis_meta": "Zastanawiasz się, jak działa wiata na ukośnych podporach? Zobacz, od czego zależy stabilność takiej konstrukcji ze stali i jak wpływa na nią kąt słupów.",
+ "wstep": "Wiata na ukośnych podporach przyciąga wzrok zupełnie inną formą niż tradycyjny carport na pionowych słupach. Taki układ podpór zmienia jednak sposób rozkładania się sił i wymaga innego podejścia do konstrukcji. Zobacz, jak to działa w praktyce i na co zwrócić uwagę przed planowaniem takiego zadaszenia.",
  "sekcje": [
   {
-   "h2": "Jak dzialaja sily w konstrukcji z ukosnymi slupami",
+   "h2": "Jak ukośne podpory przenoszą obciążenia",
    "akapity": [
-    "W typowej wiacie pionowy slup przekazuje ciezar dachu prosto w fundament. Kiedy slup jest pochylony, wektor sily rozklada sie na dwa kierunki: pionowy oraz poziomy. Oznacza to, ze podpora nie tylko dzwiga dach, ale jednoczesnie jest zginana pod jego ciezarem.",
-    "Fundament pod ukosna podpora musi powstrzymac nie tylko nacisk z gory, ale tez tendencje do rozsuwania sie lub przesuwania stop fundamentowych. Z tego wzgledu wezly laczace dach ze slupem oraz slup z podlozem musza miec duza sztywnosc. Calosc tworzy uklad, w ktorym kazdy milimetr odchylenia zmienia rozklad naprezen w materiale."
+    "W tradycyjnej wiacie pionowe słupy przenoszą ciężar dachu bezpośrednio w dół na fundament. Gdy podpory są nachylone, siły rozkładają się inaczej i pojawia się dodatkowy nacisk boczny. Konstrukcja musi poradzić sobie nie tylko z pionowym ciężarem śniegu i dachu, ale też z siłami rozpychającymi.",
+    "Z tego powodu kąt i przekrój podpór decydują o tym, ile stali potrzeba do wykonania wiaty. Im większe nachylenie, tym mocniejszy profil i grubsza ścianka stali są wymagane, aby zachować odpowiednią sztywność."
    ]
   },
   {
-   "h2": "Znaczenie kata i przekroju podpory",
+   "h2": "Dlaczego taka konstrukcja wymaga projektu statycznego",
    "akapity": [
-    "Kat pochylenia oraz przekroj podpory to glowne elementy, ktore decyduja o tym, ile stali potrzeba do wykonania konstrukcji. Im wieksze odchylenie slupa od pionu, tym wieksze ramię sily dziala na material. Zwieksza to wymagania dotyczace sztywnosci profilu.",
-    "Jesli podpora ma mocny skos, nie wystarczy zwykly cienkoscienny profil. Konieczne staje sie dobranie odpowiedniego rodzaju i grubosci stali, aby zadaszenie zachowalo stabilnosc pod wplywem wiatru. Kazda zmiana kata oznacza przeliczenie konstrukcji od nowa."
+    "Przy ukośnych słupach nie sprawdzą się typowe, powtarzalne schematy montażowe. Każde przesunięcie punktu podparcia dachu zmienia naprężenia w węzłach konstrukcyjnych i w punktach kotwienia.",
+    "Konstrukcja o takim kształcie wymaga projektu i obliczeń statycznych, dlatego wycena jest indywidualna. Projektant musi dokładnie przeliczyć siły dla konkretnej bryły, aby dobrać odpowiedni rodzaj i grubość stali."
    ]
   },
   {
-   "h2": "Uklad przestrzeni na podjezdzie",
+   "h2": "Dopasowanie podpór do działki i podłoża",
    "akapity": [
-    "Zastosowanie ukosnych slupow zmienia miejsce, w ktorym konstrukcja styka sie z podlozem, w porownaniu do krawedzi dachu. Podpora moze zaczynac sie blizej ogrodzenia, a jej gorny koniec moze siegac dalej nad podjazd. Daje to inny uklad przestrzenny niz w przypadku slupow pionowych.",
-    "Warto pamietac, ze pochylony element zabiera inna przestrzen na wysokosci lusterek i drzwi auta niz na poziomie kol. Zanim zapadnie decyzja o konkretnym ksztalcie, trzeba dokladnie sprawdzic manewrowanie samochodem i szerokosc przejscia wokol pojazdu."
-   ]
-  },
-  {
-   "h2": "Dlaczego takie zadaszenie wymaga obliczen statycznych",
-   "akapity": [
-    "Nietypowy ksztalt ramy sprawia, ze nie da sie zbudowac takiej wiaty wedlug prostych, powtarzalnych schematow. Kazde zadaszenie tego typu wymaga indywidualnego projektu technicznego i dokladnych obliczen statycznych. Trzeba w nich uwzglednic miedzy innymi mase pokrycia dachowego, opory wiatru oraz lokalne warunki podloza.",
-    "Dokladny ksztalt podpory i gabaryty konstrukcji ustala sie po zebraniu informacji o miejscu montazu. Znaczenie maja wymiary wjazdu, rodzaj gruntu oraz to, czy w poblizu stoja inne budynki oslaniajace podjazd."
+    "Ukośne słupy zajmują inne miejsce przy gruncie niż pod samym dachem. Wpływa to bezpośrednio na przestrzeń manewrową i wygodę otwierania drzwi auta, dlatego nie można stawiać ich przypadkowo.",
+    "Dokładny kształt podpór i wymiary ustalamy po rozmowie o miejscu, w którym wiata ma stanąć. Duże znaczenie mają też same fundamenty i rodzaj podłoża, bo muszą stabilnie przyjąć siły działające pod kątem."
    ]
   }
  ],
- "rozwiazanie": "Wiata na ukosnych podporach z plaskim, cienkim w odbiorze dachem to nasza wizualizacja koncepcyjna i nie stanowi stalej oferty katalogowej. Stalowa konstrukcja moze byc pomalowana proszkowo na ciemny kolor, na przyklad antracyt RAL 7016, a pod dachem mozna umiescic pasy oswietlenia LED. Poniewaz kazdy projekt wymaga indywidualnych obliczen statycznych, wycena zalezy od wymiarow, stali, fundamentow, pokrycia dachu i dodatkow. Przeslij nam krotki opis, orientacyjne wymiary oraz miejscowosc, a odpowiedz z wycena otrzymasz w ciagu 24 godzin. Wizualizacja koncepcyjna, wycena indywidualna.",
+ "rozwiazanie": "Wiata na ukośnych podporach to nasza wizualizacja koncepcyjna nowoczesnego carportu. Posiada płaski, cienki w odbiorze dach oparty na ukośnych podporach ze stali malowanej proszkowo w ciemnym kolorze, na przykład antracyt RAL 7016, pod którym mogą być zamontowane pasy oświetlenia LED. Nie jest to wiata z naszej stałej oferty i nie podajemy dla niej ceny, a każda wycena jest indywidualna. Prześlij do nas opis, orientacyjne wymiary i miejscowość, a odpowiemy w ciągu 24 godzin. Wizualizacja koncepcyjna, wycena indywidualna.",
  "faq": [
   {
-   "pytanie": "Czy kat pochylenia slupow wplywa na cene wiaty?",
-   "odpowiedz": "Tak, poniewaz kat i przekroj podpor bezposrednio decyduja o tym, ile stali oraz jakich grubosci profili nalezy uzyc do zachowania pelnej stabilnosci."
+   "pytanie": "Czy wiata na ukośnych podporach to gotowy produkt z cennika?",
+   "odpowiedz": "Nie, to koncepcja nietypowej wiaty i wizualizacja koncepcyjna. Nie jest to model z naszej stałej oferty, dlatego wymaga indywidualnego projektu."
   },
   {
-   "pytanie": "Czy wiata na ukosnych podporach ma staly cennik?",
-   "odpowiedz": "Nie, to nietypowa koncepcja wymagajaca indywidualnego projektu i obliczen statycznych, dlatego kosztorys przygotowuje sie zawsze na zamowienie."
+   "pytanie": "Od czego zależy cena wiaty na ukośnych podporach?",
+   "odpowiedz": "Cena zależy od wymiarów wiaty i liczby stanowisk, rodzaju i grubości stali, fundamentów i podłoża, pokrycia dachu, odwodnienia, oświetlenia oraz dodatków, takich jak podbitka, ściany boczne, przęsła i brama."
   },
   {
-   "pytanie": "Jakie dane sa potrzebne do wyceny takiego zadaszenia?",
-   "odpowiedz": "Wystarczy przeslac opis swoich potrzeb, orientacyjne wymiary planowanej wiaty oraz nazwe miejscowosci, w ktorej ma stanac konstrukcja."
+   "pytanie": "Jakie informacje są potrzebne do wyceny takiego pomysłu?",
+   "odpowiedz": "Żeby przygotować wycenę, potrzebujemy opisu, orientacyjnych wymiarów i miejscowości. Odpowiedź przesyłamy w ciągu 24 godzin."
   }
  ],
  "nr": 295,
@@ -52,7 +45,7 @@
  "temat": "wiata na ukośnych podporach - jak to działa",
  "adres": "wiata-na-ukosnych-podporach-jak-to-dziala",
  "link": "inspiracje/wiata-ukosne-podpory",
- "wygenerowano": "2026-11-14",
+ "wygenerowano": "2026-12-01",
  "uwagi": [],
  "wydano": "2026-11-16"
 }

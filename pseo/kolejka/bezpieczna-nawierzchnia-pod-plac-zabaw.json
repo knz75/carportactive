@@ -1,43 +1,43 @@
 {
- "tytul": "Bezpieczna nawierzchnia pod plac zabaw. Co sprawdzi sie w ogrodzie",
- "opis_meta": "Szukasz bezpiecznej nawierzchni pod plac zabaw w ogrodzie? Poznaj wady i zalety roznych podlozy i dowiedz sie, jak zadbac o miekkie ladowanie dzieci.",
- "wstep": "Wybor nawierzchni pod przydomowy plac zabaw decyduje o bezpieczenstwie maluchow przy kazdym upadku. Zwykla ziemia szybko zamienia sie w twarde klepisko lub bloto po deszczu. Warto poznac wady i zalety najczestszych rozwiazan przed przygotowaniem podloza.",
+ "tytul": "Bezpieczna nawierzchnia pod plac zabaw - co wybrać?",
+ "opis_meta": "Poznaj nawierzchnie pod domowy plac zabaw. Sprawdź wady i zalety trawy, kory oraz mat amortyzujących, aby zadbać o bezpieczną zabawę.",
+ "wstep": "Wybór podłoża pod domowy plac zabaw decyduje o komforcie i bezpieczeństwie dzieci podczas codziennych gier. Zwykły trawnik szybko zamienia się w błoto, a sucha ziemia po kilku tygodniach staje się twarda. Poznaj praktyczne rozwiązania, które sprawdzają się na przydomowych podwórkach.",
  "sekcje": [
   {
-   "h2": "Trawa i piasek w strefie upadku",
+   "h2": "Trawnik i piasek w strefie zabawy",
    "akapity": [
-    "Naturalny trawnik wydaje sie najprostszym wyborem, ale w miejscach czestych ladowan szybko sie wyciera. Z czasem pod hustawka lub zjezdzalnia powstaje ubita, twarda ziemia, ktora slabo amortyzuje skoki. Po opadach deszczu takie podloze dlugo schnie i zamienia sie w kaluze.",
-    "Piasek dobrze tlumi upadki, jednak latwo roznosi sie po calym podworku. Wymaga on takze wykonania obrzezy, aby nie uciekal na trawnik. Dodatkowo piasek moze przyciagac bezpanskie zwierzeta, wiec trzeba go regularnie grabic i wymieniac."
+    "Trawa to pierwszy wybór większości rodziców, ponieważ rośnie już w ogrodzie. W miejscach intensywnego ruchu, na przykład pod linami czy drabinkami, darń ulega szybkiemu wytarciu. Po deszczu tworzy się tam błoto, a w czasie suszy odsłonięty grunt ubija się i traci elastyczność.",
+    "Piasek dobrze tłumi upadki, jednak ma istotne wady użytkowe na małym podwórku. Dzieci roznoszą drobne ziarna na butach po trawie, tarasie i całym domu. Materiał ten wymaga także częstego grabienia oraz zabezpieczania przed kotami z okolicy."
    ]
   },
   {
-   "h2": "Kora ogrodowa i zrebki drewniane",
+   "h2": "Kora i zrębki drewniane",
    "akapity": [
-    "Kora i zrebki wygladaja naturalnie i dobrze pasuja do zieleni w ogrodzie. Tworza elastyczna warstwe, ktora miekko przyjmuje kazdy zeskok. Trzeba jednak pamietac, ze drewno z czasem naturalnie gnije i traci objetosc, przez co wymaga regularnego dosypywania.",
-    "Przy korze problemem bywaja drzazgi, ktore moga wbijac sie w bose stopy latem. Material ten przemieszcza sie tez pod wplywem biegania, tworzac nierownosci. W wilgotne dni drobne kawalki latwo przyklejaja sie do butow i ubran dzieci."
+    "Kora sosnowa lub zrębki drewniane dają miękkie podłoże i naturalnie wyglądają między rabatami. To popularny materiał sypki, który dobrze amortyzuje zeskoki z niedużych wysokości.",
+    "Wadą drewna jest podatność na wilgoć i naturalny rozkład. Po obfitych opadach taka nawierzchnia długo schnie i może brudzić ubrania dzieci. Wymaga też uzupełniania ubytków przynajmniej raz w roku, bo materiał stopniowo się rozkłada."
    ]
   },
   {
-   "h2": "Syntetyczne maty i plyty amortyzujace",
+   "h2": "Maty amortyzujące jako stabilne podłoże",
    "akapity": [
-    "Maty amortyzujace to czesty wybor w miejscach, gdzie liczy sie czystosc i stala ochrona. Nie tworza kurzu, nie roznosza sie po trawie i sa gotowe do uzytku zaraz po rozlozeniu. Taka nawierzchnia nie ubija sie jak ziemia i zachowuje swoje wlasciwosci przez caly rok.",
-    "Do ulozenia mat potrzebne jest rowne i stabilne podloze. Dzieki temu woda nie zbiera sie w zaglebieniach, a dzieci nie potykaja sie o krawedzie. To dobre rozwiazanie pod drabinki czy strefy wspinaczkowe, gdzie punktowe uderzenia o grunt sa najczestsze."
+    "Maty amortyzujące to rozwiązanie, które eliminuje problem błota oraz twardego gruntu. Tworzą zwartą, a jednocześnie miękką powierzchnię w strefie lądowania.",
+    "Dużą zaletą mat jest łatwość utrzymania ich w czystości. Po opadach nie nasiąkają wodą tak jak kora, nie pylą i nie przemieszczają się na pozostałą część działki podczas biegania. Ułożone pod elementami do wspinania dają pewne oparcie dla stóp."
    ]
   }
  ],
- "rozwiazanie": "W CarportActive strefe wspinania umieszczamy pod dachem wiaty, a pod nia kladziemy miekka mate amortyzujaca. Dzieki zadaszeniu podloze jest zawsze suche, czyste i zacienione, a dzieci moga bezpiecznie bawic sie nawet w deszczu. Rozwiazanie montowane do slupow wiaty nie niszczy Twojego trawnika i nie zabiera cennego miejsca w ogrodzie.",
+ "rozwiazanie": "Praktyczną alternatywą dla tradycyjnych konstrukcji w ogrodzie jest wiata z placem zabaw od CarportActive. Pod dachem wiaty jest sucho i jest cień, a ścianka wspinaczkowa, siatka linowa i liny gimnastyczne mocowane do słupów nie zajmują miejsca na trawniku. Pod strefą wspinania kładziemy matę amortyzującą, która zapewnia miękkie podłoże bez błota.",
  "faq": [
   {
-   "pytanie": "Co najlepiej polozyc pod domowa scianke wspinaczkowa?",
-   "odpowiedz": "Pod strefa wspinania najlepiej sprawdza sie mata amortyzujaca, ktora zapewnia miekkie podloze przy ewentualnym zeskoku. Nie wymaga ona grabienia ani uzupelniania, a takze chroni przed zabrudzeniem ubran."
+   "pytanie": "Co najlepiej położyć pod ściankę wspinaczkową?",
+   "odpowiedz": "Pod strefą wspinania najlepiej sprawdza się mata amortyzująca, która tworzy równe, miękkie podłoże i tłumi zeskoki."
   },
   {
-   "pytanie": "Czy dzieci moga bawic sie bezpiecznie, kiedy obok stoi zaparkowany samochod?",
-   "odpowiedz": "Strefe zabaw planujemy z boku, poza miejscem parkowania auta. Mimo to zabawa w poblizu pojazdu wymaga uwagi doroslych, dlatego dokladne ustawienie omawiamy wspolnie na etapie projektu."
+   "pytanie": "Dlaczego trawnik nie sprawdza się pod drabinkami?",
+   "odpowiedz": "Częste skakanie i bieganie szybko niszczy darń, przez co grunt staje się twardy, a po deszczu zamienia się w grząskie błoto."
   },
   {
-   "pytanie": "Co zrobic ze strefa zabawy, gdy dzieci wyrosna?",
-   "odpowiedz": "Mocowania na stalowych slupach konstrukcji zostaja na stale. W miejsce scianki wspinaczkowej mozesz pozniej latwo zamontowac modul sportowy dla doroslych albo panel narzedziowy."
+   "pytanie": "Jak dbać o nawierzchnię z mat amortyzujących?",
+   "odpowiedz": "Maty nie wymagają dosypywania ani grabienia. Wystarczy zmieść z nich piasek lub liście albo spłukać je wodą z węża ogrodowego."
   }
  ],
  "nr": 72,
@@ -45,6 +45,6 @@
  "temat": "bezpieczna nawierzchnia pod plac zabaw",
  "adres": "bezpieczna-nawierzchnia-pod-plac-zabaw",
  "link": "moduly/plac-zabaw",
- "wygenerowano": "2026-11-11",
+ "wygenerowano": "2026-12-01",
  "uwagi": []
 }

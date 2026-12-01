@@ -23,7 +23,7 @@ WORKS = [
 
 FAQ = [
  ("Czy na wiatę garażową potrzebne jest pozwolenie na budowę?",
-  "Zazwyczaj nie*. Zgodnie z polskim Prawem Budowlanym wiaty o powierzchni zabudowy do 35 m² nie wymagają pozwolenia na budowę. Modele 3 × 6 m (18 m²) i 4 × 6 m (24 m²) mieszczą się w limicie 35 m². Model 6 × 6 m (36 m²) go przekracza, więc zasady dla niego sprawdź w lokalnym urzędzie. *Zasady zależą od lokalizacji i miejscowego planu zagospodarowania - zawsze zweryfikuj je w lokalnym urzędzie (urząd gminy lub starostwo powiatowe)."),
+  "Zazwyczaj nie. Wiaty o powierzchni zabudowy do 50 m² na działce z budynkiem mieszkalnym nie wymagają pozwolenia na budowę ani zgłoszenia (limit: 2 wiaty na każde 1000 m² działki). Wszystkie nasze modele bazowe - 18, 24 i 36 m² - mieszczą się w tym limicie. Miejscowy plan zagospodarowania może nakładać dodatkowe warunki, dlatego zasady zawsze potwierdź w urzędzie gminy lub starostwie."),
  ("Czy mogę zamówić samą wiatę, a moduły dokupić w przyszłości?",
   "Tak. Każda wiata CarportActive ma zunifikowane otwory montażowe i zapas wytrzymałości konstrukcyjnej. Możesz zamontować samo zadaszenie dziś, a moduł sportowy, ściankę dla dzieci czy panel narzędziowy dokręcić w kolejnym sezonie."),
  ("Jak wygląda przygotowanie podłoża i montaż?",
@@ -108,7 +108,7 @@ def build(robots="index, follow", guides_html=""):
     </table>
     </div>
     <p class="footnote">*Ceny poz. 1-3 to ceny bazowe konstrukcji, bez fundamentów i montażu. Żadna cena nie jest ostateczna. Pozycje „do uzgodnienia” wyceniamy po pomiarze. To projekty policzone przez inżyniera - każdy inny wymiar i układ liczymy indywidualnie po pomiarze na miejscu. Jak liczymy fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>
-    <p class="footnote">Wiaty do 35 m² zazwyczaj nie wymagają pozwolenia na budowę. Zasady zależą od lokalizacji i miejscowego planu zagospodarowania - zawsze zweryfikuj je w urzędzie gminy lub starostwie powiatowym.</p>''', "Specyfikacja")
+    <p class="footnote">Wiaty do 50 m² na działce z domem nie wymagają pozwolenia ani zgłoszenia. Zasady zależą od lokalizacji i MPZP - zweryfikuj je w urzędzie gminy lub starostwie.</p>''', "Specyfikacja")
 
     doc_kup = doc("jak-kupic", "Jak kupić", '''<p class="doc-lead">Od pierwszego kontaktu do rozpoczęcia prac - krok po kroku.</p>
     <ol class="steps steps-light">

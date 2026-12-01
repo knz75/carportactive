@@ -37,6 +37,8 @@ Fakty o produkcie (używaj tylko tych, nic nie dopisuj):
 {fakty}
 {notatki}
 Zasady:
+- Pisz po polsku z pełną polską diakrytyką: ą, ć, ę, ł, ń, ó, ś, ź, ż. Nigdy nie zastępuj ich literami ASCII.
+- Pisz po polsku z pełną polską diakrytyką: ą, ć, ę, ł, ń, ó, ś, ź, ż. Nigdy nie zastępuj ich literami ASCII.
 - Prosty, naturalny język, zdania krótkie, zwracaj się do czytelnika na "Ty".
 - Artykuł ma pomóc także komuś, kto nic nie kupi. Większość tekstu to porady ogólne, nie reklama.
 - Nie wymyślaj cen, liczb, statystyk, norm, nazw firm ani przepisów. Ceny i liczby podawaj tylko te, które są w faktach albo w notatkach montera. Nie pisz o pozwoleniach na budowę ani o prawie budowlanym.
