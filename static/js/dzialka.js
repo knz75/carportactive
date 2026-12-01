@@ -1,12 +1,10 @@
 /* CarportActive - "Wiata na działce": ortofotomapa Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry.
-   Mapa liczona w metrach układu PL-1992 (EPSG:2180): obraz pobierany z WMS dla widocznego obszaru,
+   Mapa liczona w metrach układu PL-1992 (EPSG:2180): zdjęcie z gotowych kafelków WMTS, ulice i numery z WMS,
    więc skala wiaty jest dokładna. Bez adresu: użytkownik sam przybliża i szuka domu (opcjonalnie miejscowość lub GPS). */
 (function () {
   var box = document.getElementById('pmap'); if (!box) return;
-  var img = document.getElementById('pimg'), svg = document.getElementById('psvg');
+  var svg = document.getElementById('psvg');
   function $(id) { return document.getElementById(id); }
-  var WMS_HI = 'https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/HighResolution';
-  var WMS_STD = 'https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution';
   // widok: środek (E, N w metrach) i rozdzielczość (m na piksel ekranu); start - Pruszków i okolice
   var V = { E: 627500, N: 481500, res: 12 };
   var RES_MIN = 0.04, RES_MAX = 400;
@@ -21,48 +19,90 @@
   function toScreen(E, N) { var s = size(); return [(E - V.E) / V.res + s.w / 2, (V.N - N) / V.res + s.h / 2]; }
   function toMap(x, y) { var s = size(); return [V.E + (x - s.w / 2) * V.res, V.N - (y - s.h / 2) * V.res]; }
 
-  // ---------- obrazy mapy z WMS (dla widocznego obszaru), stary obraz zostaje do czasu załadowania nowego ----------
-  // warstwy: zdjęcie lotnicze + (opcjonalnie) ulice z nazwami i numery domów - punkty odniesienia do szukania domu
+  // ---------- zdjęcie lotnicze z gotowych kafelków WMTS Geoportalu (szybkie, w pamięci podręcznej) ----------
+  // układ EPSG:2180, kafelki 512 px, lewy górny róg siatki: N 850000, E 100000; poziomy 0-16 (8,5 km - 6,6 cm na piksel)
+  var WMTS = 'https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMTS/StandardResolution?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTOFOTOMAPA&STYLE=default&FORMAT=image/jpeg&TILEMATRIXSET=EPSG:2180';
+  var SD = [30238155.36, 15119077.68, 7559538.84, 3779769.42, 1889884.71, 944942.36, 472471.18, 236235.59, 94494.24, 47247.12,
+            23623.56, 9449.42, 4724.71, 1889.88, 944.94, 472.47, 236.24];
+  var TRES = SD.map(function (d) { return d * 0.00028; }), TPX = 512, TN0 = 850000, TE0 = 100000;
+  var tilesBox = $('ptiles'), tiles = {}, curLevel = -1;
+  function level() {   // najdokładniejszy poziom, którego piksel nie jest drobniejszy niż piksel ekranu (z ostrością na ekranach HiDPI)
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), want = V.res / dpr, L = 0;
+    for (var i = 0; i < TRES.length; i++) if (TRES[i] >= want * 0.7) L = i;
+    return L;
+  }
+  function drawTiles() {
+    var L = level(), r = TRES[L], ts = TPX * r, s = size();
+    var E0 = V.E - s.w / 2 * V.res, E1 = V.E + s.w / 2 * V.res, N0 = V.N - s.h / 2 * V.res, N1 = V.N + s.h / 2 * V.res;
+    var c0 = Math.floor((E0 - TE0) / ts), c1 = Math.floor((E1 - TE0) / ts), r0 = Math.floor((TN0 - N1) / ts), r1 = Math.floor((TN0 - N0) / ts);
+    var need = {}, pending = 0, k = ts / V.res;
+    for (var row = r0; row <= r1; row++) for (var col = c0; col <= c1; col++) {
+      var key = L + '/' + row + '/' + col; need[key] = 1;
+      var t = tiles[key];
+      if (!t) {
+        t = tiles[key] = { L: L, row: row, col: col, el: new Image(), ok: false };
+        t.el.className = 'ptile'; t.el.alt = ''; t.el.draggable = false;
+        t.el.onload = (function (tt) { return function () { tt.ok = true; tidy(); }; })(t);
+        t.el.onerror = (function (tt) { return function () { tt.ok = true; tt.el.style.visibility = 'hidden'; tidy(); }; })(t);
+        t.el.src = WMTS + '&TILEMATRIX=EPSG:2180:' + L + '&TILEROW=' + row + '&TILECOL=' + col;
+        tilesBox.appendChild(t.el);
+      }
+      if (!t.ok) pending++;
+    }
+    // ustawienie wszystkich kafelków (także starszego poziomu, który zostaje pod spodem, dopóki nowy się wczytuje)
+    Object.keys(tiles).forEach(function (key) {
+      var t = tiles[key], rr = TRES[t.L], tt = TPX * rr, p = toScreen(TE0 + t.col * tt, TN0 - t.row * tt), sz = tt / V.res;
+      t.el.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+      t.el.style.width = t.el.style.height = (sz + 0.6) + 'px';
+      t.el.style.zIndex = t.L === L ? 2 : 1;
+      t.need = !!need[key];
+    });
+    curLevel = L;
+    box.classList.toggle('loading', pending > 0);
+    tidy();
+  }
+  function tidy() {   // gdy kafelki bieżącego poziomu są gotowe - usuń niepotrzebne (inne poziomy i poza widokiem)
+    var keys = Object.keys(tiles), allOk = keys.every(function (k) { var t = tiles[k]; return !(t.need && t.L === curLevel) || t.ok; });
+    if (allOk) box.classList.remove('loading');
+    keys.forEach(function (k) {
+      var t = tiles[k];
+      if (!t.need && (allOk || t.L === curLevel)) { t.el.remove(); delete tiles[k]; }
+    });
+  }
+
+  // ---------- ulice z nazwami i numery domów (WMS, nakładka; nie blokuje zdjęcia) ----------
   var WMS_ADR = 'https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaNumeracjiAdresowej';
   var ADR_MAX_RES = 3;   // ulice i numery pokazujemy dopiero po przybliżeniu (wyżej są nieczytelne)
   var LAYERS = [
-    { el: img, main: true, url: function (bb, w, h) { return (V.res <= 0.6 ? WMS_HI : WMS_STD) + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Raster&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/jpeg'; } },
-    { el: $('pstr'), ov: true, url: function (bb, w, h) { return WMS_ADR + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=A08_Ulice&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/png&TRANSPARENT=TRUE'; } },
-    { el: $('padr'), ov: true, url: function (bb, w, h) { return WMS_ADR + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=A07_Punkty_adresowe&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/png&TRANSPARENT=TRUE'; } }
+    { el: $('pstr'), url: function (bb, w, h) { return WMS_ADR + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=A08_Ulice&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/png&TRANSPARENT=TRUE'; } },
+    { el: $('padr'), url: function (bb, w, h) { return WMS_ADR + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=A07_Punkty_adresowe&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/png&TRANSPARENT=TRUE'; } }
   ];
   var shown = null, tm = null, seq = 0;
   function ovOn() { var c = $('padrbox'); return (!c || c.checked) && V.res <= ADR_MAX_RES; }
   function placeImg() {
     LAYERS.forEach(function (L) {
-      if (L.ov && !ovOn()) { L.el.style.display = 'none'; return; }
+      if (!ovOn()) { L.el.style.display = 'none'; return; }
       if (!L.shown) return;
       L.el.style.display = '';
       var k = L.shown.res / V.res, p = toScreen(L.shown.E0, L.shown.N1);
       L.el.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px) scale(' + k + ')';
       L.el.style.width = L.shown.w + 'px'; L.el.style.height = L.shown.h + 'px';
     });
-    shown = LAYERS[0].shown;
   }
   function load() {
+    if (!ovOn()) return;
     var s = size(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var pw = Math.min(4000, Math.round(s.w * dpr)), ph = Math.min(4000, Math.round(s.h * dpr));
+    var pw = Math.min(2500, Math.round(s.w * dpr)), ph = Math.min(2500, Math.round(s.h * dpr));
     var E0 = V.E - s.w / 2 * V.res, E1 = V.E + s.w / 2 * V.res, N0 = V.N - s.h / 2 * V.res, N1 = V.N + s.h / 2 * V.res;
     var bb = [N0, E0, N1, E1].map(function (v) { return v.toFixed(2); }).join(','), my = ++seq;
-    box.classList.add('loading');
     LAYERS.forEach(function (L) {
-      if (L.ov && !ovOn()) return;
       var im = new Image();
-      im.onload = function () {
-        if (my !== seq) return;
-        L.el.src = im.src; L.shown = { E0: E0, N1: N1, res: V.res, w: s.w, h: s.h }; placeImg();
-        if (L.main) box.classList.remove('loading');
-      };
-      im.onerror = function () { if (my === seq && L.main) box.classList.remove('loading'); };
+      im.onload = function () { if (my !== seq) return; L.el.src = im.src; L.shown = { E0: E0, N1: N1, res: V.res, w: s.w, h: s.h }; placeImg(); };
       im.src = L.url(bb, pw, ph);
     });
   }
-  function later() { clearTimeout(tm); tm = setTimeout(load, 220); }
-  function view() { placeImg(); drawWiata(); scaleBar(); later(); }
+  function later() { clearTimeout(tm); tm = setTimeout(load, 300); }
+  function view() { drawTiles(); placeImg(); drawWiata(); scaleBar(); later(); }
 
   // ---------- wiata ----------
   function div(len, max) { var n = Math.max(1, Math.ceil(len / max - 1e-9)), out = []; for (var i = 0; i <= n; i++) out.push(len * i / n); return out; }

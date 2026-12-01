@@ -104,7 +104,7 @@ def build_plot():
     <p class="plot-note">Przeciągnij mapę, kółkiem przybliż. Wiatę przeciągnij, obróć zielonym uchwytem albo kółkiem nad dachem. Zdjęcie lotnicze może być sprzed kilku lat.</p>
   </aside>
   <div class="plot-map" id="pmap">
-    <img id="pimg" alt="" draggable="false"><img id="pstr" class="plot-ov" alt="" draggable="false"><img id="padr" class="plot-ov" alt="" draggable="false">
+    <div id="ptiles" aria-hidden="true"></div><img id="pstr" class="plot-ov" alt="" draggable="false"><img id="padr" class="plot-ov" alt="" draggable="false">
     <svg id="psvg" aria-hidden="true"><g id="pfound" class="pw-found" style="display:none"><path d="M0 0L-9 -16A11 11 0 1 1 9 -16Z"/><circle cx="0" cy="-22" r="4"/></g><g id="pw"></g><text id="plab" class="pw-lab" text-anchor="middle"></text>
       <circle id="prot" class="pw-rot" r="9" style="display:none"><title>obróć</title></circle></svg>
     <div class="plot-zoom"><button type="button" id="pzin" aria-label="Przybliż">+</button><button type="button" id="pzout" aria-label="Oddal">&#8722;</button></div>
