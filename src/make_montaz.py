@@ -40,9 +40,9 @@ def build():
     <ol class="steps steps-light">
       <li><div><strong>Kontakt, zdjęcia i wymiary</strong><span>Przysyłasz zdjęcia miejsca i wymiary albo nazwę zestawu, który masz.</span></div></li>
       <li><div><strong>Wycena i termin</strong><span>Podajemy cenę i wolny termin z grafiku. Nie montujemy na jutro.</span></div></li>
-      <li><div><strong>Fundamenty</strong><span>Pod każdy słup dół ok. 50 x 50 x 80 cm, poniżej strefy przemarzania. Do 8 słupów - 1 dzień dla 2 osób, powyżej - 2 dni i więcej.</span></div></li>
+      <li><div><strong>Fundamenty</strong><span>Pod każdy słup dół ok. 50 x 50 x 80 cm, poniżej strefy przemarzania. Czas prac zależy od liczby słupów i warunków na działce.</span></div></li>
       <li><div><strong>2-4 tygodnie przerwy</strong><span>Beton dojrzewa. To czas, którego nie da się skrócić bez ryzyka.</span></div></li>
-      <li><div><strong>Montaż konstrukcji</strong><span>Wiata do 8 słupów stoi w 1 dzień. Słupy kotwimy w fundamentach.</span></div></li>
+      <li><div><strong>Montaż konstrukcji</strong><span>Słupy kotwimy w fundamentach. Czas montażu zależy od wielkości i złożoności wiaty.</span></div></li>
       <li><div><strong>Dodatki</strong><span>Kostka wokół słupów, prąd i oświetlenie, ściany i przęsła - jeśli są w zamówieniu.</span></div></li>
     </ol>
   </div>
@@ -53,7 +53,7 @@ def build():
     <h2 class="sec-title">Od czego zależy cena</h2>
     <ul class="problems">
       <li>Liczba słupów, czyli liczba dołów i ilość betonu.</li>
-      <li>Liczba dni pracy dwóch osób: do 8 słupów fundament to 1 dzień, większe wiaty 2 dni i więcej.</li>
+      <li>Czas pracy ekipy - zależy od wielkości i złożoności wiaty.</li>
       <li>Wywóz ziemi z wykopów.</li>
       <li>Rozebranie i ułożenie z powrotem kostki brukowej wokół słupów.</li>
       <li>Prąd i oświetlenie, ściany boczne i przęsła.</li>
@@ -61,6 +61,22 @@ def build():
     </ul>
     <p class="answer">Montaż z fundamentami zaczyna się od ok. 4 tys. zł. W cenie są też podatki i ryzyko, które bierze na siebie firma. Dokładną kwotę podajemy po zdjęciach i wymiarach.</p>
   </div></div>
+</section>
+
+<section class="sec" id="jak-kupic">
+  <div class="wrap ai-grid" style="align-items:start">
+    <div>
+      <h2 class="sec-title">Jak kupić</h2>
+      <p class="sec-intro">Od pierwszego kontaktu do rozpoczęcia prac - krok po kroku.</p>
+    </div>
+    <ol class="steps steps-light">
+      <li><div><strong>Kontakt</strong><span>Dzwonisz, piszesz albo wysyłasz formularz. Najlepiej dołącz zdjęcia miejsca i przybliżone wymiary.</span></div></li>
+      <li><div><strong>Pomiar na miejscu - 300 zł</strong><span>Przyjeżdżamy, mierzymy i sprawdzamy podłoże. 300 zł zwracamy przy zakupie wiaty u nas.</span></div></li>
+      <li><div><strong>Umowa</strong><span>Po pomiarze dostajesz wycenę całości. Jeśli pasuje, podpisujemy umowę z zakresem prac i terminem.</span></div></li>
+      <li><div><strong>Płatność</strong><span>Według warunków zapisanych w umowie.</span></div></li>
+      <li><div><strong>Rozpoczęcie prac</strong><span>Najpierw fundamenty, a gdy beton dojrzeje - montaż konstrukcji.</span></div></li>
+    </ol>
+  </div>
 </section>
 
 <section class="sec">

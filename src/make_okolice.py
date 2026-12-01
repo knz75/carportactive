@@ -101,7 +101,7 @@ def town_page(t):
       <li>Najpierw kontakt: zdjęcia miejsca, wymiary i ustalenie terminu. Pracujemy według grafiku, nie na jutro.</li>
       <li>Pomiar na miejscu i wycena całości.</li>
       <li>Fundamenty pod słupy poniżej strefy przemarzania, potem 2-4 tygodnie na dojrzewanie betonu.</li>
-      <li>Montaż konstrukcji - wiata do 8 słupów stoi w 1 dzień.</li>
+      <li>Montaż konstrukcji - czas zależy od wielkości i złożoności wiaty, ustalamy go indywidualnie.</li>
     </ul>
   </div></div>
 </section>

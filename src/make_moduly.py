@@ -201,7 +201,7 @@ def page(m):
     ld = {"@context":"https://schema.org","@graph":[
         {"@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":1,"name":"CarportActive","item":SITE+"/"},
-            {"@type":"ListItem","position":2,"name":"Moduły","item":SITE+"/#moduly"},
+            {"@type":"ListItem","position":2,"name":"Moduły","item":SITE+"/moduly/"},
             {"@type":"ListItem","position":3,"name":m["name"],"item":url}]},
         {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,
             "acceptedAnswer":{"@type":"Answer","text":a}} for q,a in m["faq"]]}]}
@@ -235,7 +235,7 @@ def page(m):
 <header class="top-nav">
   <a href="/" class="brand-logo">Carport<span>Active</span></a>
   <nav class="nav-links" aria-label="Główna nawigacja">
-    <a href="/#moduly">Moduły</a>
+    <a href="/moduly/">Moduły</a>
     <a href="/#wymiary">Wymiary</a>
     <a href="/ai/">Wizualizacja AI</a>
     <a href="#kontakt">Wycena</a>
@@ -243,7 +243,7 @@ def page(m):
 </header>
 
 <main>
-<nav class="crumbs" aria-label="Ścieżka"><a href="/">CarportActive</a><span>/</span><a href="/#moduly">Moduły</a><span>/</span>{e(m["name"])}</nav>
+<nav class="crumbs" aria-label="Ścieżka"><a href="/">CarportActive</a><span>/</span><a href="/moduly/">Moduły</a><span>/</span>{e(m["name"])}</nav>
 
 <section class="p-hero">
   <div class="p-hero-text">
@@ -281,7 +281,7 @@ def page(m):
   <div class="sec-inner text-block">
     <h2>Jak to działa z wiatą</h2>
     <p>Moduł mocujemy do słupów wiaty ze stali konstrukcyjnej S235. Słupy i fundament mają zapas nośności i przygotowane punkty montażowe, więc moduł możesz zamówić razem z wiatą albo dołożyć za rok, bez przeróbek i cięcia stali.</p>
-    <p>Całość jest ocynkowana ogniowo i malowana proszkowo. Wiatę montujemy na stopach fundamentowych albo na istniejącej płycie lub kostce, a sam montaż zajmuje zazwyczaj 1 dzień roboczy.</p>
+    <p>Całość jest ocynkowana ogniowo i malowana proszkowo. Wiatę montujemy na stopach fundamentowych albo na istniejącej płycie lub kostce. Czas montażu wiaty zależy od jej wielkości i złożoności, ustalamy go indywidualnie.</p>
     <p class="size-note">{e(m["size"])} <a href="/#wymiary">Zobacz wymiary wiat</a></p>
     {m.get("extra","")}
   </div>
@@ -354,8 +354,5 @@ def page(m):
 '''
 
 if __name__ == "__main__":
-  for m in M:
-    d = f"static/moduly/{m['slug']}"
-    os.makedirs(d, exist_ok=True)
-    open(f"{d}/index.html","w",encoding="utf-8").write(page(m))
-  print("ok", [m["slug"] for m in M])
+  # Этот файл - только ДАННЫЕ модулей (M). Страницы модулей строит make_pages2.py в новом листовом шаблоне.
+  print("make_moduly.py - только данные. Для страниц модулей запусти: python src/make_pages2.py")

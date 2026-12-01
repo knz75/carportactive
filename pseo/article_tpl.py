@@ -52,10 +52,15 @@ def article_html(a, f, related, base="/poradnik/", robots="index, follow"):
     return page(a["tytul"] + " | CarportActive", a["opis_meta"], url, body, robots=robots, og_image=f["img"], og_type="article", ld=ld)
 
 def index_html(arts, facts, base="/poradnik/", robots="index, follow"):
-    groups = {}
-    for a in arts: groups.setdefault(a["link"], []).append(a)
-    parts = "".join(f'<div style="margin-bottom:40px"><h2 style="font-size:30px;margin-bottom:12px"><a href="{facts[k]["url"]}" style="color:inherit;text-decoration:none">{e(facts[k]["name"])}</a></h2><ul class="link-list">' +
-                    "".join(f'<li><a href="{base}{a["adres"]}/">{e(a["tytul"])}</a></li>' for a in items) + "</ul></div>" for k, items in groups.items())
+    """Lista porad: wyszukiwarka, tematy, karty z opisem i datą. Wszystkie linki są w HTML (indeksacja), JS tylko filtruje."""
+    arts = sorted(arts, key=lambda a: (a.get("wydano", ""), a.get("nr", 0)), reverse=True)
+    cats = {}
+    for a in arts: cats[a["link"]] = cats.get(a["link"], 0) + 1
+    chips = f'<button type="button" class="on" data-cat="">Wszystkie<b>{len(arts)}</b></button>' + "".join(
+        f'<button type="button" data-cat="{e(k)}">{e(facts[k]["name"])}<b>{n}</b></button>' for k, n in cats.items())
+    cards = "\n".join(
+        f'<li data-cat="{e(a["link"])}" data-q="{e((a["tytul"] + " " + a.get("opis_meta", "") + " " + " ".join(x.get("h2", "") for x in a.get("sekcje", []))).lower())}"><a href="{base}{a["adres"]}/">'
+        f'<strong>{e(a["tytul"])}</strong><span>{e(a.get("opis_meta", ""))}</span><small>{e(facts[a["link"]]["name"])} · {e(a.get("wydano", ""))}</small></a></li>' for a in arts)
     body = f'''{header("poradnik")}
 <main>
 <section class="art-head">
@@ -66,7 +71,14 @@ def index_html(arts, facts, base="/poradnik/", robots="index, follow"):
   </div>
 </section>
 <section class="art-sec"><div class="wrap-narrow">
-{parts}
+<div class="plist">
+  <div class="plist-bar"><input type="search" placeholder="Szukaj, np. rowery, śnieg..." aria-label="Szukaj w poradniku"><span class="plist-count"></span></div>
+  <div class="chips" role="group" aria-label="Tematy">{chips}</div>
+  <ul class="pcards">
+{cards}
+  </ul>
+  <button type="button" class="plist-more">Pokaż więcej porad</button>
+</div>
 </div></section>
 </main>
 {FOOTER}'''

@@ -13,8 +13,8 @@
   {
    "h2": "Dwa etapy prac i przerwa na dojrzewanie betonu",
    "akapity": [
-    "Montaż wiaty wielostanowiskowej nie odbywa się podczas jednej wizyty. W pierwszym etapie wykonuje się same stopy fundamentowe. Przy wiacie do 8 słupów dwie osoby robią fundamenty w 1 dzień, a powyżej 8 słupów zajmuje to 2 dni i więcej.",
-    "Po zalaniu dołów beton musi dojrzeć, co trwa zwykle od 2 do 4 tygodni. Z tego powodu całe zadanie wymaga dwóch osobnych przyjazdów ekipy. Dopiero na związanych fundamentach stawia się konstrukcję, a sam montaż szkieletu do 8 słupów zajmuje 1 dzień."
+    "Montaż wiaty wielostanowiskowej nie odbywa się podczas jednej wizyty. W pierwszym etapie wykonuje się same stopy fundamentowe. Czas prac fundamentowych zależy od liczby słupów i warunków na działce.",
+    "Po zalaniu dołów beton musi dojrzeć, co trwa zwykle od 2 do 4 tygodni. Z tego powodu całe zadanie wymaga dwóch osobnych przyjazdów ekipy. Dopiero na związanych fundamentach stawia się konstrukcję."
    ]
   },
   {
@@ -40,7 +40,7 @@
   },
   {
    "pytanie": "Ile czasu trwa wykonanie samych fundamentów?",
-   "odpowiedz": "Fundamenty pod wiatę do 8 słupów wykonują 2 osoby w 1 dzień. Przy konstrukcji mającej powyżej 8 słupów prace fundamentowe trwają 2 dni i więcej."
+   "odpowiedz": "Czas prac fundamentowych zależy od liczby słupów i warunków na działce."
   },
   {
    "pytanie": "Czy zamontujecie wiatę kupioną w markecie lub u innego producenta?",

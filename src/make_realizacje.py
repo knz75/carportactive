@@ -77,88 +77,155 @@ def contact(town):
 
 def case_page(c):
     url = f"{SITE}/realizacje/{c['slug']}/"
-    figs = "\n".join(f'      <figure><a href="/img/realizacje/{f}.jpg"><img src="/img/realizacje/{f}.jpg" alt="{e(CAPTION[f])}" width="1200" height="900" decoding="async"></a><figcaption>{e(CAPTION[f])}</figcaption></figure>' for f in c["imgs"])
-    done = "\n".join(f"      <li>{e(x)}</li>" for x in c["done"])
-    mod = f'\n    <p class="note">Zobacz więcej o tym rozwiązaniu: <a href="{c["module"][0]}">{e(c["module"][1])}</a>.</p>' if c["module"] else ""
-    others = "".join(f'<li><a href="/realizacje/{o["slug"]}/">{e(o["h1"])}</a></li>' for o in CASES if o is not c)
+    imgs = c["imgs"]
+    done = "".join(f'<li><b>{i}</b><span>{e(x)}</span></li>' for i, x in enumerate(c["done"], 1))
+    mod = f'<p class="spec-more">Zobacz więcej o tym rozwiązaniu: <a href="{c["module"][0]}">{e(c["module"][1])}</a>.</p>' if c["module"] else ""
+    code = sheet_code("realizacje", f"R{CASES.index(c) + 1}")
+    st = stamp(code, c["h1"], kicker="Realizacja",
+               material="Realizacja u klienta. Stal S235, profile 100 × 100 mm",
+               big_label="Miejscowość", big_value=e(c["town"]))
+    text = (f'<p class="page-title" aria-hidden="true">{e(c["h1"])}</p><p class="page-lead">{e(c["lead"])}</p>'
+            f'<h2>Co zrobiliśmy</h2><ol class="spec-list">{done}</ol>{mod}')
+    spis = spis_list("Realizacje", [(f"/realizacje/{o['slug']}/", o["town"], f"R{n}", None) for n, o in enumerate(CASES, 1)],
+                     current=f"/realizacje/{c['slug']}/")
+    items = [(f"/img/realizacje/{f}.jpg", CAPTION[f], CAPTION[f], None) for f in imgs]
+    items += [(f"/img/realizacje/{o['imgs'][0]}.jpg", o["h1"], o["h1"], f"/realizacje/{o['slug']}/") for o in CASES if o is not c]
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "CarportActive", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Realizacje", "item": SITE + "/realizacje/"},
         {"@type": "ListItem", "position": 3, "name": c["h1"], "item": url}]}
-    body = f'''{header("realizacje")}
-<main>
-<section class="art-head">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Ścieżka"><a href="/">CarportActive</a> / <a href="/realizacje/">Realizacje</a> / {e(c["town"])}</nav>
-    <h1>{e(c["h1"])}</h1>
-    <p class="art-lead" style="max-width:720px">{e(c["lead"])}</p>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="works case-photos">
-{figs}
-    </div>
-  </div>
-</section>
-<section class="sec sec-zinc">
-  <div class="wrap"><div class="narrow">
-    <h2 class="sec-title">Co zrobiliśmy</h2>
-    <ul class="problems">
-{done}
-    </ul>{mod}
-  </div></div>
-</section>
-<section class="sec">
-  <div class="wrap"><div class="narrow">
-    <h2 class="sec-title">Inne realizacje</h2>
-    <ul class="link-list">{others}<li><a href="/realizacje/">Wszystkie realizacje</a></li></ul>
-  </div></div>
-</section>
-{contact(c["town"])}
-</main>
-{FOOTER}
-{FORM_JS}'''
+    docs = contact_doc(f"Chcesz podobną wiatę? Montujemy w całej Polsce, także w okolicy miejscowości {c['town']}. Napisz, jaki rozmiar Cię interesuje i gdzie ma stanąć wiata. Odezwiemy się w ciągu 24 godzin.")
+    body = sheet_layout("realizacje", code, st, docs, f"/realizacje/{c['slug']}/", text=text, spis=spis,
+                        photos=photo_stack(items, "Zdjęcia realizacji"))
     return page(f'{c["h1"]} | CarportActive', f'{c["lead"]} Realizacja CarportActive, miejscowość {c["town"]}.', url, body,
-                og_image=f'/img/realizacje/{c["imgs"][0]}.jpg', ld=ld)
+                og_image=f'/img/realizacje/{imgs[0]}.jpg', ld=ld)
+
+LEAD = ("Montujemy wiaty na terenie całego Mazowsza, ze szczególnym uwzględnieniem podwarszawskich miejscowości i okolic stolicy. "
+        "Dalsze wyjazdy w Polskę realizujemy po indywidualnym uzgodnieniu. Realizujemy montaże wszędzie tam, gdzie potrzebne są solidne wiaty.")
+
+def mazowsze_map(case_idx):
+    """Schemat Mazowsza w stylu rysunku: granice województw linią przerywaną, Mazowsze "podniesione" nad arkusz (cień),
+       rzeki, miasta orientacyjne, okręgi 20/40 km od bazy, miejscowości z obszaru działania (linki do /okolice/...)
+       i realizacje (linki; najechanie pokazuje zdjęcie). W rogu mała Polska z zaznaczonym Mazowszem."""
+    from make_okolice import TOWNS, CASE_POS, BASE, slug as town_slug
+    import map_data as M
+    KX, KY = 613.0, 1000.0
+    W, H = M.W, M.H
+    X = lambda lon: round((lon - M.LON0) * KX, 1)
+    Y = lambda lat: round((M.LAT1 - lat) * KY, 1)
+    LIFT = "translate(-16 -20)"
+    o = [f'<svg class="map" viewBox="0 0 {W} {H}" style="aspect-ratio:{W}/{H}" role="img" aria-label="Schemat województwa mazowieckiego: miejscowości, w których montujemy wiaty, i nasze realizacje">']
+    o.append('<defs><filter id="m-shadow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="16"/></filter>'
+             f'<clipPath id="m-clip"><path d="{M.MAZ}"/></clipPath></defs>')
+    o.append(f'<rect class="m-frame" x="2" y="2" width="{W - 4}" height="{H - 4}"/>')
+    # siatka co 0,5°
+    lon = 19.5
+    while lon < 23.3:
+        o.append(f'<path class="m-grid" d="M{X(lon)} 0V{H}"/><text class="m-tick" x="{X(lon) + 12}" y="{H - 22}">{str(lon).replace(".", ",")}°E</text>')
+        lon += 0.5
+    lat = 51.0
+    while lat < 53.6:
+        o.append(f'<path class="m-grid" d="M0 {Y(lat)}H{W}"/><text class="m-tick" x="18" y="{Y(lat) - 14}">{str(lat).replace(".", ",")}°N</text>')
+        lat += 0.5
+    # sąsiednie województwa
+    o.append('<g class="m-woj">' + "".join(f'<path d="{p}"/>' for p in M.NEIGH) + '</g>')
+    # cień i podniesione Mazowsze
+    o.append(f'<path class="m-shadow" d="{M.MAZ}" filter="url(#m-shadow)" transform="translate(10 14)"/>')
+    o.append(f'<g transform="{LIFT}"><path class="m-maz" d="{M.MAZ}"/>')
+    # rzeki (schematycznie), przycięte do Mazowsza
+    rivers = [("Wisła", [(51.42, 21.97), (51.56, 21.86), (51.69, 21.56), (51.80, 21.28), (51.93, 21.23), (51.98, 21.21), (52.05, 21.17), (52.10, 21.13),
+                         (52.17, 21.07), (52.23, 21.045), (52.29, 20.99), (52.33, 20.95), (52.37, 20.92), (52.40, 20.86), (52.42, 20.77), (52.44, 20.70),
+                         (52.43, 20.60), (52.39, 20.45), (52.39, 20.20), (52.47, 19.95), (52.55, 19.70), (52.60, 19.45), (52.65, 19.07)], (51.62, 21.70)),
+              ("Narew", [(53.08, 21.57), (52.88, 21.40), (52.75, 21.15), (52.70, 21.08), (52.58, 21.05), (52.51, 21.06), (52.47, 20.98), (52.44, 20.86),
+                         (52.43, 20.76), (52.44, 20.70)], (52.86, 21.42)),
+              ("Bug", [(52.62, 22.70), (52.70, 21.86), (52.59, 21.46), (52.53, 21.20), (52.51, 21.10)], (52.66, 22.05)),
+              ("Pilica", [(51.55, 20.05), (51.63, 20.58), (51.70, 20.90), (51.78, 21.19), (51.82, 21.26)], (51.60, 20.35))]
+    o.append('<g clip-path="url(#m-clip)">')
+    for nm, pts, _ in rivers:
+        o.append('<path class="m-river" d="M' + " L".join(f"{X(b)} {Y(a)}" for a, b in pts) + '"/>')
+    o.append('</g>')
+    for nm, _, (a, b) in rivers:
+        o.append(f'<text class="m-river-t" x="{X(b)}" y="{Y(a)}">{nm}</text>')
+    # miasta orientacyjne
+    for nm, a, b in (("Radom", 51.4027, 21.1471), ("Płock", 52.5463, 19.7065), ("Siedlce", 52.1676, 22.2902),
+                     ("Ostrołęka", 53.0786, 21.5752), ("Ciechanów", 52.8813, 20.6198)):
+        x, y = X(b), Y(a)
+        o.append(f'<g class="m-ref"><rect x="{x - 9}" y="{y - 9}" width="18" height="18"/><text x="{x + 24}" y="{y + 16}">{nm}</text></g>')
+    # okręgi od bazy
+    bx, by = X(BASE[2]), Y(BASE[1])
+    for r_km in (20, 40):
+        r = round(r_km * KY / 111.2, 1)
+        o.append(f'<circle class="m-ring" cx="{bx}" cy="{by}" r="{r}"/>')
+    r40 = round(40 * KY / 111.2, 1)
+    o.append(f'<text class="m-ring-t" x="{round(bx - r40 * 0.71 - 10, 1)}" y="{round(by + r40 * 0.71 + 40, 1)}" text-anchor="end">R 40 km</text>')
+    # miejscowości z obszaru działania
+    for n, la, lo in TOWNS:
+        if n == "Pruszków":
+            continue
+        x, y = X(lo), Y(la)
+        o.append(f'<a class="m-town" href="/okolice/{town_slug(n)}/"><title>Wiaty garażowe - {e(n)}</title>'
+                 f'<circle cx="{x}" cy="{y}" r="13"/><text x="{x + 24}" y="{y - 22}">{e(n)}</text></a>')
+    # baza
+    o.append(f'<a class="m-base" href="/okolice/pruszkow/"><title>Baza - Pruszków</title><rect x="{bx - 16}" y="{by - 16}" width="32" height="32"/>'
+             f'<text x="{bx - 30}" y="{by - 34}" text-anchor="end">Baza - Pruszków</text></a>')
+    # realizacje (podpisy rozsunięte ręcznie, żeby się nie nakładały)
+    LBL = {"wiata-warszawa": (34, -40, "start"), "wiata-serock": (44, 18, "start"), "wiata-konstancin-jeziorna": (44, -16, "start"),
+           "wiata-otwock-maly": (44, 58, "start"), "wiata-piskorka": (0, 86, "middle"), "wiata-chrzanow-maly": (-40, 2, "end"),
+           "wiata-zyrardow": (-30, 72, "end")}
+    for c in CASES:
+        la, lo = CASE_POS[c["slug"]]
+        x, y = X(lo), Y(la)
+        dx, dy, an = LBL.get(c["slug"], (40, 16, "start"))
+        o.append(f'<a class="m-case" href="/realizacje/{c["slug"]}/" data-i="{case_idx[c["slug"]]}"><title>{e(c["h1"])}</title>'
+                 f'<circle class="m-halo" cx="{x}" cy="{y}" r="38"/><circle cx="{x}" cy="{y}" r="22"/>'
+                 f'<text x="{x + dx}" y="{y + dy}" text-anchor="{an}">{e(c["town"])}</text></a>')
+    o.append('</g>')
+    # legenda (lewy górny róg)
+    lx, ly = 40, 40
+    o.append(f'<g class="m-legend"><rect x="{lx}" y="{ly}" width="660" height="290"/>'
+             f'<circle class="m-leg-case" cx="{lx + 50}" cy="{ly + 60}" r="20"/><text x="{lx + 100}" y="{ly + 76}">nasze realizacje</text>'
+             f'<circle class="m-leg-town" cx="{lx + 50}" cy="{ly + 128}" r="13"/><text x="{lx + 100}" y="{ly + 144}">obszar działania</text>'
+             f'<rect class="m-leg-base" x="{lx + 34}" y="{ly + 180}" width="32" height="32"/><text x="{lx + 100}" y="{ly + 210}">baza</text>'
+             f'<path class="m-leg-woj" d="M{lx + 24} {ly + 256}H{lx + 76}"/><text x="{lx + 100}" y="{ly + 268}">granica województwa</text></g>')
+    # mała Polska (lewy dolny róg)
+    x0, y0, x1, y1 = M.PL_BOX
+    s = 640 / (x1 - x0)
+    iw, ih = round((x1 - x0) * s), round((y1 - y0) * s)
+    ix, iy = 40, H - ih - 120
+    o.append(f'<g class="m-inset"><rect x="{ix - 20}" y="{iy - 20}" width="{iw + 40}" height="{ih + 90}"/>'
+             f'<g transform="translate({ix - x0 * s:.1f} {iy - y0 * s:.1f}) scale({s:.4f})">'
+             + "".join(f'<path class="m-pl" d="{p}"/>' for p in M.PL) + f'<path class="m-pl-maz" d="{M.PL_MAZ}"/></g>'
+             f'<text x="{ix + iw / 2:.0f}" y="{iy + ih + 52}" text-anchor="middle">Polska</text></g>')
+    # podziałka i północ (prawy dolny / górny róg)
+    s50 = round(50 * KY / 111.2, 1)
+    sx, sy = round(W - s50 - 80, 1), H - 90
+    o.append(f'<g class="m-scale"><path d="M{sx} {sy}H{round(sx + s50, 1)}M{sx} {sy - 16}V{sy + 16}M{round(sx + s50, 1)} {sy - 16}V{sy + 16}M{round(sx + s50 / 2, 1)} {sy - 9}V{sy + 9}"/>'
+             f'<text x="{round(sx + s50 / 2, 1)}" y="{sy - 30}" text-anchor="middle">50 km</text></g>')
+    nx, ny = W - 130, 120
+    o.append(f'<g class="m-north"><path d="M{nx} {ny + 110}L{nx} {ny}M{nx - 26} {ny + 50}L{nx} {ny}L{nx + 26} {ny + 50}"/><text x="{nx}" y="{ny + 170}" text-anchor="middle">N</text></g>')
+    o.append('</svg>')
+    return "".join(o)
 
 def index_page():
-    def fig(f, cap, slug):
-        img = f'<img src="/img/realizacje/{f}.jpg" alt="{e(cap)}" width="800" height="600" loading="lazy" decoding="async">'
-        link = f"/realizacje/{slug}/" if slug else f"/img/realizacje/{f}.jpg"
-        return f'      <figure><a href="{link}">{img}</a><figcaption>{e(cap)}</figcaption></figure>'
-    figs = "\n".join(fig(f, c, s) for f, c, s in ALL)
-    towns = "".join(f'<li><a href="/realizacje/{c["slug"]}/">{e(c["h1"])}</a></li>' for c in CASES)
-    body = f'''{header("realizacje")}
-<main>
-<section class="art-head">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Ścieżka"><a href="/">CarportActive</a> / Realizacje</nav>
-    <h1>Nasze realizacje</h1>
-    <p class="art-lead" style="max-width:720px">Wiaty, które postawiliśmy u klientów: przy domu, przy garażu, nad wjazdem i na tarasie. Konstrukcja w kolorze antracyt RAL 7016, przęsła w kolorze orzech, ciemny orzech albo antracyt.</p>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="works">
-{figs}
-    </div>
-  </div>
-</section>
-<section class="sec sec-zinc">
-  <div class="wrap"><div class="narrow">
-    <h2 class="sec-title">Realizacje według miejscowości</h2>
-    <ul class="link-list">{towns}</ul>
-  </div></div>
-</section>
-{contact("Twojej")}
-</main>
-{FOOTER}
-{FORM_JS}'''
-    body = body.replace("także w okolicy miejscowości Twojej.", "także w Twojej okolicy.")
+    url = SITE + "/realizacje/"
+    case_idx = {}
+    items = []
+    for i, (f, cap, sl) in enumerate(ALL):
+        if sl and sl not in case_idx:
+            case_idx[sl] = i
+        items.append((f"/img/realizacje/{f}.jpg", cap, cap, f"/realizacje/{sl}/" if sl else None))
+    spis = spis_list("Spis realizacji", [(f"/realizacje/{c['slug']}/", c["town"], f"R{n}", case_idx[c["slug"]]) for n, c in enumerate(CASES, 1)])
+    st = stamp(page_code("/realizacje/"), "Nasze realizacje", kicker="Realizacje i obszar działania", material="Wiaty u klientów, Warszawa i Mazowsze")
+    text = f'<p class="page-title" aria-hidden="true">Nasze realizacje</p><p class="page-lead">{e(LEAD)}</p>'
+    drawing = f'<div class="map-box">{mazowsze_map(case_idx)}<p class="map-more"><a href="/okolice/">Lista miejscowości, do których dojeżdżamy &#8594;</a></p></div>'
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "CarportActive", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Realizacje", "item": url}]}
+    body = sheet_layout("realizacje", page_code("/realizacje/"), st, contact_doc(), "/realizacje/", text=text, spis=spis,
+                        photos=photo_stack(items, "Zdjęcia realizacji"), drawing=drawing, draw_w="54%", draw_ar=0.93)
     return page("Realizacje - stalowe wiaty garażowe i przęsła żaluzjowe | CarportActive",
-                "Zdjęcia wiat CarportActive u klientów: Warszawa, Serock, Konstancin-Jeziorna, Otwock Mały, Żyrardów i okolice. Przęsła żaluzjowe, wiaty wielostanowiskowe, zadaszenie tarasu.",
-                SITE + "/realizacje/", body, og_image="/img/realizacje/r01-wiata-przesla-orzech.jpg")
+                "Zdjęcia wiat CarportActive u klientów: Warszawa, Serock, Konstancin-Jeziorna, Otwock Mały, Żyrardów i okolice. Montujemy na całym Mazowszu, dalsze wyjazdy po uzgodnieniu.",
+                url, body, og_image="/img/realizacje/r01-wiata-przesla-orzech.jpg", ld=ld)
 
 if __name__ == "__main__":
     os.makedirs("static/realizacje", exist_ok=True)

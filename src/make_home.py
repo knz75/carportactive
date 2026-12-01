@@ -23,24 +23,164 @@ WORKS = [
 
 FAQ = [
  ("Czy na wiatę garażową potrzebne jest pozwolenie na budowę?",
-  "Zazwyczaj nie*. Zgodnie z polskim Prawem Budowlanym wiaty o powierzchni zabudowy do 35 m² (a na działkach z budynkiem mieszkalnym nawet do 50 m²) nie wymagają pozwolenia na budowę. Modele 3 × 6 m (18 m²) i 4 × 6 m (24 m²) mieszczą się w limicie 35 m². Model 6 × 6 m (36 m²) go przekracza, więc zasady dla niego sprawdź w lokalnym urzędzie. *Zasady zależą od lokalizacji i miejscowego planu zagospodarowania - zawsze zweryfikuj je w lokalnym urzędzie (urząd gminy lub starostwo powiatowe)."),
+  "Zazwyczaj nie*. Zgodnie z polskim Prawem Budowlanym wiaty o powierzchni zabudowy do 35 m² nie wymagają pozwolenia na budowę. Modele 3 × 6 m (18 m²) i 4 × 6 m (24 m²) mieszczą się w limicie 35 m². Model 6 × 6 m (36 m²) go przekracza, więc zasady dla niego sprawdź w lokalnym urzędzie. *Zasady zależą od lokalizacji i miejscowego planu zagospodarowania - zawsze zweryfikuj je w lokalnym urzędzie (urząd gminy lub starostwo powiatowe)."),
  ("Czy mogę zamówić samą wiatę, a moduły dokupić w przyszłości?",
   "Tak. Każda wiata CarportActive ma zunifikowane otwory montażowe i zapas wytrzymałości konstrukcyjnej. Możesz zamontować samo zadaszenie dziś, a moduł sportowy, ściankę dla dzieci czy panel narzędziowy dokręcić w kolejnym sezonie."),
  ("Jak wygląda przygotowanie podłoża i montaż?",
-  "Wiatę montujemy na stopach fundamentowych (punktowych) albo na istniejącej płycie betonowej lub kostce z odpowiednim podbudowaniem. Sam montaż gotowej, ocynkowanej konstrukcji na działce klienta zajmuje zazwyczaj 1 dzień roboczy."),
+  "Wiatę montujemy na stopach fundamentowych (punktowych) albo na istniejącej płycie betonowej lub kostce z odpowiednim podbudowaniem. Czas montażu wiaty zależy od jej wielkości i złożoności, ustalamy go indywidualnie."),
 ]
 
-def build(robots="index, follow", guides_html=""):
-    tiles = "\n".join(f'''      <a class="tile" href="/moduly/{s}/">
-        <img src="/img/{img}" alt="Wiata CarportActive - {e(n.lower())}" width="800" height="600" loading="lazy" decoding="async">
-        <h3>{e(n)}</h3>
-        <p>{e(d)}</p>
-        <span class="more">Zobacz moduł</span>
-      </a>''' for s, img, n, d in MODS)
+# Wyposażenie wiaty: pola wyboru obok rysunku (zwykły HTML - tekst czytają wyszukiwarki)
+CFG = '''        <aside class="cfg" aria-label="Wyposażenie wiaty">
+          <p class="cfg-title">Wyposażenie</p>
+          <label><input type="checkbox" data-opt="walls"><span>Ściany</span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
+          <label><input type="checkbox" data-opt="gut" checked><span>Rynna i rura spustowa</span></label>
+          <label><input type="checkbox" data-opt="shed"><span>Pomieszczenie gospodarcze</span><small>z tyłu wiaty</small></label>
+          <label><input type="checkbox" data-opt="garage"><span>Garaż</span><small>ściany z 3 stron, bramy z przodu</small></label>
+          <a class="cfg-open" href="/konfigurator/" target="_blank" rel="noopener">Otwórz w osobnym oknie &#8599;</a>
+        </aside>'''
 
-    works = "\n".join(f'      <figure><a href="{("/realizacje/" + sl + "/") if sl else ("/img/realizacje/" + f + ".jpg")}"><img src="/img/realizacje/{f}.jpg" alt="{e(c)}" width="800" height="600" loading="lazy" decoding="async"></a><figcaption>{e(c)}</figcaption></figure>' for f, c, sl in WORKS)
-    strip = "\n      ".join(f'<a href="/moduly/{s}/">{e(n)}</a>' for s, img, n, d in MODS) + '\n      <a href="/dodatki/ca-stand/">Stojaki na narzędzia</a>'
+VIEWS = '''        <figure class="view">
+          <svg id="view-a" role="img" aria-label="Widok z przodu (główny) wiaty"></svg>
+        </figure>
+        <figure class="view">
+          <svg id="view-b" role="img" aria-label="Widok z lewej wiaty"></svg>
+        </figure>
+        <figure class="view">
+          <svg id="view-c" role="img" aria-label="Widok z góry wiaty"></svg>
+        </figure>
+        <figure class="view view-iso">
+          <svg id="view-d" role="img" aria-label="Widok poglądowy wiaty"></svg>
+          <span class="iso-hint">przeciągnij - obrót, kółko - zoom</span>
+        </figure>'''
+
+def build_app():
+    """Konfigurator w osobnym oknie: ten sam rysunek i wyposażenie, bez arkusza. Konfiguracja przychodzi w adresie (#w=...)."""
+    # zamiast linku "osobne okno" - podsumowanie wiaty (to samo, co w wycenie) i przycisk wyceny z tą wiatą
+    cfg = CFG.replace('<a class="cfg-open" href="/konfigurator/" target="_blank" rel="noopener">Otwórz w osobnym oknie &#8599;</a>',
+                      '<table class="cfg-spec"><tbody data-k="spec"></tbody></table><a class="cfg-open app-quote" href="/#wycena">Wyślij do wyceny &#8594;</a>')
+    body = f'''<header class="app-bar">
+  <a class="island-logo" href="/"><img class="island-icon" src="/favicon.svg" alt="" width="26" height="26">Carport<span>Active</span></a>
+  <span class="app-name">Konfigurator wiaty</span>
+  <nav class="app-links"><a class="app-quote" href="/#wycena">Wycena tej wiaty</a><a class="app-back" href="/">Wróć do arkusza</a></nav>
+</header>
+<main class="app-sheet">
+  <h1 class="visually-hidden">Konfigurator wiaty CarportActive</h1>
+  <div class="fg fg-cfg" id="rysunek" data-app="1" data-w="6000" data-l="6000" data-h="2700">
+{cfg}
+{VIEWS}
+  </div>
+</main>
+<script src="{ver("/js/arkusz.js")}" defer></script>'''
+    return page("Konfigurator wiaty | CarportActive", "Konfigurator stalowej wiaty CarportActive: wymiary, ściany, rynna, pomieszczenie gospodarcze i garaż.",
+                SITE + "/konfigurator/", body, robots="noindex, follow").replace("<body>", '<body class="app">', 1)
+
+def build(robots="index, follow", guides_html=""):
+    # --- dokumenty nad arkuszem ---
+    mods = "\n".join(f'''      <a href="/moduly/{s}/">
+        <img src="/img/{img}" alt="Wiata CarportActive - {e(n.lower())}" width="800" height="600" loading="lazy" decoding="async">
+        <span><h3>{e(n)}</h3><p>{e(d)}</p></span>
+      </a>''' for s, img, n, d in MODS) + '''
+      <a href="/dodatki/ca-stand/">
+        <img src="/img/ca-stand/ca-stand-linia.jpg" alt="Metalowe stojaki na narzędzia ogrodowe CA-Stand" width="800" height="600" loading="lazy" decoding="async">
+        <span><h3>Stojaki CA-Stand</h3><p>Łopata do śniegu, miotła i grabie w jednym miejscu. Stoją same, bez wiercenia w elewacji. Od 300 zł.</p></span>
+      </a>'''
+    doc_mod = doc("moduly", "Jedna wiata, wiele zastosowań", f'''<p class="doc-lead">Każdy moduł mocujemy do słupów tej samej wiaty. Możesz zacząć od samego zadaszenia i dołożyć moduł w kolejnym sezonie.</p>
+    <div class="doc-mods">
+{mods}
+    </div>''', "Moduły i dodatki")
+
+    doc_spec = doc("wymiary", "Wymiary i ceny", '''<p class="doc-lead">Trzy sprawdzone rozmiary bazowe, wysokość 2,7 m, słupy z profilu 100 x 100 x 3 mm. Każdy wymiar możemy też zrobić indywidualnie.</p>
+    <div class="table-scroll">
+    <table class="spec-table">
+      <thead><tr><th class="poz">Poz.</th><th>Wymiar</th><th>Wariant</th><th>Dla kogo</th><th class="num">Cena brutto*</th></tr></thead>
+      <tbody>
+        <tr><td class="poz">1</td><td class="dim">3 × 6 m</td><td>Jednostanowiskowa<br><small>18 m²</small></td><td class="desc">Jeden samochód osobowy, wąskie podjazdy i mniejsze działki.</td><td class="num">16 500 zł</td></tr>
+        <tr><td class="poz">2</td><td class="dim">4 × 6 m</td><td>Jednostanowiskowa szeroka<br><small>24 m²</small></td><td class="desc">Duży SUV i miejsce z boku na moduł sportowy, rowery albo warsztat.</td><td class="num">17 605 zł</td></tr>
+        <tr><td class="poz">3</td><td class="dim">6 × 6 m</td><td>Dwustanowiskowa<br><small>36 m²</small></td><td class="desc">Dwa samochody i duża połać pod Solar Box, do 12 paneli PV.</td><td class="num">21 949 zł</td></tr>
+        <tr class="spec-group"><td colspan="5">Prace i dodatki</td></tr>
+        <tr><td class="poz">4</td><td colspan="2" class="item">Fundamenty i montaż</td><td class="desc">Stopy fundamentowe poniżej strefy przemarzania i montaż konstrukcji. Dwa przyjazdy ekipy.</td><td class="num">od ok. 4 000 zł*</td></tr>
+        <tr><td class="poz">5</td><td colspan="2" class="item">Wywóz ziemi i gruzu</td><td class="desc">Ziemia z wykopów pod słupy i gruz po pracach.</td><td class="num">do uzgodnienia*</td></tr>
+        <tr><td class="poz">6</td><td colspan="2" class="item">Elektryka i oświetlenie</td><td class="desc">Prąd i oświetlenie pod wiatą.</td><td class="num">do uzgodnienia*</td></tr>
+        <tr><td class="poz">7</td><td colspan="2" class="item">Wymiar niestandardowy</td><td class="desc">Inny wymiar, kształt albo układ słupów.</td><td class="num">do uzgodnienia*</td></tr>
+        <tr><td class="poz">8</td><td colspan="2" class="item">Pomiar na miejscu</td><td class="desc">Przyjazd, pomiar i sprawdzenie podłoża. Zwracamy przy zakupie wiaty u nas.</td><td class="num">300 zł*</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="footnote">*Ceny poz. 1-3 to ceny bazowe konstrukcji, bez fundamentów i montażu. Żadna cena nie jest ostateczna. Pozycje „do uzgodnienia” wyceniamy po pomiarze. To projekty policzone przez inżyniera - każdy inny wymiar i układ liczymy indywidualnie po pomiarze na miejscu. Jak liczymy fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>
+    <p class="footnote">Wiaty do 35 m² zazwyczaj nie wymagają pozwolenia na budowę. Zasady zależą od lokalizacji i miejscowego planu zagospodarowania - zawsze zweryfikuj je w urzędzie gminy lub starostwie powiatowym.</p>''', "Specyfikacja")
+
+    doc_kup = doc("jak-kupic", "Jak kupić", '''<p class="doc-lead">Od pierwszego kontaktu do rozpoczęcia prac - krok po kroku.</p>
+    <ol class="steps steps-light">
+      <li><div><strong>Kontakt</strong><span>Dzwonisz, piszesz albo wysyłasz formularz. Najlepiej dołącz zdjęcia miejsca i przybliżone wymiary.</span></div></li>
+      <li><div><strong>Pomiar na miejscu - 300 zł</strong><span>Przyjeżdżamy, mierzymy i sprawdzamy podłoże. 300 zł zwracamy przy zakupie wiaty u nas.</span></div></li>
+      <li><div><strong>Umowa</strong><span>Po pomiarze dostajesz wycenę całości. Jeśli pasuje, podpisujemy umowę z zakresem prac i terminem.</span></div></li>
+      <li><div><strong>Płatność</strong><span>Według warunków zapisanych w umowie.</span></div></li>
+      <li><div><strong>Rozpoczęcie prac</strong><span>Najpierw fundamenty, a gdy beton dojrzeje - montaż konstrukcji.</span></div></li>
+    </ol>
+    <p class="footnote">Jak wyglądają fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>''', "Jak kupić")
+
     faq = "\n".join(f'    <details class="faq-item"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
+    doc_faq = doc("faq", "Pytania", f'''{faq}
+    <!--PORADNIK-HOME:START-->{guides_html}<!--PORADNIK-HOME:END-->''', "Pytania i porady")
+
+    doc_ai = doc("ai", "Zobacz wiatę na swoim podwórku", '''<p class="doc-lead">Nie musisz sobie wyobrażać, jak to będzie wyglądać. Wizualizator AI pokaże wiatę na zdjęciu Twojego podjazdu.</p>
+    <ol class="steps">
+      <li><div><strong>Zrób zdjęcie podjazdu</strong><span>Wystarczy zwykłe zdjęcie z telefonu.</span></div></li>
+      <li><div><strong>Zaznacz miejsce na wiatę</strong><span>Na siatce pokazujesz, gdzie mają stanąć słupy.</span></div></li>
+      <li><div><strong>Dostajesz 3 warianty</strong><span>Porównujesz je i wysyłasz nam ten, który pasuje.</span></div></li>
+    </ol>
+    <p style="margin-top:22px"><a class="btn btn-green" href="/ai/">Wgraj zdjęcie podjazdu</a></p>''', "Wizualizacja AI")
+
+    # wycena wiaty z rysunku: specyfikację wypełnia skrypt rysunku; do zapytania dołączamy specyfikację i link do tego rysunku
+    doc_quote = doc("wycena", "Wycena wiaty", f'''<p class="doc-lead">Wyślij nam wiatę, którą narysowałeś na arkuszu. Odezwiemy się z wyceną w ciągu 24 godzin.</p>
+    <div class="table-scroll">
+    <table class="spec-table quote-table"><tbody data-k="spec"><tr><td>Wymiary</td><td>6000 × 6000 × 2700 mm</td></tr></tbody></table>
+    </div>
+    <p class="footnote"><a data-k="speclink" href="/konfigurator/" target="_blank" rel="noopener">Otwórz ten rysunek &#8599;</a> - link do rysunku dołączamy do zapytania.</p>
+    {form([], placeholder="Miejscowość, termin, pytania", button="Wyślij do wyceny", fid="q", spec=True)}''', "Karta wyceny")
+
+    docs = "\n".join([doc_quote, doc_spec, doc_kup, doc_faq, doc_ai, contact_doc()])
+
+    # --- naklejki: realizacje ---
+    rots = [-4, 3, -2, 5, -6, 2]
+    works = [sticker(f"/img/realizacje/{f}.jpg", c, c, ("/realizacje/" + sl + "/") if sl else "/realizacje/", rots[i % len(rots)], lazy=i > 0)
+             for i, (f, c, sl) in enumerate(WORKS)]
+
+    field = f'''      <div class="fg fg-cfg" id="rysunek" data-w="6000" data-l="6000" data-h="2700">
+{CFG}
+        <figure class="view">
+          <svg id="view-a" role="img" aria-label="Widok z przodu (główny) wiaty: szerokość 6000 mm, wysokość 2700 mm"></svg>
+        </figure>
+        <figure class="view">
+          <svg id="view-b" role="img" aria-label="Widok z lewej: długość 6000 mm, rozstaw słupów 3000 mm, dach ze spadkiem, rynna i rura spustowa"></svg>
+        </figure>
+        <figure class="view">
+          <svg id="view-c" role="img" aria-label="Widok z góry wiaty z dwoma samochodami i rynną"></svg>
+        </figure>
+        <figure class="view view-iso">
+          <svg id="view-d" role="img" aria-label="Widok poglądowy konstrukcji stalowej wiaty"></svg>
+          <span class="iso-hint">przeciągnij - obrót, kółko - zoom</span>
+        </figure>
+      </div>
+      <div class="fg-foot">
+        <div class="notes">
+          <h2>Uwagi</h2>
+          <p class="opis">Wiata <span data-k="n-dims">6000 × 6000 × 2700 mm</span>, powierzchnia <span data-k="n-area">36,0 m²</span>. Stal S235, ocynk + proszek RAL 7016.</p>
+          <ol>
+            <li>Słupy 100 × 100 mm: <span data-k="n-posts">9 szt.</span>, 15-35 cm pod kostką. Boki co ok. 2,2 m, tył co ok. 3 m, przód do 6 m (wjazd).</li>
+            <li>Dach: blacha T55, spadek 2°, poprzeczki: <span data-k="n-purlins">4 szt.</span><span data-k="n-gut">, rynna i rura spustowa Ø90 za słupem</span>.</li>
+            <li>Wyposażenie: <span data-k="n-equip">bez ścian</span>.</li>
+            <li>Rysunek poglądowy - wymiary i cenę potwierdzamy po pomiarze.</li>
+          </ol>
+          <p class="price-note" data-k="pricenote">*Bez fundamentów i montażu.</p>
+        </div>
+        {stamp("CA-01-W6000×6000×2700", "Wiata, która robi więcej", kicker="Stalowe wiaty garażowe z modułami",
+               extra=[("Masa wiaty", "ok. 640 kg", "mass"), ("Blacha T55", "ok. 200 kg", "sheet"), ("Ściany", "-", "walls"), ("Pow. wiaty", "36,0 m²", "area")],
+               material="Stal S235, ocynk + malowanie proszkowe RAL 7016",
+               big_label="Cena konstrukcji*", big_value='<span data-k="price">21 949 zł brutto</span>')}
+      </div>'''
+
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE + "/#organization", "name": "CarportActive", "url": SITE + "/",
          "description": "Producent stalowych wiat modułowych i carportów fotowoltaicznych ze stali konstrukcyjnej S235.", "areaServed": "PL"},
@@ -51,131 +191,9 @@ def build(robots="index, follow", guides_html=""):
          "offers": {"@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": "16500", "highPrice": "21949", "offerCount": "3",
                     "availability": "https://schema.org/MadeToOrder", "url": SITE + "/#wymiary"}},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
-    body = f'''{header()}
-<main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="hero-kicker">Stalowe wiaty garażowe z modułami</p>
-      <h1>Wiata, która robi więcej</h1>
-      <p class="hero-sub">Wiata ze stali S235, do której dokręcasz to, czego potrzebujesz: drabinkę, panel na narzędzia, plac zabaw, przechowalnię rowerów albo panele PV. Od razu albo za rok.</p>
-      <div class="actions">
-        <a class="btn btn-green" href="#kontakt">Zapytaj o wycenę</a>
-        <a class="btn btn-ghost" href="/ai/">Zobacz wiatę na swoim podwórku (AI)</a>
-      </div>
-    </div>
-    <figure class="hero-photo">
-      <img src="/img/realizacje/r01-wiata-przesla-orzech.jpg" alt="Stalowa wiata CarportActive w kolorze antracyt z przęsłami żaluzjowymi orzech" width="1600" height="1201" decoding="async" fetchpriority="high">
-      <figcaption>Nasza realizacja: wiata z przęsłami w kolorze orzech</figcaption>
-    </figure>
-  </div>
-  <nav class="mod-strip" aria-label="Moduły">
-    <div class="wrap">
-      {strip}
-    </div>
-  </nav>
-</section>
-
-<section class="sec" id="moduly">
-  <div class="wrap">
-    <h2 class="sec-title">Jedna wiata, wiele zastosowań</h2>
-    <p class="sec-intro">Każdy moduł mocujemy do słupów tej samej wiaty. Możesz zacząć od samego zadaszenia i dołożyć moduł w kolejnym sezonie.</p>
-    <div class="tiles">
-{tiles}
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-zinc" id="realizacje">
-  <div class="wrap">
-    <h2 class="sec-title">Nasze realizacje</h2>
-    <p class="sec-intro">Wiaty, które postawiliśmy u klientów. Konstrukcja w kolorze antracyt RAL 7016, przęsła i dodatki dopasowane do domu.</p>
-    <div class="works">
-{works}
-    </div>
-    <p style="margin-top:24px"><a class="btn btn-outline" href="/realizacje/">Zobacz wszystkie realizacje</a></p>
-  </div>
-</section>
-
-<section class="sec" aria-label="Konstrukcja" style="border-bottom:1px solid var(--line)">
-  <div class="wrap specs">
-    <div class="spec"><h3>Stal S235</h3><p>Pełna stal konstrukcyjna, spawana, a nie cienka profilówka z marketu.</p></div>
-    <div class="spec"><h3>Ocynk ogniowy</h3><p>Ocynk i malowanie proszkowe, które nie łuszczą się po pierwszej zimie.</p></div>
-    <div class="spec"><h3>Zapas nośności</h3><p>Słupy i fundament liczone tak, żeby dołożyć moduł bez przeróbek i cięcia stali.</p></div>
-    <div class="spec"><h3>Montaż w 1 dzień</h3><p>Projektujemy, spawamy i montujemy w całej Polsce.</p></div>
-  </div>
-</section>
-
-<section class="sec sec-dark" id="ai">
-  <div class="wrap ai-grid">
-    <div>
-      <h2 class="sec-title">Zobacz wiatę na swoim podwórku</h2>
-      <p class="sec-intro">Nie musisz sobie wyobrażać, jak to będzie wyglądać. Wizualizator AI pokaże wiatę na zdjęciu Twojego podjazdu.</p>
-      <a class="btn btn-green" href="/ai/">Wgraj zdjęcie podjazdu</a>
-    </div>
-    <ol class="steps">
-      <li><div><strong>Zrób zdjęcie podjazdu</strong><span>Wystarczy zwykłe zdjęcie z telefonu.</span></div></li>
-      <li><div><strong>Zaznacz miejsce na wiatę</strong><span>Na siatce pokazujesz, gdzie mają stanąć słupy.</span></div></li>
-      <li><div><strong>Dostajesz 3 warianty</strong><span>Porównujesz je i wysyłasz nam ten, który pasuje.</span></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="sec" id="wymiary">
-  <div class="wrap">
-    <h2 class="sec-title">Wymiary</h2>
-    <p class="sec-intro">Trzy sprawdzone rozmiary bazowe, wysokość 2,7 m, słupy z profilu 100 x 100 x 3 mm. Każdy wymiar możemy też zrobić indywidualnie.</p>
-    <div class="table-scroll">
-    <table class="sizes">
-      <thead><tr><th>Wymiar</th><th>Wariant</th><th>Cena brutto*</th><th>Dla kogo</th></tr></thead>
-      <tbody>
-        <tr><td class="dim">3 × 6 m</td><td class="name">Jednostanowiskowa<br><small>18 m²</small></td><td class="price-cell">16 500 zł</td><td class="desc">Jeden samochód osobowy, wąskie podjazdy i mniejsze działki.</td></tr>
-        <tr><td class="dim">4 × 6 m</td><td class="name">Jednostanowiskowa szeroka<br><small>24 m²</small></td><td class="price-cell">17 605 zł</td><td class="desc">Duży SUV i miejsce z boku na moduł sportowy, rowery albo warsztat.</td></tr>
-        <tr><td class="dim">6 × 6 m</td><td class="name">Dwustanowiskowa<br><small>36 m²</small></td><td class="price-cell">21 949 zł</td><td class="desc">Dwa samochody i duża połać pod Solar Box, do 12 paneli PV.</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="footnote">*Ceny bazowe konstrukcji, bez fundamentów i montażu. To projekty policzone przez inżyniera - każdy inny wymiar i układ liczymy indywidualnie po pomiarze na miejscu. Jak liczymy fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>
-    <p class="footnote">Wiaty do 35 m² zazwyczaj nie wymagają pozwolenia na budowę. Zasady zależą od lokalizacji i miejscowego planu zagospodarowania - zawsze zweryfikuj je w urzędzie gminy lub starostwie powiatowym.</p>
-  </div>
-</section>
-
-<section class="sec sec-zinc">
-  <div class="wrap split">
-    <img src="/img/ca-stand/ca-stand-linia.jpg" alt="Metalowe stojaki na narzędzia ogrodowe CA-Stand" width="1600" height="873" loading="lazy" decoding="async">
-    <div>
-      <h2 class="sec-title">Stojaki na narzędzia CA-Stand</h2>
-      <p class="sec-intro" style="margin-bottom:16px">Łopata do śniegu, miotła i grabie w jednym miejscu przy drzwiach albo na podwórku. Stoją same, bez wiercenia w elewacji, w tym samym stylu co wiata.</p>
-      <p class="price"><small>od</small>300 zł</p>
-      <a class="btn btn-outline" href="/dodatki/ca-stand/">Zobacz modele</a>
-    </div>
-  </div>
-</section>
-
-<!--PORADNIK-HOME:START-->{guides_html}<!--PORADNIK-HOME:END-->
-
-<section class="sec" id="faq">
-  <div class="wrap"><div class="narrow">
-    <h2 class="sec-title">Pytania</h2>
-{faq}
-  </div></div>
-</section>
-
-<section class="sec sec-dark" id="kontakt">
-  <div class="wrap contact-grid">
-    <div>
-      <h2 class="sec-title">Zaprojektujmy Twoją wiatę</h2>
-      <p class="sec-intro">Napisz, jaki rozmiar i moduł Cię interesują. Odezwiemy się w ciągu 24 godzin z propozycją techniczną i wyceną.</p>
-      <p style="color:#aab1b8">Masz zdjęcie podjazdu? <a href="/ai/" style="color:var(--green-hi)">Wizualizator AI pokaże wiatę na Twoim podwórku w 3 wariantach.</a></p>
-    </div>
-    <div>
-    {form(MODULE_OPTIONS, button="Wyślij zapytanie o wycenę")}
-    </div>
-  </div>
-</section>
-</main>
-{FOOTER}
-{FORM_JS}'''
+    body = desk(field, active="konfigurator", home=True, docs=docs, code="CA-01-W6000×6000×2700",
+                strip_items=[("#wycena", "Wycena wiaty"), ("#wymiary", "Specyfikacja i ceny"), ("#jak-kupic", "Jak kupić"), ("#faq", "Pytania i porady"), ("#kontakt", "Kontakt"), ("#ai", "Wizualizacja AI")]) + \
+        '\n<script src="' + ver("/js/arkusz.js") + '" defer></script>'
     return page("CarportActive - Nowoczesne Wiaty Garażowe i Modułowe Carporty Stalowe",
                 "Stalowe wiaty garażowe S235 ocynkowane ogniowo. Modułowa konstrukcja: carport pod fotowoltaikę (Solar Box), moduł sportowy, warsztat, plac zabaw i ogród wertykalny. Sprawdź wizualizację AI!",
                 SITE + "/", body, robots=robots, ld=ld, og_image="/img/realizacje/r01-wiata-przesla-orzech.jpg")
@@ -186,3 +204,7 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(build(rob))
     print("ok", out)
+    if out == "static/index.html":
+        os.makedirs("static/konfigurator", exist_ok=True)
+        open("static/konfigurator/index.html", "w", encoding="utf-8").write(build_app())
+        print("ok static/konfigurator/index.html")

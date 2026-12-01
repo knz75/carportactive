@@ -20,8 +20,8 @@
   {
    "h2": "Podział prac na etapy na Twojej posesji",
    "akapity": [
-    "Roboty fundamentowe pod wiatę liczącą do 8 słupów wykonują dwie osoby w 1 dzień. Jeśli konstrukcja jest większa i ma powyżej 8 słupów, prace fundamentowe zajmują 2 dni lub więcej. W tym czasie wykonuje się wykopy, zalewa stopy betonowe i ewentualnie zabezpiecza grunt.",
-    "Dopiero po upływie kilku tygodni ekipa przyjeżdża po raz drugi. Sam montaż konstrukcji wiaty do 8 słupów zajmuje zazwyczaj 1 dzień. W ten sposób łączny czas oczekiwania na gotową wiatę wynika bezpośrednio z przerw technologicznych, których nie wolno pomijać."
+    "Czas prac fundamentowych zależy od liczby słupów i warunków na działce. W tym czasie wykonuje się wykopy, zalewa stopy betonowe i ewentualnie zabezpiecza grunt.",
+    "Dopiero po upływie kilku tygodni ekipa przyjeżdża po raz drugi. Czas samego montażu konstrukcji zależy od wielkości i złożoności wiaty. W ten sposób łączny czas oczekiwania na gotową wiatę wynika bezpośrednio z przerw technologicznych, których nie wolno pomijać."
    ]
   },
   {
@@ -36,7 +36,7 @@
  "faq": [
   {
    "pytanie": "Ile czasu zajmuje sam montaż konstrukcji wiaty?",
-   "odpowiedz": "Montaż stalowej konstrukcji dla wiaty o wielkości do 8 słupów zajmuje 1 dzień roboczy, pod warunkiem wcześniejszego przygotowania i związania fundamentów."
+   "odpowiedz": "Montaż stalowej konstrukcji zaczyna się dopiero po przygotowaniu i związaniu fundamentów, a jego czas zależy od wielkości i złożoności wiaty."
   },
   {
    "pytanie": "Dlaczego ekipa musi przyjechać na działkę dwa razy?",
@@ -44,7 +44,7 @@
   },
   {
    "pytanie": "Jakie prace mogą wydłużyć czas realizacji na miejscu?",
-   "odpowiedz": "Czas prac wydłuża się przy wiatach powyżej 8 słupów, a także przy zleceniu prac dodatkowych, takich jak wywóz ziemi, demontaż i układanie kostki brukowej, montaż ścian i przęseł czy podłączenie oświetlenia."
+   "odpowiedz": "Czas prac wydłuża się przy większych wiatach, a także przy zleceniu prac dodatkowych, takich jak wywóz ziemi, demontaż i układanie kostki brukowej, montaż ścian i przęseł czy podłączenie oświetlenia."
   }
  ],
  "nr": 252,

@@ -10,7 +10,7 @@ KOLEJKA = os.path.join(HERE, "kolejka")
 WYDANE = os.path.join(HERE, "wydane")
 SITE = "https://carportactive.pl"
 FACTS = json.load(open(os.path.join(HERE, "facts.json"), encoding="utf-8"))
-BASE_URLS = ["/", "/ai/", "/moduly/sportowy/", "/moduly/panel-narzedziowy/", "/moduly/ogrod-wertykalny/",
+BASE_URLS = ["/", "/ai/", "/moduly/", "/moduly/sportowy/", "/moduly/panel-narzedziowy/", "/moduly/ogrod-wertykalny/",
              "/moduly/plac-zabaw/", "/moduly/przechowalnia-rowerow/", "/moduly/solar-box/", "/moduly/przeslo-zaluzjowe/", "/moduly/zamknieta-wiata/", "/dodatki/ca-stand/", "/realizacje/", "/inspiracje/", "/montaz/", "/okolice/"]
 
 def e(s): return html.escape(s, quote=True)

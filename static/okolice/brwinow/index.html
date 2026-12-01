@@ -15,56 +15,60 @@
 <meta property="og:locale" content="pl_PL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=544477fd">
+<link rel="stylesheet" href="/css/kulman.css?v=a2044a91">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Wiaty garażowe i montaż - Brwinów", "areaServed": {"@type": "Place", "name": "Brwinów"}, "provider": {"@type": "Organization", "name": "CarportActive", "url": "https://carportactive.pl/", "address": {"@type": "PostalAddress", "addressLocality": "Pruszków", "addressCountry": "PL"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CarportActive", "item": "https://carportactive.pl/"}, {"@type": "ListItem", "position": 2, "name": "Obszar działania", "item": "https://carportactive.pl/okolice/"}, {"@type": "ListItem", "position": 3, "name": "Brwinów", "item": "https://carportactive.pl/okolice/brwinow/"}]}]}
 </script>
 </head>
 <body>
-<header class="site-head">
-  <div class="wrap">
-    <a class="logo" href="/">Carport<span>Active</span></a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" onclick="var m=document.getElementById('menu');var o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Zamknij':'Menu'">Menu</button>
-    <nav class="menu" id="menu" aria-label="Główna nawigacja">
-      <a href="/#moduly">Moduły</a>
-      <a href="/realizacje/">Realizacje</a>
-      <a href="/montaz/">Montaż</a>
-      <a href="/dodatki/ca-stand/">Stojaki</a>
-      <a href="/poradnik/">Poradnik</a>
-      <a href="/ai/">Wizualizacja AI</a>
-      <a class="btn btn-green btn-small" href="/#kontakt">Wycena</a>
-    </nav>
+<header class="island" id="island">
+  <div class="island-bar">
+    <a class="island-logo" href="/"><img class="island-icon" src="/favicon.svg" alt="" width="26" height="26">Carport<span>Active</span></a>
+    <button class="island-burger" type="button" aria-expanded="false" aria-controls="island-menu" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
+  <nav class="island-menu" id="island-menu" aria-label="Menu strony">
+    <div><h3>Arkusze</h3><a href="/"><small>01</small>CA</a><a href="/moduly/"><small>02</small>CA-Moduły</a><a href="/realizacje/" aria-current="page"><small>03</small>Realizacje</a><a href="/montaz/"><small>04</small>Montaż</a><a href="/poradnik/"><small>05</small>Poradnik</a><a href="#kontakt"><small>06</small>Kontakt</a><a href="/inspiracje/"><small>07</small>Inspiracje</a></div>
+    <div><h3>Dokumenty</h3><a href="/#wycena">Wycena wiaty</a><a href="/#wymiary">Specyfikacja i ceny</a><a href="#kontakt">Kontakt</a><a href="/ai/">Wizualizacja AI</a></div>
+    <div><h3>Moduły i dodatki</h3><a href="/moduly/sportowy/"><small>M1</small>Moduł sportowy</a><a href="/moduly/panel-narzedziowy/"><small>M2</small>Panel narzędziowy</a><a href="/moduly/ogrod-wertykalny/"><small>M3</small>Ogród wertykalny</a><a href="/moduly/plac-zabaw/"><small>M4</small>Plac zabaw</a><a href="/moduly/przechowalnia-rowerow/"><small>M5</small>Przechowalnia rowerów</a><a href="/moduly/solar-box/"><small>M6</small>Solar Box (PV)</a><a href="/moduly/przeslo-zaluzjowe/"><small>M7</small>Przęsło żaluzjowe</a><a href="/moduly/zamknieta-wiata/"><small>M8</small>Zamknięta wiata</a><a href="/dodatki/ca-stand/"><small>M9</small>Stojaki CA-Stand</a></div>
+    <p class="island-copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Pruszków, Warszawa i Mazowsze</p>
+  </nav>
 </header>
-<main>
-<section class="art-head">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Ścieżka"><a href="/">CarportActive</a> / <a href="/okolice/">Obszar działania</a> / Brwinów</nav>
-    <h1>Wiaty garażowe - Brwinów i okolice</h1>
-    <p class="art-lead" style="max-width:720px">Jesteśmy z Pruszkowa, ok. 5 km w linii prostej od miejscowości Brwinów. Przyjeżdżamy na pomiar, robimy fundamenty i montujemy wiaty na miejscu. Stalowe wiaty z fundamentami poniżej strefy przemarzania, w kolorze antracyt RAL 7016, z modułami i przęsłami.</p>
-    <div class="actions" style="margin-top:24px"><a class="btn btn-green" href="#kontakt">Zapytaj o termin i wycenę</a><a class="btn btn-outline" href="/realizacje/">Wszystkie realizacje</a></div>
-  </div>
-</section>
+<div class="desk">
+  <div class="board">
+    <nav class="tabs" aria-label="Główne działy"><a class="tab" href="/"><small>01</small>CA</a><a class="tab" href="/moduly/"><small>02</small>CA-Moduły</a><a class="tab" href="/realizacje/" aria-current="page"><small>03</small>Realizacje</a><a class="tab" href="/montaz/"><small>04</small>Montaż</a><a class="tab" href="/poradnik/"><small>05</small>Poradnik</a><a class="tab tab-cta" href="#kontakt"><small>06</small>Kontakt</a><a class="seal" href="/ai/" target="_blank" rel="noopener" title="Wizualizacja AI - zobacz wiatę na zdjęciu swojego podjazdu (osobne okno)"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><radialGradient id="seal-g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#5a9c4c"/><stop offset=".6" stop-color="#3f7f33"/><stop offset="1" stop-color="#2a5a22"/></radialGradient><path id="seal-arc" d="M50 50m-31 0a31 31 0 1 1 62 0a31 31 0 1 1 -62 0"/></defs><path d="M97.1 50.0L98.3 54.2L95.7 58.1L96.3 62.4L94.8 66.3L92.9 70.0L88.7 72.4L84.5 74.1L84.5 78.9L81.9 81.9L79.3 84.9L76.4 87.7L73.6 90.8L71.2 95.6L66.2 94.5L61.8 94.0L57.8 94.3L53.9 94.5L50.0 95.3L46.3 92.4L42.2 94.0L37.7 96.0L33.5 95.2L29.6 93.8L27.0 89.9L22.6 89.1L19.8 86.0L19.2 80.8L16.8 77.9L14.5 74.9L9.6 73.3L7.9 69.6L7.1 65.6L3.2 62.6L2.2 58.4L1.9 54.2L5.1 50.0L6.7 46.2L5.1 42.1L7.4 38.6L8.4 34.8L9.5 31.1L9.0 26.4L9.1 21.4L14.0 19.8L16.9 16.9L20.2 14.4L23.6 12.3L27.6 11.2L32.4 12.2L34.7 8.1L38.0 5.1L41.8 3.7L45.9 2.9L50.0 3.3L54.3 0.7L58.2 3.4L61.5 7.2L65.0 8.8L68.5 10.4L73.0 10.2L75.4 13.8L78.9 15.5L84.2 15.8L87.3 18.7L89.9 22.1L89.3 27.3L91.3 30.7L93.6 34.1L92.0 38.7L92.8 42.4L93.5 46.2Z" fill="url(#seal-g)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#2a5a22" stroke-width="2" opacity=".7"/><circle cx="50" cy="50" r="21" fill="none" stroke="#a9d39c" stroke-width="1" opacity=".55"/><text style="font-family:var(--mono),monospace" font-size="10" font-weight="700" fill="#f1f8ee"><textPath href="#seal-arc" textLength="192" lengthAdjust="spacing">WIZUALIZACJA · ZOBACZ · </textPath></text><text x="50" y="58" text-anchor="middle" style="font-family:var(--head),sans-serif" font-size="22" font-weight="700" fill="#f1f8ee">AI</text></svg><span class="visually-hidden">Wizualizacja AI</span></a></nav>
+    <main class="sheet sheet-book" id="arkusz-main">
+      <div class="g-side">
+        <button type="button" class="g-print" style="--h:60" onclick="window.print()"><b>Drukuj / PDF</b><i aria-hidden="true">&#9113;</i></button>
+        <a class="g-print g-quote" style="--h:45" href="/#wycena"><b>Wycena</b><i aria-hidden="true">&#9993;</i></a>
+      </div>
+      <div class="frame">
+        <div class="g-extra" aria-hidden="true"><span>CA-03-O5</span></div>
+      <div class="fg fg-book book-swap fg-sheet">
+        <nav class="mod-menu real-menu" aria-label="Obszar działania"><label class="go-town">Twoja miejscowość: <input type="text" list="towns-list" placeholder="wpisz nazwę" data-go autocomplete="off"></label><datalist id="towns-list"><option value="Brwinów" data-href="/okolice/brwinow/"></option><option value="Błonie" data-href="/okolice/blonie/"></option><option value="Grodzisk Mazowiecki" data-href="/okolice/grodzisk-mazowiecki/"></option><option value="Grójec" data-href="/okolice/grojec/"></option><option value="Góra Kalwaria" data-href="/okolice/gora-kalwaria/"></option><option value="Halinów" data-href="/okolice/halinow/"></option><option value="Izabelin" data-href="/okolice/izabelin/"></option><option value="Jabłonna" data-href="/okolice/jablonna/"></option><option value="Jaktorów" data-href="/okolice/jaktorow/"></option><option value="Józefów" data-href="/okolice/jozefow/"></option><option value="Kampinos" data-href="/okolice/kampinos/"></option><option value="Karczew" data-href="/okolice/karczew/"></option><option value="Kobyłka" data-href="/okolice/kobylka/"></option><option value="Konstancin-Jeziorna" data-href="/okolice/konstancin-jeziorna/"></option><option value="Legionowo" data-href="/okolice/legionowo/"></option><option value="Leszno" data-href="/okolice/leszno/"></option><option value="Lesznowola" data-href="/okolice/lesznowola/"></option><option value="Marki" data-href="/okolice/marki/"></option><option value="Michałowice" data-href="/okolice/michalowice/"></option><option value="Milanówek" data-href="/okolice/milanowek/"></option><option value="Mszczonów" data-href="/okolice/mszczonow/"></option><option value="Nadarzyn" data-href="/okolice/nadarzyn/"></option><option value="Nowy Dwór Mazowiecki" data-href="/okolice/nowy-dwor-mazowiecki/"></option><option value="Otwock" data-href="/okolice/otwock/"></option><option value="Ożarów Mazowiecki" data-href="/okolice/ozarow-mazowiecki/"></option><option value="Piaseczno" data-href="/okolice/piaseczno/"></option><option value="Piastów" data-href="/okolice/piastow/"></option><option value="Prażmów" data-href="/okolice/prazmow/"></option><option value="Pruszków" data-href="/okolice/pruszkow/"></option><option value="Radzymin" data-href="/okolice/radzymin/"></option><option value="Raszyn" data-href="/okolice/raszyn/"></option><option value="Serock" data-href="/okolice/serock/"></option><option value="Sochaczew" data-href="/okolice/sochaczew/"></option><option value="Stare Babice" data-href="/okolice/stare-babice/"></option><option value="Sulejówek" data-href="/okolice/sulejowek/"></option><option value="Tarczyn" data-href="/okolice/tarczyn/"></option><option value="Warszawa" data-href="/okolice/warszawa/"></option><option value="Wołomin" data-href="/okolice/wolomin/"></option><option value="Zielonka" data-href="/okolice/zielonka/"></option><option value="Ząbki" data-href="/okolice/zabki/"></option><option value="Łomianki" data-href="/okolice/lomianki/"></option><option value="Żyrardów" data-href="/okolice/zyrardow/"></option></datalist><a href="/realizacje/">Realizacje</a><a href="/okolice/">Wszystkie miejscowości (42)</a></nav><div class="book-left">
+          <nav class="toc" aria-label="Spis treści"><p class="toc-title">Spis</p><ol><li><a href="#s1"><span>Najbliższe realizacje</span><i data-toc="s1"></i></a></li><li><a href="#s2"><span>Ceny bazowe</span><i data-toc="s2"></i></a></li><li><a href="#s3"><span>Jak pracujemy</span><i data-toc="s3"></i></a></li><li><a href="#s4"><span>Co możemy postawić</span><i data-toc="s4"></i></a></li></ol></nav>
+          <div class="hub-photos"><div class="stack no-drag" aria-label="Zdjęcia"><figure class="sticker" style="--r:-3deg"><a href="/realizacje/wiata-chrzanow-maly/" draggable="false"><img src="/img/realizacje/r05-wiata-z-oswietleniem.jpg" alt="Wiata na kampera przy garażu z oświetleniem - Chrzanów Mały" width="800" height="600" decoding="async" draggable="false"></a><figcaption><span>Wiata na kampera przy garażu - Chrzanów Mały ok. 5 km od miejscowości Brwinów</span><b>1 / 3</b></figcaption></figure><figure class="sticker" style="--r:2deg"><a href="/realizacje/wiata-zyrardow/" draggable="false"><img src="/img/realizacje/r08-wiata-wzdluz-sciany.jpg" alt="Wiata wzdłuż ściany budynku - Żyrardów" width="800" height="600" loading="lazy" decoding="async" draggable="false"></a><figcaption><span>Wiata wzdłuż ściany budynku - Żyrardów ok. 20 km od miejscowości Brwinów</span><b>2 / 3</b></figcaption></figure><figure class="sticker" style="--r:-2deg"><a href="/realizacje/wiata-warszawa/" draggable="false"><img src="/img/realizacje/r06-wiata-wielostanowiskowa.jpg" alt="Wiata wielostanowiskowa dla karetek - Warszawa" width="800" height="600" loading="lazy" decoding="async" draggable="false"></a><figcaption><span>Wiata wielostanowiskowa dla karetek - Warszawa ok. 20 km od miejscowości Brwinów</span><b>3 / 3</b></figcaption></figure><div class="stack-nav"><button type="button" class="stack-prev" aria-label="Poprzednie zdjęcie">&#8592;</button><span class="stack-count">1 / 3</span><button type="button" class="stack-next" aria-label="Następne zdjęcie">&#8594;</button></div></div></div>
+        </div>
+        <div class="book-right">
+          <div class="book-pages view-text">
+<p class="page-title" aria-hidden="true">Wiaty garażowe - Brwinów i okolice</p><p class="page-lead">Jesteśmy z Pruszkowa, ok. 5 km w linii prostej od miejscowości Brwinów. Przyjeżdżamy na pomiar, robimy fundamenty i montujemy wiaty na miejscu. Stalowe wiaty z fundamentami poniżej strefy przemarzania, w kolorze antracyt RAL 7016, z modułami i przęsłami.</p>
+
 
 <section class="sec">
   <div class="wrap">
-    <h2 class="sec-title">Najbliższe realizacje</h2>
+    <h2 class="sec-title" id="s1">Najbliższe realizacje</h2>
     <p class="sec-intro">Wiaty, które postawiliśmy najbliżej miejscowości Brwinów.</p>
-    <div class="works">
-      <figure><a href="/realizacje/wiata-chrzanow-maly/"><img src="/img/realizacje/r05-wiata-z-oswietleniem.jpg" alt="Wiata na kampera przy garażu z oświetleniem - Chrzanów Mały" width="800" height="600" loading="lazy" decoding="async"></a><figcaption><a href="/realizacje/wiata-chrzanow-maly/" style="color:inherit">Wiata na kampera przy garażu - Chrzanów Mały</a><br>ok. 5 km od miejscowości Brwinów</figcaption></figure>
-      <figure><a href="/realizacje/wiata-zyrardow/"><img src="/img/realizacje/r08-wiata-wzdluz-sciany.jpg" alt="Wiata wzdłuż ściany budynku - Żyrardów" width="800" height="600" loading="lazy" decoding="async"></a><figcaption><a href="/realizacje/wiata-zyrardow/" style="color:inherit">Wiata wzdłuż ściany budynku - Żyrardów</a><br>ok. 20 km od miejscowości Brwinów</figcaption></figure>
-      <figure><a href="/realizacje/wiata-warszawa/"><img src="/img/realizacje/r06-wiata-wielostanowiskowa.jpg" alt="Wiata wielostanowiskowa dla karetek - Warszawa" width="800" height="600" loading="lazy" decoding="async"></a><figcaption><a href="/realizacje/wiata-warszawa/" style="color:inherit">Wiata wielostanowiskowa dla karetek - Warszawa</a><br>ok. 20 km od miejscowości Brwinów</figcaption></figure>
-    </div>
+    
   </div>
 </section>
 
 <section class="sec sec-zinc">
   <div class="wrap"><div class="narrow">
-    <h2 class="sec-title">Ceny bazowe</h2>
+    <h2 class="sec-title" id="s2">Ceny bazowe</h2>
     <table class="sizes"><thead><tr><th>Wymiar</th><th>Wariant</th><th>Cena brutto*</th></tr></thead><tbody>
       <tr><td class="dim">3 × 6 m</td><td class="name">Jednostanowiskowa</td><td class="price-cell">16 500 zł</td></tr>
       <tr><td class="dim">4 × 6 m</td><td class="name">Jednostanowiskowa szeroka</td><td class="price-cell">17 605 zł</td></tr>
@@ -76,34 +80,56 @@
 
 <section class="sec">
   <div class="wrap"><div class="narrow">
-    <h2 class="sec-title">Jak pracujemy</h2>
+    <h2 class="sec-title" id="s3">Jak pracujemy</h2>
     <ul class="problems">
       <li>Najpierw kontakt: zdjęcia miejsca, wymiary i ustalenie terminu. Pracujemy według grafiku, nie na jutro.</li>
       <li>Pomiar na miejscu i wycena całości.</li>
       <li>Fundamenty pod słupy poniżej strefy przemarzania, potem 2-4 tygodnie na dojrzewanie betonu.</li>
-      <li>Montaż konstrukcji - wiata do 8 słupów stoi w 1 dzień.</li>
+      <li>Montaż konstrukcji - czas zależy od wielkości i złożoności wiaty, ustalamy go indywidualnie.</li>
     </ul>
   </div></div>
 </section>
 
 <section class="sec sec-paper">
   <div class="wrap"><div class="narrow">
-    <h2 class="sec-title">Co możemy postawić</h2>
+    <h2 class="sec-title" id="s4">Co możemy postawić</h2>
     <ul class="link-list"><li><a href="/moduly/sportowy/">Wiata z modułem sportowym</a></li><li><a href="/moduly/panel-narzedziowy/">Wiata z panelem narzędziowym</a></li><li><a href="/moduly/ogrod-wertykalny/">Wiata z ogrodem wertykalnym</a></li><li><a href="/moduly/plac-zabaw/">Wiata z placem zabaw</a></li><li><a href="/moduly/przechowalnia-rowerow/">Wiata z przechowalnią rowerów</a></li><li><a href="/moduly/solar-box/">Solar Box - wiata pod fotowoltaikę</a></li><li><a href="/moduly/przeslo-zaluzjowe/">Wiata z przęsłami żaluzjowymi</a></li><li><a href="/moduly/zamknieta-wiata/">Zamknięta wiata zamiast blaszaka</a></li><li><a href="/dodatki/ca-stand/">Stojaki na narzędzia CA-Stand</a></li></ul>
     <h2 class="sec-title" style="margin-top:48px">Pobliskie miejscowości</h2>
     <ul class="link-list"><li><a href="/okolice/milanowek/">Wiaty garażowe - Milanówek</a></li><li><a href="/okolice/grodzisk-mazowiecki/">Wiaty garażowe - Grodzisk Mazowiecki</a></li><li><a href="/okolice/pruszkow/">Wiaty garażowe - Pruszków</a></li><li><a href="/okolice/nadarzyn/">Wiaty garażowe - Nadarzyn</a></li><li><a href="/okolice/blonie/">Wiaty garażowe - Błonie</a></li><li><a href="/okolice/ozarow-mazowiecki/">Wiaty garażowe - Ożarów Mazowiecki</a></li><li><a href="/okolice/">Cały obszar działania</a></li></ul>
   </div></div>
 </section>
 
-<section class="sec sec-dark" id="kontakt">
-  <div class="wrap contact-grid">
-    <div>
-      <h2 class="sec-title">Zapytaj o wiatę - Brwinów</h2>
-      <p class="sec-intro">Napisz, jaki rozmiar Cię interesuje i gdzie ma stanąć wiata. Odezwiemy się w ciągu 24 godzin z wolnym terminem na pomiar.</p>
-      <p style="color:#aab1b8">Masz zdjęcie podjazdu? <a href="/ai/" style="color:var(--green-hi)">Wizualizator AI pokaże wiatę na Twoim podwórku w 3 wariantach.</a></p>
-    </div>
-    <div>
-    <form class="form" onsubmit="submitForm(event)">
+
+
+          </div><div class="book-nav" aria-label="Kartkowanie"><button type="button" class="bk-prev" aria-label="Poprzednia strona">&#8592;</button><span class="bk-pos">1 / 1</span><button type="button" class="bk-next" aria-label="Następna strona">&#8594;</button></div>
+          
+        </div>
+      </div>
+      <div class="fg-foot">
+        <div class="foot-cta"></div>
+        <div class="stamp">
+            <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c1 h">Zm.</i><i class="c2 h">Ark.</i><i class="c3 h">Nr dokum.</i><i class="c4 h">Podpis</i><i class="c5 h">Data</i><i class="c12 h">Opracował</i><i class="c3"></i><i class="c4"></i><i class="c5" data-k="date"></i><i class="c12 h">Sprawdził</i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c12 h">T. kontr.</i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c12 h"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c12 h">N. kontr.</i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c12 h">Zatwierdził</i><i class="c3"></i><i class="c4"></i><i class="c5"></i>
+            <div class="st-code">CA-03-O5</div>
+            <div class="st-name"><h1>Wiaty garażowe - Brwinów i okolice</h1></div>
+            <div class="st-mat">Pruszków, Warszawa i Mazowsze</div>
+            <i class="st-bl h"></i>
+            <div class="st-bv"></div>
+            <i class="st-sh">Arkusz 1</i><i class="st-shs">Arkuszy 1</i>
+            <div class="st-org"><a href="/">Carport<span>Active</span></a></div>
+          </div>
+      </div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="doc-shade" hidden></div>
+<section class="doc" id="kontakt" aria-labelledby="kontakt-t">
+  <div class="doc-paper">
+    <svg class="clip" viewBox="0 0 22 56" aria-hidden="true"><path d="M7 44V10a4 4 0 0 1 8 0v36a7 7 0 0 1-14 0V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div class="doc-frame">
+      <div class="doc-bar"><span>Karta zapytania</span><a class="doc-close" href="#" aria-label="Zamknij dokument">Zamknij &#10005;</a></div>
+      <h2 class="doc-title" id="kontakt-t">Zapytaj o wiatę - Brwinów</h2>
+      <p class="doc-lead">Napisz, jaki rozmiar Cię interesuje i gdzie ma stanąć wiata. Odezwiemy się w ciągu 24 godzin z wolnym terminem na pomiar.</p><p class="doc-small">Masz zdjęcie podjazdu? <a href="/ai/" style="color:var(--green-hi)">Wizualizator AI pokaże wiatę na Twoim podwórku w 3 wariantach.</a></p><form class="form" onsubmit="submitForm(event)">
       <input type="text" id="f-name" name="name" placeholder="Imię i nazwisko" aria-label="Imię i nazwisko" required>
       <input type="text" id="f-contact" name="contact" placeholder="Telefon lub e-mail" aria-label="Telefon lub e-mail" required>
       <select id="f-module" name="module" aria-label="Co Cię interesuje">
@@ -124,72 +150,41 @@
       <label class="rodo"><input type="checkbox" id="f-rodo" required><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania wyceny i kontaktu w sprawie oferty.</span></label>
       <button type="submit" class="btn btn-green">Wyślij zapytanie o wycenę</button>
     </form>
-    <div class="form-ok" id="form-ok">Dziękujemy! Odezwiemy się w ciągu 24 godzin.</div>
+    <div class="form-ok" id="f-ok">Dziękujemy! Odezwiemy się w ciągu 24 godzin.</div>
+      <div class="doc-stamp" aria-hidden="true"><i>Zm.</i><i>Ark.</i><i>Nr dokum.</i><i>Podpis</i><i>Data</i><b>CarportActive</b><i>Ark.</i></div>
     </div>
   </div>
 </section>
-</main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="logo" href="/">Carport<span>Active</span></a>
-        <p style="margin-top:12px;max-width:360px">Stalowe wiaty modułowe ze stali S235. Jesteśmy z Pruszkowa, montujemy w Warszawie i na Mazowszu.</p>
-      </div>
-      <div>
-        <h3>Moduły</h3>
-        <ul>
-          <li><a href="/moduly/sportowy/">Moduł sportowy</a></li>
-          <li><a href="/moduly/panel-narzedziowy/">Panel narzędziowy</a></li>
-          <li><a href="/moduly/ogrod-wertykalny/">Ogród wertykalny</a></li>
-          <li><a href="/moduly/plac-zabaw/">Plac zabaw</a></li>
-          <li><a href="/moduly/przechowalnia-rowerow/">Przechowalnia rowerów</a></li>
-          <li><a href="/moduly/solar-box/">Solar Box (PV)</a></li>
-          <li><a href="/moduly/przeslo-zaluzjowe/">Przęsło żaluzjowe</a></li>
-          <li><a href="/moduly/zamknieta-wiata/">Zamknięta wiata</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Strona</h3>
-        <ul>
-          <li><a href="/realizacje/">Realizacje</a></li>
-          <li><a href="/montaz/">Montaż wiat</a></li>
-          <li><a href="/okolice/">Obszar działania</a></li>
-          <li><a href="/dodatki/ca-stand/">Stojaki CA-Stand</a></li>
-          <li><a href="/poradnik/">Poradnik</a></li>
-          <li><a href="/ai/">Wizualizacja AI</a></li>
-          <li><a href="/#wymiary">Wymiary</a></li>
-          <li><a href="/#kontakt">Kontakt i wycena</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Polska</div>
-  </div>
-</footer>
 <script>
 async function submitForm(e) {
   e.preventDefault();
-  const name = document.getElementById('f-name').value.trim();
-  const contact = document.getElementById('f-contact').value.trim();
-  const rodo = document.getElementById('f-rodo').checked;
+  // kilka formularzy na stronie: pola bierzemy z wysłanego formularza; data-spec = dołącz konfigurację wiaty z rysunku
+  const f = e.target, v = n => ((f.querySelector('[name=' + n + ']') || {}).value || '').trim();
+  const name = v('name'), contact = v('contact'), rodo = f.querySelector('.rodo input').checked;
   if (!name || !contact || !rodo) return;
-  const btn = document.querySelector('.form button[type=submit]');
+  let msg = v('msg'), module = v('module');
+  if (f.hasAttribute('data-spec') && window.CarportSpec) {
+    msg = (msg ? msg + String.fromCharCode(10, 10) : '') + window.CarportSpec();
+    module = module || 'Wycena z konfiguratora';
+  }
+  const btn = f.querySelector('button[type=submit]');
   const fd = new FormData();
   fd.append('name', name);
   fd.append('contact', contact);
-  fd.append('module', document.getElementById('f-module').value);
-  fd.append('msg', document.getElementById('f-msg').value.trim());
+  fd.append('module', module);
+  fd.append('msg', msg);
   btn.disabled = true;
   try {
     const r = await fetch('/wizualizacja/api/contact', { method: 'POST', body: fd });
     if (!r.ok) throw new Error();
-    document.querySelector('.form').style.display = 'none';
-    document.getElementById('form-ok').style.display = 'block';
+    f.style.display = 'none';
+    f.nextElementSibling.style.display = 'block';
   } catch {
     btn.disabled = false;
     alert('Nie udało się wysłać zapytania. Sprawdź połączenie i spróbuj ponownie.');
   }
 }
 </script>
+<script src="/js/kulman.js?v=8f63bc38" defer></script>
 </body>
 </html>
