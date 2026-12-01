@@ -11,7 +11,7 @@
   var V = { E: 627500, N: 481500, res: 12 };
   var RES_MIN = 0.04, RES_MAX = 400;
   // wiata: środek w metrach, wymiary, obrót (° zgodnie z zegarem, 0 = wjazd od północy)
-  var W = null, A = { w: 6, l: 6, a: 0, op: 0.85 };
+  var W = null, A = { w: 6, l: 6, a: 0, op: 0.85 }, FOUND = null;   // FOUND - znaleziony adres (znacznik)
   var POST = 0.1, SIDE = 2.2, BACK = 3.0, FRONT = 6.0, OH = 0.06, MASK = 0.025, LIP = 0.15, GUT = 0.14, PITCH = 0.188;
   var q = new URLSearchParams(location.search);
   if (+q.get('w')) A.w = Math.min(20, Math.max(3, +q.get('w') / 1000));
@@ -21,29 +21,45 @@
   function toScreen(E, N) { var s = size(); return [(E - V.E) / V.res + s.w / 2, (V.N - N) / V.res + s.h / 2]; }
   function toMap(x, y) { var s = size(); return [V.E + (x - s.w / 2) * V.res, V.N - (y - s.h / 2) * V.res]; }
 
-  // ---------- obraz mapy z WMS (dla widocznego obszaru), stary obraz zostaje do czasu załadowania nowego ----------
+  // ---------- obrazy mapy z WMS (dla widocznego obszaru), stary obraz zostaje do czasu załadowania nowego ----------
+  // warstwy: zdjęcie lotnicze + (opcjonalnie) ulice z nazwami i numery domów - punkty odniesienia do szukania domu
+  var WMS_ADR = 'https://mapy.geoportal.gov.pl/wss/ext/KrajowaIntegracjaNumeracjiAdresowej';
+  var ADR_MAX_RES = 3;   // ulice i numery pokazujemy dopiero po przybliżeniu (wyżej są nieczytelne)
+  var LAYERS = [
+    { el: img, main: true, url: function (bb, w, h) { return (V.res <= 0.6 ? WMS_HI : WMS_STD) + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Raster&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/jpeg'; } },
+    { el: $('pstr'), ov: true, url: function (bb, w, h) { return WMS_ADR + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=A08_Ulice&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/png&TRANSPARENT=TRUE'; } },
+    { el: $('padr'), ov: true, url: function (bb, w, h) { return WMS_ADR + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=A07_Punkty_adresowe&STYLES=default&CRS=EPSG:2180&BBOX=' + bb + '&WIDTH=' + w + '&HEIGHT=' + h + '&FORMAT=image/png&TRANSPARENT=TRUE'; } }
+  ];
   var shown = null, tm = null, seq = 0;
+  function ovOn() { var c = $('padrbox'); return (!c || c.checked) && V.res <= ADR_MAX_RES; }
   function placeImg() {
-    if (!shown) return;
-    var s = size(), k = shown.res / V.res;
-    var p = toScreen(shown.E0, shown.N1);
-    img.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px) scale(' + k + ')';
-    img.style.width = shown.w + 'px'; img.style.height = shown.h + 'px';
+    LAYERS.forEach(function (L) {
+      if (L.ov && !ovOn()) { L.el.style.display = 'none'; return; }
+      if (!L.shown) return;
+      L.el.style.display = '';
+      var k = L.shown.res / V.res, p = toScreen(L.shown.E0, L.shown.N1);
+      L.el.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px) scale(' + k + ')';
+      L.el.style.width = L.shown.w + 'px'; L.el.style.height = L.shown.h + 'px';
+    });
+    shown = LAYERS[0].shown;
   }
   function load() {
     var s = size(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     var pw = Math.min(4000, Math.round(s.w * dpr)), ph = Math.min(4000, Math.round(s.h * dpr));
     var E0 = V.E - s.w / 2 * V.res, E1 = V.E + s.w / 2 * V.res, N0 = V.N - s.h / 2 * V.res, N1 = V.N + s.h / 2 * V.res;
-    var url = (V.res <= 0.6 ? WMS_HI : WMS_STD) + '?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Raster&STYLES=default&CRS=EPSG:2180' +
-      '&BBOX=' + [N0, E0, N1, E1].map(function (v) { return v.toFixed(2); }).join(',') + '&WIDTH=' + pw + '&HEIGHT=' + ph + '&FORMAT=image/jpeg';
-    var my = ++seq, im = new Image();
+    var bb = [N0, E0, N1, E1].map(function (v) { return v.toFixed(2); }).join(','), my = ++seq;
     box.classList.add('loading');
-    im.onload = function () {
-      if (my !== seq) return;
-      img.src = im.src; shown = { E0: E0, N1: N1, res: V.res, w: s.w, h: s.h }; placeImg(); box.classList.remove('loading');
-    };
-    im.onerror = function () { if (my === seq) box.classList.remove('loading'); };
-    im.src = url;
+    LAYERS.forEach(function (L) {
+      if (L.ov && !ovOn()) return;
+      var im = new Image();
+      im.onload = function () {
+        if (my !== seq) return;
+        L.el.src = im.src; L.shown = { E0: E0, N1: N1, res: V.res, w: s.w, h: s.h }; placeImg();
+        if (L.main) box.classList.remove('loading');
+      };
+      im.onerror = function () { if (my === seq && L.main) box.classList.remove('loading'); };
+      im.src = L.url(bb, pw, ph);
+    });
   }
   function later() { clearTimeout(tm); tm = setTimeout(load, 220); }
   function view() { placeImg(); drawWiata(); scaleBar(); later(); }
@@ -59,7 +75,14 @@
     return p;
   }
   function f(n) { return Math.round(n * 1000) / 1000; }
+  function drawFound() {
+    var m = $('pfound');
+    if (!FOUND) { m.style.display = 'none'; return; }
+    var p = toScreen(FOUND.E, FOUND.N);
+    m.style.display = ''; m.setAttribute('transform', 'translate(' + f(p[0]) + ' ' + f(p[1]) + ')');
+  }
   function drawWiata() {
+    drawFound();
     var g = $('pw'), lab = $('plab');
     if (!W) { g.innerHTML = ''; lab.textContent = ''; return; }
     var w = A.w, l = A.l, s = '';
@@ -133,6 +156,7 @@
   $('plen').addEventListener('input', function () { var v = parseFloat(this.value.replace(',', '.')); if (v >= 3 && v <= 20) { A.l = v; drawWiata(); } });
   $('pa').addEventListener('input', function () { var v = parseFloat(this.value); if (!isNaN(v)) { A.a = v; drawWiata(); } });
   $('pop').addEventListener('input', function () { A.op = +this.value; drawWiata(); });
+  $('padrbox').addEventListener('change', function () { placeImg(); load(); });
   document.querySelectorAll('[data-r]').forEach(function (b) { b.addEventListener('click', function () { A.a += +b.getAttribute('data-r'); syncForm(); drawWiata(); }); });
   $('pput').addEventListener('click', function () {
     W = { E: V.E, N: V.N };
@@ -146,20 +170,53 @@
     ev.preventDefault();
     var t = $('pq').value.trim(), out = $('pres'); if (!t) return;
     out.innerHTML = '<li>Szukam...</li>';
-    fetch('https://services.gugik.gov.pl/uug/?request=GetAddress&address=' + encodeURIComponent(t)).then(function (r) { return r.json(); }).then(function (d) {
-      var res = d.results ? Object.keys(d.results).map(function (k) { var r = d.results[k]; r._addr = d.type === 'address'; return r; }) : [];
+    findAny(variants(t)).then(function (d) {
+      var res = d && d.results ? Object.keys(d.results).map(function (k) { var r = d.results[k]; r._t = d.type; return r; }) : [];
       if (!res.length) { out.innerHTML = '<li>Nie znaleziono</li>'; return; }
       out.innerHTML = '';
-      res.slice(0, 8).forEach(function (r) {
+      // najpierw Mazowsze (tam pracujemy); przy wielu miejscowościach o tej samej nazwie - podpowiedź, żeby dopisać ulicę
+      res.sort(function (x, y) { return (/mazowieck/.test(y.voivodeship || y.jednostka || '') ? 1 : 0) - (/mazowieck/.test(x.voivodeship || x.jednostka || '') ? 1 : 0); });
+      if (d.type === 'city' && (+d['found objects'] || 0) > res.length) {
+        var hint = document.createElement('li'); hint.textContent = 'Dużo miejscowości o tej nazwie - dopisz ulicę, np. "Nowa Wieś, Lipowa".'; out.appendChild(hint);
+      }
+      res.slice(0, 10).forEach(function (r) {
         var li = document.createElement('li'), b = document.createElement('button');
         b.type = 'button';
         b.textContent = [r.city, r.street, r.number].filter(Boolean).join(' ') + (r.voivodeship ? ' (' + r.voivodeship + ', ' + r.county + ')' : (r.jednostka ? ' (' + String(r.jednostka).replace(/[{}]/g, '').split(',').slice(1, 3).join(', ') + ')' : ''));
-        b.addEventListener('click', function () { V.E = +r.x; V.N = +r.y; zoomTo(r._addr ? 0.15 : 3); out.innerHTML = ''; });
+        b.addEventListener('click', function () { V.E = +r.x; V.N = +r.y; FOUND = r._t === 'address' ? { E: +r.x, N: +r.y } : null; zoomTo(r._t === 'address' ? 0.12 : r._t === 'street' ? 0.6 : 3); out.innerHTML = ''; });
         li.appendChild(b); out.appendChild(li);
       });
       if (res.length === 1) out.querySelector('button').click();
     }).catch(function () { out.innerHTML = '<li>Wyszukiwarka nie odpowiada - przybliż mapę ręcznie</li>'; });
   });
+  // wyszukiwarka GUGiK rozumie tylko "Miejscowość, ulica numer" - próbujemy po kolei kilku układów wpisanego tekstu
+  function variants(t) {
+    t = t.replace(/\b\d{2}-\d{3}\b/g, ' ').replace(/\s+/g, ' ').trim();
+    var out = [t];
+    if (t.indexOf(',') >= 0) {
+      var p = t.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+      if (p.length === 2) out.push(p[1] + ', ' + p[0]);
+    } else {
+      var w = t.split(' '), ni = -1;
+      w.forEach(function (x, i) { if (ni < 0 && /\d/.test(x)) ni = i; });
+      if (ni > 0 && ni < w.length - 1) out.push(w.slice(ni + 1).join(' ') + ', ' + w.slice(0, ni + 1).join(' '));   // "Lipowa 7 Nowa Wieś"
+      var end = ni >= 0 ? ni : w.length;
+      for (var k = 1; k < end; k++) out.push(w.slice(0, k).join(' ') + ', ' + w.slice(k).join(' '));                 // "Nowa Wieś Lipowa 7"
+    }
+    if (t.indexOf(',') < 0 && out.length > 1) out.push(out.shift());   // bez przecinka: najpierw warianty z przecinkiem (tekst "jak jest" i tak nie przejdzie, chyba że to sama miejscowość)
+    return out.filter(function (v, i) { return out.indexOf(v) === i; }).slice(0, 6);
+  }
+  function findAny(list) {
+    var i = 0;
+    function next() {
+      if (i >= list.length) return Promise.resolve(null);
+      var q = list[i++];
+      return fetch('https://services.gugik.gov.pl/uug/?request=GetAddress&address=' + encodeURIComponent(q))
+        .then(function (r) { return r.json(); }).catch(function () { return null; })
+        .then(function (d) { return d && d.results ? d : next(); });
+    }
+    return next();
+  }
   function puwg92(lat, lon) { // WGS84 -> PL-1992 (EPSG:2180), odwzorowanie Gaussa-Krügera, południk 19°, k0 = 0,9993
     var a = 6378137, fl = 1 / 298.257222101, e2 = fl * (2 - fl), ep2 = e2 / (1 - e2), k0 = 0.9993, d = Math.PI / 180;
     var p = lat * d, dl = (lon - 19) * d, s = Math.sin(p), c = Math.cos(p), t = Math.tan(p);

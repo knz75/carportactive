@@ -88,9 +88,10 @@ def build_plot():
   <aside class="plot-side">
     <h1>Wiata na działce</h1>
     <p>Zdjęcie lotnicze Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry. Przybliż mapę do swojego domu - adresu nie trzeba podawać.</p>
-    <form id="pfind" class="plot-find" role="search"><input id="pq" type="search" placeholder="Miejscowość (opcjonalnie)" autocomplete="off" aria-label="Miejscowość"><button type="submit">Szukaj</button></form>
+    <form id="pfind" class="plot-find" role="search"><input id="pq" type="search" placeholder="Miejscowość, ulica (opcjonalnie)" autocomplete="off" aria-label="Miejscowość albo adres"><button type="submit">Szukaj</button></form>
     <ul id="pres" class="plot-res"></ul>
     <button type="button" id="pgps" class="plot-btn plot-ghost">Moja lokalizacja (GPS)</button>
+    <label class="plot-check"><input type="checkbox" id="padrbox" checked> Ulice i numery domów</label>
     <button type="button" id="pput" class="plot-btn">Postaw wiatę na środku mapy</button>
     <label>Szerokość, m <input type="number" id="pwid" step="0.1" min="3" max="20"></label>
     <label>Długość, m <input type="number" id="plen" step="0.1" min="3" max="20"></label>
@@ -103,13 +104,13 @@ def build_plot():
     <p class="plot-note">Przeciągnij mapę, kółkiem przybliż. Wiatę przeciągnij, obróć zielonym uchwytem albo kółkiem nad dachem. Zdjęcie lotnicze może być sprzed kilku lat.</p>
   </aside>
   <div class="plot-map" id="pmap">
-    <img id="pimg" alt="" draggable="false">
-    <svg id="psvg" aria-hidden="true"><g id="pw"></g><text id="plab" class="pw-lab" text-anchor="middle"></text>
+    <img id="pimg" alt="" draggable="false"><img id="pstr" class="plot-ov" alt="" draggable="false"><img id="padr" class="plot-ov" alt="" draggable="false">
+    <svg id="psvg" aria-hidden="true"><g id="pfound" class="pw-found" style="display:none"><path d="M0 0L-9 -16A11 11 0 1 1 9 -16Z"/><circle cx="0" cy="-22" r="4"/></g><g id="pw"></g><text id="plab" class="pw-lab" text-anchor="middle"></text>
       <circle id="prot" class="pw-rot" r="9" style="display:none"><title>obróć</title></circle></svg>
     <div class="plot-zoom"><button type="button" id="pzin" aria-label="Przybliż">+</button><button type="button" id="pzout" aria-label="Oddal">&#8722;</button></div>
     <div class="plot-scale"><span id="pscale-bar"></span><b id="pscale-txt"></b></div>
     <div class="plot-north" aria-hidden="true">N</div>
-    <p class="plot-attr">Ortofotomapa &copy; <a href="https://www.geoportal.gov.pl/" target="_blank" rel="noopener">GUGiK, geoportal.gov.pl</a></p>
+    <p class="plot-attr">Ortofotomapa, ulice i adresy &copy; <a href="https://www.geoportal.gov.pl/" target="_blank" rel="noopener">GUGiK, geoportal.gov.pl</a></p>
   </div>
 </div>
 <script src="{ver("/js/dzialka.js")}" defer></script>'''

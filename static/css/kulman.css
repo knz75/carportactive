@@ -960,7 +960,10 @@ html.printing .book-pages ol.steps > li { margin-bottom: 8px; }
 .plot-note { border-top: 1px solid #262c30; padding-top: 10px; }
 .plot-map { position: relative; overflow: hidden; background: #2a2f33; cursor: grab; touch-action: none; user-select: none; }
 .plot-map.loading::after { content: 'wczytuję zdjęcie...'; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 10px; background: rgba(16, 19, 21, .8); color: #fff; font: 12px var(--mono); }
-#pimg { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; pointer-events: none; }
+#pimg, .plot-ov { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; pointer-events: none; }
+#pstr { opacity: .5; }   /* ulice półprzezroczyste - widać asfalt, nazwy nadal czytelne */
+.plot-check { display: flex !important; align-items: center; gap: 8px; cursor: pointer; }
+.plot-check input { width: 16px; height: 16px; accent-color: var(--green); }
 #psvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pw-roof { fill: #383e42; stroke: #f1f0e8; stroke-width: .06; cursor: move; }
 .pw-rib { stroke: rgba(241, 240, 232, .22); stroke-width: .03; pointer-events: none; }
@@ -969,6 +972,9 @@ html.printing .book-pages ol.steps > li { margin-bottom: 8px; }
 .pw-gut { fill: #fff; stroke: #383e42; stroke-width: .02; pointer-events: none; }
 .pw-front { stroke: #8fd17e; stroke-width: .12; stroke-dasharray: .4 .25; pointer-events: none; }
 .pw-lab { fill: #fff; font: italic 600 14px var(--mono); paint-order: stroke; stroke: rgba(0, 0, 0, .7); stroke-width: 3px; pointer-events: none; }
+.pw-found path { fill: var(--green); stroke: #fff; stroke-width: 2; }
+.pw-found circle { fill: #fff; }
+.pw-found { pointer-events: none; }
 .pw-rot { fill: var(--green); stroke: #fff; stroke-width: 2; cursor: grab; }
 .plot-zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; }
 .plot-zoom button { width: 36px; height: 36px; font-size: 20px; background: rgba(16, 19, 21, .85); }
