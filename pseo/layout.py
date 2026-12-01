@@ -193,8 +193,9 @@ def tabs(active="", home=False):
     for i, (u, t, k) in enumerate(TABS, 1):
         cur = ' aria-current="page"' if k == active else ""
         out.append(f'<a class="tab{" tab-cta" if k == "wycena" else ""}" href="{_href(u, home)}"{cur}><small>{i:02d}</small>{t}</a>')
-    out.append(f'<a class="seal" href="/ai/" target="_blank" rel="noopener" title="Wizualizacja AI - zobacz wiatę na zdjęciu swojego podjazdu (osobne okno)">'
-               f'{SEAL}<span class="visually-hidden">Wizualizacja AI</span></a>')
+    # jedna nazwa linku (aria-label); napisy na pieczęci są tylko obrazkiem (svg aria-hidden), bez dodatkowego ukrytego tekstu
+    out.append(f'<a class="seal" href="/ai/" target="_blank" rel="noopener" aria-label="Wizualizacja AI" title="Wizualizacja AI - zobacz wiatę na zdjęciu swojego podjazdu (osobne okno)">'
+               f'{SEAL}</a>')
     return '<nav class="tabs" aria-label="Główne działy">' + "".join(out) + '</nav>'
 
 def sticker(img, alt, caption="", href=None, r=-3, w=800, h=600, lazy=True):

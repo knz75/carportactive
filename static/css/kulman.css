@@ -931,3 +931,62 @@ html.printing .book-pages ol.steps > li { margin-bottom: 8px; }
 .doc-mail { font-size: 15px; margin: -8px 0 18px; }
 .doc-mail a { color: var(--green); font-weight: 600; }
 .island-copy a { display: inline; padding: 0; font-size: inherit; color: #8fd17e; }
+
+/* ---------- Wiata na działce (/wiata-na-dzialce/): ortofotomapa i wiata w skali ---------- */
+.plot { position: fixed; top: 52px; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+.plot-side { background: #101315; color: #e9edf0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; font: 13px var(--mono); }
+.plot-side h1 { margin: 0; font: 600 15px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #fff; }
+.plot-side p { margin: 0; color: #9aa3a9; font-size: 12px; line-height: 1.45; }
+.plot-side label { display: grid; gap: 4px; color: #c9d0d4; }
+.plot-side input[type=number], .plot-find input { width: 100%; padding: 7px 8px; background: #1c2023; border: 1px solid #3a4247; color: #fff; font: 14px var(--mono); box-sizing: border-box; }
+.plot-side input[type=range] { width: 100%; accent-color: var(--green); }
+.plot-find { display: flex; gap: 6px; }
+.plot-find button, .plot-row button, .plot-btn, .plot-res button, .plot-zoom button { background: #262c30; border: 1px solid #3a4247; color: #e9edf0; font: 13px var(--mono); cursor: pointer; }
+.plot-find button { padding: 0 10px; }
+.plot-find button:hover, .plot-row button:hover, .plot-res button:hover, .plot-zoom button:hover, .plot-ghost:hover { background: #3f7f33; }
+.plot-res { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.plot-res li { color: #9aa3a9; font-size: 12px; }
+.plot-res button { width: 100%; text-align: left; padding: 6px 8px; font-size: 12px; }
+.plot-btn { padding: 9px 10px; background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+.plot-btn:hover { background: #4a9140; }
+.plot-ghost { background: #262c30; border-color: #3a4247; font-weight: 400; }
+.plot-row { display: flex; gap: 5px; }
+.plot-row button { flex: 1; padding: 7px 2px; }
+.plot-info { border-top: 1px solid #262c30; padding-top: 10px; display: grid; gap: 4px; color: #c9d0d4; }
+.plot-info b { color: #8fd17e; }
+.plot-info span:last-child { color: #9aa3a9; font-size: 12px; }
+.plot-note { border-top: 1px solid #262c30; padding-top: 10px; }
+.plot-map { position: relative; overflow: hidden; background: #2a2f33; cursor: grab; touch-action: none; user-select: none; }
+.plot-map.loading::after { content: 'wczytuję zdjęcie...'; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 10px; background: rgba(16, 19, 21, .8); color: #fff; font: 12px var(--mono); }
+#pimg { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; pointer-events: none; }
+#psvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pw-roof { fill: #383e42; stroke: #f1f0e8; stroke-width: .06; cursor: move; }
+.pw-rib { stroke: rgba(241, 240, 232, .22); stroke-width: .03; pointer-events: none; }
+.pw-mask { fill: none; stroke: #c9cfd3; stroke-width: .15; pointer-events: none; }
+.pw-post { fill: #101315; stroke: #f1f0e8; stroke-width: .02; pointer-events: none; }
+.pw-gut { fill: #fff; stroke: #383e42; stroke-width: .02; pointer-events: none; }
+.pw-front { stroke: #8fd17e; stroke-width: .12; stroke-dasharray: .4 .25; pointer-events: none; }
+.pw-lab { fill: #fff; font: italic 600 14px var(--mono); paint-order: stroke; stroke: rgba(0, 0, 0, .7); stroke-width: 3px; pointer-events: none; }
+.pw-rot { fill: var(--green); stroke: #fff; stroke-width: 2; cursor: grab; }
+.plot-zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; }
+.plot-zoom button { width: 36px; height: 36px; font-size: 20px; background: rgba(16, 19, 21, .85); }
+.plot-scale { position: absolute; left: 12px; bottom: 26px; display: flex; align-items: center; gap: 8px; color: #fff; font: 600 12px var(--mono); text-shadow: 0 0 3px #000; pointer-events: none; }
+.plot-scale span { display: block; height: 6px; border: 2px solid #fff; border-top: none; box-shadow: 0 1px 2px #000; }
+.plot-north { position: absolute; right: 18px; bottom: 30px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(16, 19, 21, .85); color: #fff; font: 700 12px var(--mono); pointer-events: none; }
+.plot-attr { position: absolute; right: 0; bottom: 0; margin: 0; padding: 2px 8px; background: rgba(255, 255, 255, .8); color: #333; font: 11px var(--mono); }
+.plot-attr a { color: #333; }
+@media (max-width: 760px) {
+  .plot { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 42vh; }
+  .plot-side { order: 2; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  body.app .app-bar, .plot-side > :not(h1):not(.plot-info), .plot-zoom { display: none !important; }
+  .plot { position: static; display: block; }
+  .plot-side { background: #fff; color: #000; padding: 0 0 4mm; }
+  .plot-side h1, .plot-info, .plot-info span:last-child { color: #000; }
+  .plot-map { flex: none; }
+  .pw-rot, .plot-map.loading::after { display: none !important; }
+  html, body { height: auto !important; overflow: hidden !important; }
+  .plot-side h1 { margin-bottom: 2mm; }
+}
