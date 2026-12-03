@@ -32,17 +32,18 @@
   }
   $("preview").addEventListener("load", fitGrid);
   window.addEventListener("resize", fitGrid);
-  // limit prób: 3 wizualizacje na osobę - licznik w tej przeglądarce (np. "Próba 1 z 3")
-  const MAX_TRIES = 3, TKEY = "ca-ai-proby";
-  function used() { return Math.min(MAX_TRIES, +(localStorage.getItem(TKEY) || 0)); }
+  // limit prób jak w serwisie: 3 wizualizacje na dobę (na e-mail albo IP) - tu licznik z ostatnich 24 h w tej przeglądarce
+  const MAX_TRIES = 3, TKEY = "ca-ai-proby-czas", DAY = 864e5;
+  function stamps() { try { return JSON.parse(localStorage.getItem(TKEY) || "[]").filter(t => Date.now() - t < DAY); } catch { return []; } }
+  function used() { return Math.min(MAX_TRIES, stamps().length); }
   function showTries() {
     const u = used(), left = u >= MAX_TRIES;
-    $("tries").textContent = left ? `Wykorzystano ${MAX_TRIES} z ${MAX_TRIES} prób.` : `Próba ${u + 1} z ${MAX_TRIES}`;
-    $("tries2").textContent = `Wykorzystano ${u} z ${MAX_TRIES} prób.`;
+    $("tries").textContent = left ? `Wykorzystano ${MAX_TRIES} z ${MAX_TRIES} prób na dobę.` : `Próba ${u + 1} z ${MAX_TRIES} na dobę`;
+    $("tries2").textContent = `Wykorzystano ${u} z ${MAX_TRIES} prób na dobę.`;
     $("go").disabled = left;
-    $("go").textContent = left ? "Limit prób wykorzystany" : "Pokaż wizualizację";
+    $("go").textContent = left ? "Limit na dziś wykorzystany" : "Pokaż wizualizację";
     $("again").hidden = left;
-    if (left) $("err").innerHTML = 'Chcesz więcej wariantów? <a href="#kontakt">Napisz do nas</a> - przygotujemy projekt.';
+    if (left) $("err").innerHTML = 'Kolejne próby jutro. Chcesz więcej wariantów od razu? <a href="#kontakt">Napisz do nas</a> - przygotujemy projekt.';
   }
   function clearCells() { selected.clear(); document.querySelectorAll(".cell.on").forEach(c => c.classList.remove("on")); update(); }
   $("clear").onclick = clearCells;
@@ -115,7 +116,7 @@
         fig.append(im, cap); box.appendChild(fig);
       });
       const none = !(d.images && d.images.length);
-      if (!none) localStorage.setItem(TKEY, used() + 1);
+      if (!none) localStorage.setItem(TKEY, JSON.stringify(stamps().concat(Date.now())));
       document.querySelector("#done .note").hidden = none;
       $("again").hidden = none && !!d.note;
       $("wait").hidden = true; $("done").hidden = false;
