@@ -147,11 +147,10 @@ def build_ai():
     panel = '''        <aside class="cfg ai-panel" aria-label="Wizualizacja AI - kroki">
           <div id="form">
             <p class="cfg-title">Wizualizacja AI - 4 kroki</p>
-            <section id="s1" class="ai-step">
+            <section class="ai-step" id="s1side">
               <h2><i>1</i>Zdjęcie miejsca</h2>
-              <p class="hint">Zrób zdjęcie tak, żeby było widać miejsce pod wiatę i trochę otoczenia - dom, bramę, ogrodzenie.</p>
-              <label class="pp-btn ai-pick" for="file" id="pick">Zrób lub wybierz zdjęcie</label>
-              <input type="file" id="file" accept="image/*" class="visually-hidden">
+              <p class="hint" id="s1hint">Zacznij od zdjęcia - przycisk na środku arkusza.</p>
+              <label class="ai-repick" for="file" id="repick" hidden>Zmień zdjęcie</label>
             </section>
             <section id="s2" class="ai-step off">
               <h2><i>2</i>Gdzie ma stać wiata?</h2>
@@ -176,19 +175,28 @@ def build_ai():
               <label class="f" for="phone">Telefon (opcjonalnie - oddzwonimy)</label>
               <input type="tel" id="phone" autocomplete="tel" inputmode="tel">
               <label class="consent"><input type="checkbox" id="consent"><span>Zgadzam się na przetwarzanie moich danych i przesłanego zdjęcia w celu przygotowania wizualizacji i kontaktu w sprawie oferty.</span></label>
+              <p class="ai-tries" id="tries"></p>
               <p class="err" id="err" role="alert"></p>
               <button type="button" class="pp-btn ai-go" id="go">Pokaż wizualizację</button>
             </section>
           </div>
           <div id="doneside" hidden>
             <p class="cfg-title">Gotowe</p>
-            <div class="ai-step"><p class="hint"><b>Nie do końca tak?</b> Nasz specjalista przygotuje dokładny projekt i wycenę dla Twojego podwórka. Odezwiemy się na podany kontakt.</p>
+            <div class="ai-step"><p class="ai-tries" id="tries2"></p><p class="hint"><b>Nie do końca tak?</b> Nasz specjalista przygotuje dokładny projekt i wycenę dla Twojego podwórka. Odezwiemy się na podany kontakt.</p>
               <button type="button" class="pp-btn pp-ghost" id="again">Spróbuj jeszcze raz</button></div>
           </div>
         </aside>'''
     view = '''        <figure class="view ai-view" id="aiview">
-          <div class="ai-empty" id="empty"><svg class="bp-empty" viewBox="0 0 320 200" aria-hidden="true"></svg>
-            <p>Tu pojawi się Twoje zdjęcie z siatką. Zaznaczysz na nim miejsce na słupy wiaty.</p></div>
+          <div class="ai-empty" id="empty">
+            <section id="s1" class="ai-start">
+              <h2><i>1</i>Zdjęcie miejsca</h2>
+              <p>Zrób zdjęcie tak, żeby było widać miejsce pod wiatę i trochę otoczenia - dom, bramę, ogrodzenie.</p>
+              <label class="ai-pick-big" for="file" id="pick">Zrób lub wybierz zdjęcie</label>
+              <input type="file" id="file" accept="image/*" class="visually-hidden">
+              <p class="ai-start-note">Potem zaznaczysz na zdjęciu miejsce na słupy, wybierzesz model i podasz e-mail. AI przygotuje 3 warianty.</p>
+              <svg class="bp-empty" viewBox="0 0 320 200" aria-hidden="true"></svg>
+            </section>
+          </div>
           <div class="ai-stage" id="stage" hidden><img id="preview" alt="Twoje zdjęcie z siatką do zaznaczenia"><div class="grid" id="grid"></div></div>
           <div class="ai-wait" id="wait" hidden>
             <h2>Rysujemy Twoją wiatę</h2>

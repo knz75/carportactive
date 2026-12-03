@@ -32,6 +32,18 @@
   }
   $("preview").addEventListener("load", fitGrid);
   window.addEventListener("resize", fitGrid);
+  // limit prób: 3 wizualizacje na osobę - licznik w tej przeglądarce (np. "Próba 1 z 3")
+  const MAX_TRIES = 3, TKEY = "ca-ai-proby";
+  function used() { return Math.min(MAX_TRIES, +(localStorage.getItem(TKEY) || 0)); }
+  function showTries() {
+    const u = used(), left = u >= MAX_TRIES;
+    $("tries").textContent = left ? `Wykorzystano ${MAX_TRIES} z ${MAX_TRIES} prób.` : `Próba ${u + 1} z ${MAX_TRIES}`;
+    $("tries2").textContent = `Wykorzystano ${u} z ${MAX_TRIES} prób.`;
+    $("go").disabled = left;
+    $("go").textContent = left ? "Limit prób wykorzystany" : "Pokaż wizualizację";
+    $("again").hidden = left;
+    if (left) $("err").innerHTML = 'Chcesz więcej wariantów? <a href="#kontakt">Napisz do nas</a> - przygotujemy projekt.';
+  }
   function clearCells() { selected.clear(); document.querySelectorAll(".cell.on").forEach(c => c.classList.remove("on")); update(); }
   $("clear").onclick = clearCells;
 
@@ -51,7 +63,7 @@
       $("preview").src = URL.createObjectURL(blob);
       $("stage").hidden = false; $("empty").hidden = true; fitGrid();
       $("s2").classList.remove("off");
-      $("pick").textContent = "Zmień zdjęcie";
+      $("repick").hidden = false; $("s1hint").textContent = "Zdjęcie dodane. Zaznacz miejsce na słupy (krok 2).";
       clearCells();
     } catch {
       alert("Nie udało się otworzyć zdjęcia. Spróbuj zdjęcia w formacie JPG.");
@@ -63,6 +75,7 @@
     const size = document.querySelector("input[name=size]:checked");
     const email = $("email").value.trim();
     const err = m => { $("err").textContent = m; };
+    if (used() >= MAX_TRIES) return showTries();
     if (!blob) return err("Dodaj zdjęcie.");
     if (!selected.size) return err("Zaznacz na zdjęciu miejsce na wiatę.");
     if (!size) return err("Wybierz model wiaty.");
@@ -102,10 +115,11 @@
         fig.append(im, cap); box.appendChild(fig);
       });
       const none = !(d.images && d.images.length);
+      if (!none) localStorage.setItem(TKEY, used() + 1);
       document.querySelector("#done .note").hidden = none;
       $("again").hidden = none && !!d.note;
       $("wait").hidden = true; $("done").hidden = false;
-      $("form").classList.remove("busy"); $("form").hidden = true; $("doneside").hidden = false;
+      $("form").classList.remove("busy"); $("form").hidden = true; $("doneside").hidden = false; showTries();
     } catch (e) {
       $("wait").hidden = true; $("stage").hidden = false; $("form").classList.remove("busy"); err(e.message);
     }
@@ -129,4 +143,5 @@
     }
   }
   $("again").onclick = () => { $("done").hidden = true; $("doneside").hidden = true; $("form").hidden = false; $("stage").hidden = !blob; $("empty").hidden = !!blob; fitGrid(); };
+  showTries();
 })();
