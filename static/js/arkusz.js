@@ -447,20 +447,29 @@
     // ściany, bramy, drzwi
     st.closed.forEach(function (c) { s += planWall(c.sp, c.kind); });
     s += line(W / 2, 60 + px(10), W / 2, yb(W / 2) - 60 - GUT - px(10), 'dw-axis');
-    // wymiary: odstępy między poprzeczkami (z lewej), między słupami (z prawej), przęsła (u góry)
-    var xl = -px(36), xr = W + px(36);
-    for (i = 0; i < st.n - 1; i++) {
-      var ya1 = -(i / (st.n - 1)) * S.l, ya2 = -((i + 1) / (st.n - 1)) * S.l;
-      s += dimV(ya1, ya2, xl, 0, nf(S.l / (st.n - 1)));
+    // wymiary: odstępy między poprzeczkami (z lewej), między słupami (z prawej), przęsła (u góry i u dołu).
+    // Jednakowe odstępy wg GOST 2.307 - jednym wymiarem z liczbą powtórzeń, np. "3×2033" zamiast trzech "2033".
+    function groups(pos) {   // kolejne jednakowe odstępy łączymy w grupy [od, do, liczba, krok]
+      var g = [], i2;
+      for (i2 = 0; i2 < pos.length - 1; i2++) {
+        var d = pos[i2 + 1] - pos[i2], last = g[g.length - 1];
+        if (last && Math.abs(last[3] - d) < 1) { last[1] = pos[i2 + 1]; last[2]++; }
+        else g.push([pos[i2], pos[i2 + 1], 1, d]);
+      }
+      return g;
     }
-    for (i = 0; i < st.rightYs.length - 1; i++) s += dimV(-st.rightYs[i], -st.rightYs[i + 1], xr, W, nf(st.rightYs[i + 1] - st.rightYs[i]));
+    function lab(gr) { return gr[2] > 1 ? gr[2] + '×' + nf(gr[3]) : nf(gr[3]); }
+    var xl = -px(36), xr = W + px(36), purl = [];
+    for (i = 0; i < st.n; i++) purl.push(i / (st.n - 1) * S.l);
+    groups(purl).forEach(function (gr) { s += dimV(-gr[0], -gr[1], xl, 0, lab(gr)); });
+    groups(st.rightYs).forEach(function (gr) { s += dimV(-gr[0], -gr[1], xr, W, lab(gr)); });
     if (st.bx.length > 2) {
       var ytop = yb(W / 2) - 60 - GUT - px(26);
-      for (j = 0; j < st.bx.length - 1; j++) s += dimH(st.bx[j], st.bx[j + 1], ytop, yb(st.bx[j]) - 60 - GUT, nf(st.bx[j + 1] - st.bx[j]));
+      groups(st.bx).forEach(function (gr) { s += dimH(gr[0], gr[1], ytop, yb(gr[0]) - 60 - GUT, lab(gr)); });
     }
     if (st.fx.length > 2) {
       var ybot = 60 + px(26);
-      for (j = 0; j < st.fx.length - 1; j++) s += dimH(st.fx[j], st.fx[j + 1], ybot, 60, nf(st.fx[j + 1] - st.fx[j]));
+      groups(st.fx).forEach(function (gr) { s += dimH(gr[0], gr[1], ybot, 60, lab(gr)); });
     }
     s += handle(0, yb(0) - 60 - GUT - px(12), 'l') + handle(W, yb(W) - 60 - GUT - px(12), 'lr') + handle(W, -Math.min(S.lr, 1e9) / 2, 'w');
     if (S.l !== S.lr) {

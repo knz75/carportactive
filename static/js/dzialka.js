@@ -102,7 +102,7 @@
     });
   }
   function later() { clearTimeout(tm); tm = setTimeout(load, 300); }
-  function view() { drawTiles(); placeImg(); drawWiata(); scaleBar(); later(); }
+  function view() { if (!document.documentElement.classList.contains('printing')) screenSize = size(); drawTiles(); placeImg(); drawWiata(); scaleBar(); later(); }
 
   // ---------- wiata ----------
   function div(len, max) { var n = Math.max(1, Math.ceil(len / max - 1e-9)), out = []; for (var i = 0; i <= n; i++) out.push(len * i / n); return out; }
@@ -146,6 +146,14 @@
     lab.style.display = l / V.res > 40 ? '' : 'none';
     $('i-area').textContent = (w * l).toFixed(1).replace('.', ',') + ' m²';
     $('i-posts').textContent = posts().length + ' szt.';
+    stampInfo();
+  }
+  // tabliczka arkusza: wymiary, obrót, słupy, powierzchnia aktualnej wiaty
+  function setK(k, v) { document.querySelectorAll('[data-k="' + k + '"]').forEach(function (e) { e.textContent = v; }); }
+  function stampInfo() {
+    var dm = A.w.toFixed(1).replace('.', ',') + ' × ' + A.l.toFixed(1).replace('.', ',') + ' m';
+    setK('plot-dims', dm); setK('plot-rot', (((Math.round(A.a) % 360) + 360) % 360) + '°');
+    setK('plot-posts', posts().length + ' szt.'); setK('plot-area', (A.w * A.l).toFixed(1).replace('.', ',') + ' m²');
   }
   function scaleBar() {
     var target = 120 * V.res, steps = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000], m = steps[0];
@@ -163,7 +171,8 @@
     else if (ev.target.id === 'proof') { var m = toMap(x, y); drag = { mode: 'move', dE: W.E - m[0], dN: W.N - m[1] }; }
     else if (Object.keys(ptrs).length === 2) { var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]]; drag = { mode: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]), res: V.res }; }
     else drag = { mode: 'pan', x: ev.clientX, y: ev.clientY, E: V.E, N: V.N };
-    box.setPointerCapture(ev.pointerId); ev.preventDefault();
+    try { box.setPointerCapture(ev.pointerId); } catch (e) {}
+    ev.preventDefault();
   });
   box.addEventListener('pointermove', function (ev) {
     if (!drag || !ptrs[ev.pointerId]) return;
@@ -203,7 +212,6 @@
     if (V.res > 0.15) zoomTo(Math.max(0.06, Math.min(0.15, A.l * 1.6 / Math.min(size().w, size().h) * 4)));
     drawWiata(); $('pput').textContent = 'Przenieś wiatę na środek mapy';
   });
-  $('pprint').addEventListener('click', function () { window.print(); });
 
   // ---------- szukanie miejscowości (opcjonalnie, bez adresu) i GPS ----------
   $('pfind').addEventListener('submit', function (ev) {
@@ -274,11 +282,12 @@
   });
 
   window.addEventListener('resize', view);
-  // druk: mapa zostaje w rozmiarze z ekranu (zdjęcie już wczytane), tylko pomniejszona do kartki A4 poziomo
+  // druk (arkusz A3): mapa zostaje w rozmiarze z ekranu (kafelki już wczytane), tylko pomniejszona do miejsca na arkuszu
+  var screenSize = null;
   window.addEventListener('beforeprint', function () {
-    var s0 = size(), pw = 1030, ph = 560, k = Math.min(1, pw / s0.w, ph / s0.h);
-    box.style.width = s0.w + 'px'; box.style.height = s0.h + 'px'; box.style.zoom = k;
+    var s0 = screenSize || size(), host = box.parentNode, k = Math.min(1, (host.clientWidth - 4) / s0.w, (host.clientHeight - 4) / s0.h);
+    box.style.width = s0.w + 'px'; box.style.height = s0.h + 'px'; box.style.zoom = k > 0.05 ? k : 1;
   });
   window.addEventListener('afterprint', function () { box.style.width = box.style.height = box.style.zoom = ''; view(); });
-  syncForm(); view();
+  syncForm(); stampInfo(); view();
 })();

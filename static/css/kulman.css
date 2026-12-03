@@ -934,38 +934,38 @@ html.printing .book-pages ol.steps > li { margin-bottom: 8px; }
 .doc-mail a { color: var(--green); font-weight: 600; }
 .island-copy a { display: inline; padding: 0; font-size: inherit; color: #8fd17e; }
 
-/* ---------- Wiata na działce (/wiata-na-dzialce/): ortofotomapa i wiata w skali ---------- */
-.plot { position: fixed; top: 52px; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 270px minmax(0, 1fr); }
-.plot-side { background: #101315; color: #e9edf0; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; font: 13px var(--mono); }
-.plot-side h1 { margin: 0; font: 600 15px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #fff; }
-.plot-side p { margin: 0; color: #9aa3a9; font-size: 12px; line-height: 1.45; }
-.plot-side label { display: grid; gap: 4px; color: #c9d0d4; }
-.plot-side input[type=number], .plot-find input { width: 100%; padding: 7px 8px; background: #1c2023; border: 1px solid #3a4247; color: #fff; font: 14px var(--mono); box-sizing: border-box; }
-.plot-side input[type=range] { width: 100%; accent-color: var(--green); }
-.plot-find { display: flex; gap: 6px; }
-.plot-find button, .plot-row button, .plot-btn, .plot-res button, .plot-zoom button { background: #262c30; border: 1px solid #3a4247; color: #e9edf0; font: 13px var(--mono); cursor: pointer; }
-.plot-find button { padding: 0 10px; }
-.plot-find button:hover, .plot-row button:hover, .plot-res button:hover, .plot-zoom button:hover, .plot-ghost:hover { background: #3f7f33; }
-.plot-res { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.plot-res li { color: #9aa3a9; font-size: 12px; }
-.plot-res button { width: 100%; text-align: left; padding: 6px 8px; font-size: 12px; }
-.plot-btn { padding: 9px 10px; background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
-.plot-btn:hover { background: #4a9140; }
-.plot-ghost { background: #262c30; border-color: #3a4247; font-weight: 400; }
-.plot-row { display: flex; gap: 5px; }
-.plot-row button { flex: 1; padding: 7px 2px; }
-.plot-info { border-top: 1px solid #262c30; padding-top: 10px; display: grid; gap: 4px; color: #c9d0d4; }
-.plot-info b { color: #8fd17e; }
-.plot-info span:last-child { color: #9aa3a9; font-size: 12px; }
-.plot-note { border-top: 1px solid #262c30; padding-top: 10px; }
-.plot-map { position: relative; overflow: hidden; background: #2a2f33; cursor: grab; touch-action: none; user-select: none; }
-.plot-map.loading::after { content: 'wczytuję zdjęcie...'; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); padding: 4px 10px; background: rgba(16, 19, 21, .8); color: #fff; font: 12px var(--mono); }
+/* ---------- Wiata na działce (/wiata-na-dzialce/): plan sytuacyjny na arkuszu - ortofotomapa i wiata w skali ---------- */
+.fg-plot { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.plot-panel { align-self: start; width: calc(var(--mm, 4px) * 64); min-width: 230px; max-height: calc(100% - var(--mm, 4px) * 9 - 6px); overflow-y: auto; }
+.pp-sec { padding: 8px; border-bottom: 1px solid #b9bdb5; display: grid; gap: 6px; font: 13px var(--mono); }
+.pp-sec:last-child { border-bottom: none; }
+.pp-grid label { display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 12px; color: #4b5257; padding: 0; border: none; cursor: default; }
+.pp-grid label:hover { background: none; }
+.plot-panel input[type=number], .plot-find input { width: 100%; box-sizing: border-box; padding: 5px 7px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: 14px var(--mono); border-radius: 0; }
+.plot-panel input[type=range] { width: 100%; accent-color: var(--green); }
+.plot-find { display: flex; gap: 4px; }
+.plot-find button, .pp-row button, .pp-btn, .plot-res button { border: 1.5px solid var(--ink); background: var(--paper-2, #f7f6f0); color: var(--ink); font: 12px var(--mono); cursor: pointer; border-radius: 0; }
+.plot-find button { padding: 0 8px; }
+.plot-find button:hover, .pp-row button:hover, .plot-res button:hover, .pp-ghost:hover { background: var(--ink); color: #fff; }
+.pp-btn { padding: 7px 8px; background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+.pp-btn:hover { background: #4a9140; }
+.pp-ghost { background: var(--paper-2, #f7f6f0); border-color: var(--ink); color: var(--ink); font-weight: 400; }
+.pp-row { display: flex; gap: 3px; }
+.pp-row button { flex: 1; padding: 5px 0; }
+.plot-panel .pp-check { grid-template-columns: none; }
+.pp-check { display: flex !important; align-items: center; gap: 6px; padding: 0 !important; border: none !important; font-size: 12px; cursor: pointer; }
+.pp-check input { width: 15px; height: 15px; accent-color: var(--green); }
+.plot-res { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 11px; color: #6b7378; }
+.plot-res button { width: 100%; text-align: left; padding: 4px 6px; font-size: 11px; }
+.pp-info { font-size: 12px; }
+.pp-info b { color: var(--green); }
+.plot-view { margin: 0; padding: 8px 18px 10px; min-height: 0; display: flex; }
+.plot-map { position: relative; flex: 1; min-height: 260px; overflow: hidden; background: #d9dcd5; border: 1.5px solid var(--ink); cursor: grab; touch-action: none; user-select: none; }
+.plot-map.loading::after { content: 'wczytuję zdjęcie...'; position: absolute; z-index: 5; top: 10px; left: 50%; transform: translateX(-50%); padding: 3px 10px; background: rgba(247, 246, 240, .92); border: 1px solid var(--ink); color: var(--ink); font: 12px var(--mono); }
 #ptiles { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .ptile, .plot-ov { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; pointer-events: none; }
 .ptile { display: block; }
 #pstr { opacity: .5; }   /* ulice półprzezroczyste - widać asfalt, nazwy nadal czytelne */
-.plot-check { display: flex !important; align-items: center; gap: 8px; cursor: pointer; }
-.plot-check input { width: 16px; height: 16px; accent-color: var(--green); }
 #psvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pw-roof { fill: #383e42; stroke: #f1f0e8; stroke-width: .06; cursor: move; }
 .pw-rib { stroke: rgba(241, 240, 232, .22); stroke-width: .03; pointer-events: none; }
@@ -978,25 +978,76 @@ html.printing .book-pages ol.steps > li { margin-bottom: 8px; }
 .pw-found circle { fill: #fff; }
 .pw-found { pointer-events: none; }
 .pw-rot { fill: var(--green); stroke: #fff; stroke-width: 2; cursor: grab; }
-.plot-zoom { position: absolute; right: 12px; top: 12px; display: grid; gap: 4px; }
-.plot-zoom button { width: 36px; height: 36px; font-size: 20px; background: rgba(16, 19, 21, .85); }
-.plot-scale { position: absolute; left: 12px; bottom: 26px; display: flex; align-items: center; gap: 8px; color: #fff; font: 600 12px var(--mono); text-shadow: 0 0 3px #000; pointer-events: none; }
-.plot-scale span { display: block; height: 6px; border: 2px solid #fff; border-top: none; box-shadow: 0 1px 2px #000; }
-.plot-north { position: absolute; right: 18px; bottom: 30px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(16, 19, 21, .85); color: #fff; font: 700 12px var(--mono); pointer-events: none; }
-.plot-attr { position: absolute; right: 0; bottom: 0; margin: 0; padding: 2px 8px; background: rgba(255, 255, 255, .8); color: #333; font: 11px var(--mono); }
-.plot-attr a { color: #333; }
-@media (max-width: 760px) {
-  .plot { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 42vh; }
-  .plot-side { order: 2; }
-}
-@media print {
-  @page { size: A4 landscape; margin: 8mm; }
-  body.app .app-bar, .plot-side > :not(h1):not(.plot-info), .plot-zoom { display: none !important; }
-  .plot { position: static; display: block; }
-  .plot-side { background: #fff; color: #000; padding: 0 0 4mm; }
-  .plot-side h1, .plot-info, .plot-info span:last-child { color: #000; }
-  .plot-map { flex: none; }
-  .pw-rot, .plot-map.loading::after { display: none !important; }
-  html, body { height: auto !important; overflow: hidden !important; }
-  .plot-side h1 { margin-bottom: 2mm; }
-}
+.plot-zoom { position: absolute; z-index: 4; right: 10px; top: 10px; display: grid; gap: 3px; }
+.plot-zoom button { width: 32px; height: 32px; font: 18px var(--mono); border: 1.5px solid var(--ink); background: var(--paper-2, #f7f6f0); color: var(--ink); cursor: pointer; }
+.plot-zoom button:hover { background: var(--ink); color: #fff; }
+.plot-scale { position: absolute; z-index: 4; left: 10px; bottom: 26px; display: flex; align-items: center; gap: 8px; padding: 3px 8px; background: rgba(247, 246, 240, .9); border: 1px solid var(--ink); color: var(--ink); font: 600 12px var(--mono); pointer-events: none; }
+.plot-scale span { display: block; height: 6px; border: 2px solid var(--ink); border-top: none; }
+.plot-north { position: absolute; z-index: 4; right: 14px; bottom: 30px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-2, #f7f6f0); border: 1.5px solid var(--ink); color: var(--ink); font: 700 12px var(--mono); pointer-events: none; }
+.plot-attr { position: absolute; z-index: 4; right: 0; bottom: 0; margin: 0; padding: 2px 8px; background: rgba(247, 246, 240, .9); color: var(--ink); font: 11px var(--mono); }
+.plot-attr a { color: var(--ink); }
+@media print { .pp-noprint, .plot-zoom, .pw-rot, .plot-map.loading::after, .plot-find, .plot-res, #pgps, .pp-check, #pput, .pp-row, .plot-panel input[type=range] { display: none !important; } }
+html.printing .pp-noprint, html.printing .plot-zoom, html.printing .pw-rot, html.printing .plot-find, html.printing .plot-res, html.printing #pgps, html.printing .pp-check, html.printing #pput, html.printing .pp-row, html.printing .plot-panel input[type=range] { display: none !important; }
+html.printing .fg-plot, .fg-plot { grid-template-columns: max-content minmax(0, 1fr); }
+
+/* ---------- Wizualizacja AI (/ai/) na arkuszu: kroki po lewej, zdjęcie z siatką jako widok ---------- */
+.fg-ai { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+.ai-panel { align-self: start; width: calc(var(--mm, 4px) * 78); min-width: 260px; max-height: calc(100% - var(--mm, 4px) * 9 - 6px); overflow-y: auto; }
+.ai-step { padding: 9px 10px; border-bottom: 1px solid #b9bdb5; font: 13px/1.4 var(--mono); }
+.ai-step:last-child { border-bottom: none; }
+.ai-step.off { opacity: .45; pointer-events: none; }
+.ai-step h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 5px; font: 600 14px var(--mono); text-transform: uppercase; letter-spacing: .03em; }
+.ai-step h2 i { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 50%; font-style: normal; font-size: 12px; flex-shrink: 0; }
+.ai-step .hint { margin: 0 0 8px; color: #4b5257; font-size: 12px; }
+.ai-step .small { margin: 4px 0 0; color: #6b7378; font-size: 11px; }
+.ai-pick, .ai-go { display: block; width: 100%; text-align: center; box-sizing: border-box; }
+.ai-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+.linkbtn { background: none; border: 0; color: var(--ink); text-decoration: underline; font: 12px var(--mono); cursor: pointer; padding: 4px 0; }
+.models { display: grid; gap: 4px; }
+.ai-panel .model { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; padding: 6px 8px; border: 1.5px solid #b9bdb5; cursor: pointer; font-size: 12px; background: #fff; }
+.ai-panel .model:has(input:checked) { border-color: var(--green); background: #eef5ea; }
+.ai-panel .model input { width: 15px; height: 15px; margin: 1px 0 0; accent-color: var(--green); }
+.ai-panel .model b { display: block; font-weight: 600; font-size: 13px; }
+.ai-panel label.f { display: block; margin: 8px 0 3px; font-size: 12px; color: #4b5257; padding: 0; border: none; }
+.ai-panel input[type=email], .ai-panel input[type=tel], .ai-panel textarea { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); font: 14px var(--mono); border-radius: 0; }
+.ai-panel textarea { min-height: 52px; resize: vertical; }
+.ai-panel .consent { display: grid; grid-template-columns: 16px 1fr; gap: 8px; margin: 8px 0 4px; padding: 0; border: none; font-size: 11px; color: #4b5257; }
+.ai-panel .consent input { width: 15px; height: 15px; margin: 1px 0 0; accent-color: var(--green); }
+.ai-panel .err { color: #b0474a; font-weight: 600; font-size: 12px; min-height: 1.2em; margin: 4px 0 6px; }
+#form.busy { opacity: .45; pointer-events: none; }
+.ai-view { margin: 0; padding: 8px 18px 10px; min-height: 0; display: flex; }
+.ai-view > div { flex: 1; min-height: 0; border: 1.5px solid var(--ink); background: var(--paper-2, #f7f6f0); overflow: auto; }
+.ai-view > [hidden] { display: none !important; }
+.ai-empty { display: grid !important; place-content: center; justify-items: center; gap: 10px; padding: 20px; text-align: center; color: #4b5257; font: 13px var(--mono); }
+.ai-empty[hidden] { display: none !important; }
+.ai-empty svg { width: min(360px, 80%); color: var(--ink); }
+.ai-stage { position: relative; display: flex !important; align-items: center; justify-content: center; background: #2a2f33 !important; user-select: none; }
+.ai-stage[hidden] { display: none !important; }
+.ai-stage img { display: block; max-width: 100%; max-height: 100%; }
+.ai-stage .grid { position: absolute; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); }
+.ai-stage .cell { border: 1px solid rgba(255, 255, 255, .55); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ai-stage .cell.on { background: rgba(63, 127, 51, .55); border-color: rgba(255, 255, 255, .9); }
+.ai-wait { display: grid !important; place-content: center; justify-items: center; gap: 6px; padding: 20px; text-align: center; }
+.ai-wait[hidden] { display: none !important; }
+.ai-wait h2 { margin: 0; font: 600 16px var(--mono); text-transform: uppercase; }
+.ai-wait p { margin: 0; color: #4b5257; font: 13px var(--mono); }
+.bp-wait { width: min(360px, 80%); color: var(--green); }
+.bp-wait .d { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ai-draw 5s ease-in-out infinite; }
+.bp-wait .d2 { animation-delay: .6s; } .bp-wait .d3 { animation-delay: 1.2s; } .bp-wait .d4 { animation-delay: 1.8s; }
+.bp-wait text { opacity: 0; animation: ai-fade 5s ease-in-out infinite 2.2s; }
+@keyframes ai-draw { 0% { stroke-dashoffset: 1; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ai-fade { 0% { opacity: 0; } 20%, 50% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bp-wait .d { animation: none; stroke-dashoffset: 0; } .bp-wait text { animation: none; opacity: 1; } }
+.ai-done { padding: 10px; }
+.ai-done .note { margin: 0 0 10px; font: italic 12px var(--mono); color: #4b5257; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.results figure { margin: 0; border: 1.5px solid var(--ink); background: #fff; }
+.results img { display: block; width: 100%; }
+.results figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; font: 600 12px var(--mono); }
+.results .save { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1.5px solid var(--ink); background: var(--paper-2, #f7f6f0); color: var(--ink); font: 12px var(--mono); cursor: pointer; }
+.results .save:hover { background: var(--ink); color: #fff; }
+.results .save svg { width: 15px; height: 15px; }
+.results .empty { font: 13px var(--mono); }
+.ai-panel .models { grid-template-columns: 1fr; }
+.ai-panel label.ai-pick { display: block; grid-template-columns: none; padding: 7px 8px; border: 1.5px solid var(--green); background: var(--green); color: #fff; font: 600 13px var(--mono); text-align: center; cursor: pointer; }
+.ai-panel label.ai-pick:hover { background: #4a9140; }

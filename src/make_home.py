@@ -77,46 +77,150 @@ def build_app():
                 SITE + "/konfigurator/", body, robots="noindex, follow").replace("<body>", '<body class="app">', 1)
 
 def build_plot():
-    """Wiata na działce: ortofotomapa Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry.
-       Bez podawania adresu - użytkownik sam przybliża i szuka domu (opcjonalnie miejscowość albo GPS)."""
-    body = f'''<header class="app-bar">
-  <a class="island-logo" href="/"><img class="island-icon" src="/favicon.svg" alt="" width="26" height="26">Carport<span>Active</span></a>
-  <span class="app-name">Wiata na działce</span>
-  <nav class="app-links"><a href="/konfigurator/">Konfigurator</a><a href="/#wycena">Wycena</a><a href="/">Wróć do arkusza</a></nav>
-</header>
-<div class="plot">
-  <aside class="plot-side">
-    <h1>Wiata na działce</h1>
-    <p>Zdjęcie lotnicze Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry. Przybliż mapę do swojego domu - adresu nie trzeba podawać.</p>
-    <form id="pfind" class="plot-find" role="search"><input id="pq" type="search" placeholder="Miejscowość, ulica (opcjonalnie)" autocomplete="off" aria-label="Miejscowość albo adres"><button type="submit">Szukaj</button></form>
-    <ul id="pres" class="plot-res"></ul>
-    <button type="button" id="pgps" class="plot-btn plot-ghost">Moja lokalizacja (GPS)</button>
-    <label class="plot-check"><input type="checkbox" id="padrbox" checked> Ulice i numery domów</label>
-    <button type="button" id="pput" class="plot-btn">Postaw wiatę na środku mapy</button>
-    <label>Szerokość, m <input type="number" id="pwid" step="0.1" min="3" max="20"></label>
-    <label>Długość, m <input type="number" id="plen" step="0.1" min="3" max="20"></label>
-    <label>Obrót, ° <input type="number" id="pa" step="1"></label>
-    <div class="plot-row"><button type="button" data-r="-90">&#8630; 90°</button><button type="button" data-r="-5">&#8630; 5°</button><button type="button" data-r="5">5° &#8631;</button><button type="button" data-r="90">90° &#8631;</button></div>
-    <label>Krycie dachu <input type="range" id="pop" min="0.2" max="1" step="0.05" value="0.85"></label>
-    <div class="plot-info"><span>Powierzchnia: <b id="i-area">-</b></span><span>Słupy 100 × 100: <b id="i-posts">-</b></span>
-      <span>Przerywana zielona linia - wjazd, biały pas - rynna z tyłu.</span></div>
-    <button type="button" id="pprint" class="plot-btn plot-ghost">Drukuj / zapisz PDF</button>
-    <p class="plot-note">Przeciągnij mapę, kółkiem przybliż. Wiatę przeciągnij, obróć zielonym uchwytem albo kółkiem nad dachem. Zdjęcie lotnicze może być sprzed kilku lat.</p>
-  </aside>
-  <div class="plot-map" id="pmap">
-    <div id="ptiles" aria-hidden="true"></div><img id="pstr" class="plot-ov" alt="" draggable="false"><img id="padr" class="plot-ov" alt="" draggable="false">
-    <svg id="psvg" aria-hidden="true"><g id="pfound" class="pw-found" style="display:none"><path d="M0 0L-9 -16A11 11 0 1 1 9 -16Z"/><circle cx="0" cy="-22" r="4"/></g><g id="pw"></g><text id="plab" class="pw-lab" text-anchor="middle"></text>
-      <circle id="prot" class="pw-rot" r="9" style="display:none"><title>obróć</title></circle></svg>
-    <div class="plot-zoom"><button type="button" id="pzin" aria-label="Przybliż">+</button><button type="button" id="pzout" aria-label="Oddal">&#8722;</button></div>
-    <div class="plot-scale"><span id="pscale-bar"></span><b id="pscale-txt"></b></div>
-    <div class="plot-north" aria-hidden="true">N</div>
-    <p class="plot-attr">Ortofotomapa, ulice i adresy &copy; <a href="https://www.geoportal.gov.pl/" target="_blank" rel="noopener">GUGiK, geoportal.gov.pl</a></p>
-  </div>
-</div>
-<script src="{ver("/js/dzialka.js")}" defer></script>'''
+    """Wiata na działce (plan sytuacyjny): ortofotomapa Geoportal (GUGiK) i wiata w prawdziwej skali, widok z góry,
+       na tym samym arkuszu co reszta strony (ramka, zakładki, tabliczka). Bez podawania adresu."""
+    panel = '''        <aside class="cfg plot-panel" aria-label="Wiata na działce - ustawienia">
+          <p class="cfg-title">Plan sytuacyjny</p>
+          <div class="pp-sec pp-noprint">
+            <form id="pfind" class="plot-find" role="search"><input id="pq" type="search" placeholder="Miejscowość, ulica (opcjonalnie)" autocomplete="off" aria-label="Miejscowość albo adres"><button type="submit">Szukaj</button></form>
+            <ul id="pres" class="plot-res"></ul>
+            <button type="button" id="pgps" class="pp-btn pp-ghost">Moja lokalizacja (GPS)</button>
+            <label class="pp-check"><input type="checkbox" id="padrbox" checked> Ulice i numery domów</label>
+          </div>
+          <div class="pp-sec pp-noprint"><button type="button" id="pput" class="pp-btn">Postaw wiatę na środku mapy</button></div>
+          <div class="pp-sec pp-grid">
+            <label>Szerokość, m <input type="number" id="pwid" step="0.1" min="3" max="20"></label>
+            <label>Długość, m <input type="number" id="plen" step="0.1" min="3" max="20"></label>
+            <label>Obrót, ° <input type="number" id="pa" step="1"></label>
+            <div class="pp-row"><button type="button" data-r="-90" aria-label="Obróć o 90° w lewo">&#8630;90°</button><button type="button" data-r="-5" aria-label="Obróć o 5° w lewo">&#8630;5°</button><button type="button" data-r="5" aria-label="Obróć o 5° w prawo">5°&#8631;</button><button type="button" data-r="90" aria-label="Obróć o 90° w prawo">90°&#8631;</button></div>
+            <label>Krycie dachu <input type="range" id="pop" min="0.2" max="1" step="0.05" value="0.85"></label>
+          </div>
+          <div class="pp-sec pp-info"><span>Powierzchnia: <b id="i-area">-</b></span><span>Słupy 100 × 100: <b id="i-posts">-</b></span></div>
+        </aside>'''
+    view = '''        <figure class="view plot-view">
+          <div class="plot-map" id="pmap">
+            <div id="ptiles" aria-hidden="true"></div><img id="pstr" class="plot-ov" alt="" draggable="false"><img id="padr" class="plot-ov" alt="" draggable="false">
+            <svg id="psvg" aria-hidden="true"><g id="pfound" class="pw-found" style="display:none"><path d="M0 0L-9 -16A11 11 0 1 1 9 -16Z"/><circle cx="0" cy="-22" r="4"/></g><g id="pw"></g><text id="plab" class="pw-lab" text-anchor="middle"></text>
+              <circle id="prot" class="pw-rot" r="9" style="display:none"><title>obróć</title></circle></svg>
+            <div class="plot-zoom"><button type="button" id="pzin" aria-label="Przybliż">+</button><button type="button" id="pzout" aria-label="Oddal">&#8722;</button></div>
+            <div class="plot-scale"><span id="pscale-bar"></span><b id="pscale-txt"></b></div>
+            <div class="plot-north" aria-hidden="true">N</div>
+            <p class="plot-attr">Ortofotomapa, ulice i adresy &copy; <a href="https://www.geoportal.gov.pl/" target="_blank" rel="noopener">GUGiK, geoportal.gov.pl</a></p>
+          </div>
+        </figure>'''
+    field = f'''      <div class="fg fg-plot" id="plotfg">
+{panel}
+{view}
+      </div>
+      <div class="fg-foot">
+        <div class="notes">
+          <h2>Uwagi</h2>
+          <p class="opis">Postaw wiatę CarportActive w prawdziwej skali na zdjęciu lotniczym swojej działki. Adresu nie trzeba podawać - przybliż mapę do swojego domu.</p>
+          <ol>
+            <li>Przeciągnij mapę, kółkiem przybliż. Wiatę przeciągnij, obróć zielonym uchwytem albo kółkiem nad dachem.</li>
+            <li>Przerywana zielona linia - wjazd, biały pas - rynna z tyłu. Słupy rozstawione jak w naszych wiatach.</li>
+            <li>Zdjęcie lotnicze może być sprzed kilku lat. Dokładne miejsce i wymiary potwierdzamy po pomiarze.</li>
+          </ol>
+        </div>
+        {stamp("CA-01-PZT", "Wiata na działce", kicker="Plan sytuacyjny - zdjęcie lotnicze",
+               extra=[("Wymiary", "6,0 × 6,0 m", "plot-dims"), ("Obrót", "0°", "plot-rot"), ("Słupy", "-", "plot-posts"), ("Zdjęcie", "GUGiK", "")],
+               material="Ortofotomapa GUGiK, wiata w prawdziwej skali",
+               big_label="Powierzchnia wiaty", big_value='<span data-k="plot-area">-</span>')}
+      </div>'''
+    body = desk(field, active="konfigurator", docs=contact_doc(), code="CA-01-PZT") + '\n<script src="' + ver("/js/dzialka.js") + '" defer></script>'
     return page("Wiata na działce - zobacz wiatę w skali na zdjęciu lotniczym | CarportActive",
                 "Postaw wiatę CarportActive w prawdziwej skali na zdjęciu lotniczym swojej działki (Geoportal). Bez podawania adresu.",
-                SITE + "/wiata-na-dzialce/", body, robots="noindex, follow").replace("<body>", '<body class="app">', 1)
+                SITE + "/wiata-na-dzialce/", body, robots="noindex, follow")
+
+def build_ai():
+    """Wizualizacja AI na arkuszu (ten sam serwis i zapytanie api/generate co dotychczas; strona dla viaty.pl bez zmian).
+       Po lewej kroki 1-4 jak tabela na rysunku, po prawej zdjęcie z siatką jako główny widok."""
+    bp = '''<template id="bp"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square">
+      <path class="d" pathLength="1" d="M14 170H306"/>
+      <path class="d d2" pathLength="1" d="M58 170V64M64 170V64M157 170V68M163 170V68M256 170V72M262 170V72"/>
+      <path class="d d3" pathLength="1" d="M44 56L276 66L276 74L44 64Z"/>
+      <path class="d d3" pathLength="1" d="M44 52L52 50L60 53L68 51L76 54L84 52L92 55L100 53L108 56L116 54L124 57L132 55L140 58L148 56L156 59L164 57L172 60L180 58L188 61L196 59L204 62L212 60L220 63L228 61L236 64L244 62L252 65L260 63L268 66L276 64"/>
+      <path class="d d4" pathLength="1" stroke-width="1" d="M58 188H262M58 183V193M262 183V193M26 170V60M21 170H31M21 60H31"/>
+    </g>
+    <text x="160" y="184" fill="currentColor" font-size="12" font-style="italic" text-anchor="middle">6000</text>
+    <text x="20" y="118" fill="currentColor" font-size="12" font-style="italic" text-anchor="middle" transform="rotate(-90 20 118)">2700</text></template>'''
+    panel = '''        <aside class="cfg ai-panel" aria-label="Wizualizacja AI - kroki">
+          <div id="form">
+            <p class="cfg-title">Wizualizacja AI - 4 kroki</p>
+            <section id="s1" class="ai-step">
+              <h2><i>1</i>Zdjęcie miejsca</h2>
+              <p class="hint">Zrób zdjęcie tak, żeby było widać miejsce pod wiatę i trochę otoczenia - dom, bramę, ogrodzenie.</p>
+              <label class="pp-btn ai-pick" for="file" id="pick">Zrób lub wybierz zdjęcie</label>
+              <input type="file" id="file" accept="image/*" class="visually-hidden">
+            </section>
+            <section id="s2" class="ai-step off">
+              <h2><i>2</i>Gdzie ma stać wiata?</h2>
+              <p class="hint">Dotknij kratek na zdjęciu w miejscu, gdzie mają stać słupy wiaty.</p>
+              <div class="ai-row"><span class="count" id="count">Nie zaznaczono miejsca</span><button type="button" class="linkbtn" id="clear">Wyczyść</button></div>
+            </section>
+            <section id="s3" class="ai-step off">
+              <h2><i>3</i>Model wiaty</h2>
+              <div class="models">
+                <label class="model"><input type="radio" name="size" value="300x600"><span><b>Jednostanowiskowa</b> 3 × 6 m, wys. 2,7 m</span></label>
+                <label class="model"><input type="radio" name="size" value="400x600"><span><b>Jednostanowiskowa szeroka</b> 4 × 6 m, wys. 2,7 m</span></label>
+                <label class="model"><input type="radio" name="size" value="600x600"><span><b>Dwustanowiskowa</b> 6 × 6 m, wys. 2,7 m</span></label>
+              </div>
+              <label class="f" for="wish">Twoje życzenia (opcjonalnie)</label>
+              <textarea id="wish" maxlength="120" rows="2" placeholder="np. bliżej garażu, z bocznymi ściankami"></textarea>
+              <p class="small">Krótko, kilka słów. AI uwzględni je w 2 z 3 wariantów, a nasz specjalista zobaczy je w zgłoszeniu.</p>
+            </section>
+            <section id="s4" class="ai-step off">
+              <h2><i>4</i>Twoje dane kontaktowe</h2>
+              <label class="f" for="email">E-mail</label>
+              <input type="email" id="email" autocomplete="email" inputmode="email" required>
+              <label class="f" for="phone">Telefon (opcjonalnie - oddzwonimy)</label>
+              <input type="tel" id="phone" autocomplete="tel" inputmode="tel">
+              <label class="consent"><input type="checkbox" id="consent"><span>Zgadzam się na przetwarzanie moich danych i przesłanego zdjęcia w celu przygotowania wizualizacji i kontaktu w sprawie oferty.</span></label>
+              <p class="err" id="err" role="alert"></p>
+              <button type="button" class="pp-btn ai-go" id="go">Pokaż wizualizację</button>
+            </section>
+          </div>
+          <div id="doneside" hidden>
+            <p class="cfg-title">Gotowe</p>
+            <div class="ai-step"><p class="hint"><b>Nie do końca tak?</b> Nasz specjalista przygotuje dokładny projekt i wycenę dla Twojego podwórka. Odezwiemy się na podany kontakt.</p>
+              <button type="button" class="pp-btn pp-ghost" id="again">Spróbuj jeszcze raz</button></div>
+          </div>
+        </aside>'''
+    view = '''        <figure class="view ai-view" id="aiview">
+          <div class="ai-empty" id="empty"><svg class="bp-empty" viewBox="0 0 320 200" aria-hidden="true"></svg>
+            <p>Tu pojawi się Twoje zdjęcie z siatką. Zaznaczysz na nim miejsce na słupy wiaty.</p></div>
+          <div class="ai-stage" id="stage" hidden><img id="preview" alt="Twoje zdjęcie z siatką do zaznaczenia"><div class="grid" id="grid"></div></div>
+          <div class="ai-wait" id="wait" hidden>
+            <h2>Rysujemy Twoją wiatę</h2>
+            <p>AI przygotowuje 3 warianty - to trwa zwykle 30-60 sekund. Nie zamykaj strony.</p>
+            <svg class="bp-wait" viewBox="0 0 320 200" aria-hidden="true"></svg>
+          </div>
+          <div class="ai-done" id="done" hidden>
+            <p class="note">Wizualizacje AI są poglądowe - dokładne miejsce, wymiary i układ dobierze nasz specjalista na miejscu.</p>
+            <div class="results" id="results"></div>
+          </div>
+        </figure>'''
+    field = f'''      <div class="fg fg-ai">
+{panel}
+{view}
+      </div>
+      <div class="fg-foot">
+        <div class="notes">
+          <h2>Uwagi</h2>
+          <p class="opis">Wgraj zdjęcie, zaznacz miejsce i wybierz model. AI przygotuje 3 warianty wizualizacji wiaty na Twoim podwórku.</p>
+          <ol>
+            <li>Otrzymasz 3 poglądowe wizualizacje AI - to pomysł na start.</li>
+            <li>Dokładne miejsce, wymiary i układ dobierze nasz specjalista na miejscu.</li>
+          </ol>
+        </div>
+        {stamp("CA-01-AI", "Zobacz wiatę na swoim podwórku", kicker="Wizualizacja AI",
+               material="Wiata na zdjęciu Twojego podjazdu, 3 warianty",
+               big_label="Warianty", big_value="3")}
+      </div>'''
+    body = bp + "\n" + desk(field, active="konfigurator", docs=contact_doc(), code="CA-01-AI") + '\n<script src="' + ver("/js/ai.js") + '" defer></script>'
+    return page("Wiata na Twoim podwórku - wizualizacja AI | CarportActive",
+                "Wgraj zdjęcie podjazdu, zaznacz miejsce i wybierz model. AI przygotuje 3 warianty wizualizacji stalowej wiaty CarportActive.",
+                SITE + "/ai/", body)
 
 def build(robots="index, follow", guides_html=""):
     # --- dokumenty nad arkuszem ---
@@ -254,3 +358,6 @@ if __name__ == "__main__":
         os.makedirs("static/wiata-na-dzialce", exist_ok=True)
         open("static/wiata-na-dzialce/index.html", "w", encoding="utf-8").write(build_plot())
         print("ok static/wiata-na-dzialce/index.html")
+        os.makedirs("static/ai", exist_ok=True)
+        open("static/ai/index.html", "w", encoding="utf-8").write(build_ai())
+        print("ok static/ai/index.html")
