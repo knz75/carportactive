@@ -187,15 +187,46 @@ def _seal_svg():
 
 SEAL = _seal_svg()
 
+def _seal_halves():
+    """Dwie połówki pękniętej pieczęci (pokazują się po najechaniu): lewa - AI, prawa - mapa działki."""
+    import math
+    pts = []
+    for i in range(72):
+        t = 2 * math.pi * i / 72
+        r = 46 + 2.2 * math.sin(7 * t) + 1.3 * math.sin(17 * t + 1) + 0.8 * math.sin(29 * t)
+        pts.append(f"{50 + r * math.cos(t):.1f} {50 + r * math.sin(t):.1f}")
+    edge = "M" + "L".join(pts) + "Z"
+    crack = [(50, 0), (47, 15), (53, 30), (48, 45), (52, 60), (49, 75), (51, 100)]
+    cl = "M0 0" + "".join(f"L{x} {y}" for x, y in crack) + "L0 100Z"
+    cr = "M100 0" + "".join(f"L{x} {y}" for x, y in crack) + "L100 100Z"
+    wax = (f'<path d="{edge}" fill="url(#seal-g)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#2a5a22" stroke-width="2" opacity=".7"/>'
+           f'<path d="M50 0' + "".join(f"L{x} {y}" for x, y in crack) + '" fill="none" stroke="#2a5a22" stroke-width="1.6"/>')
+    txt = 'style="font-family:var(--mono),monospace" fill="#f1f8ee" text-anchor="middle"'
+    left = (f'<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="seal-cl"><path d="{cl}"/></clipPath></defs>'
+            f'<g clip-path="url(#seal-cl)">{wax}'
+            f'<text x="27" y="56" text-anchor="middle" style="font-family:var(--head),sans-serif" font-size="20" font-weight="700" fill="#f1f8ee">AI</text>'
+            f'<text x="27" y="67" {txt} font-size="4.9" font-weight="700">WIZUALIZACJA</text></g></svg>')
+    right = (f'<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><clipPath id="seal-cr"><path d="{cr}"/></clipPath></defs>'
+             f'<g clip-path="url(#seal-cr)">{wax}'
+             f'<path d="M71 27c-5.5 0-9.5 4-9.5 9.3 0 6.6 9.5 15.7 9.5 15.7s9.5-9.1 9.5-15.7C80.5 31 76.5 27 71 27z" fill="#f1f8ee"/><circle cx="71" cy="36.5" r="3.4" fill="#3f7f33"/>'
+             f'<text x="71" y="64" {txt} font-size="9.5" font-weight="700">MAPA</text>'
+             f'<text x="71" y="72" {txt} font-size="5.6" font-weight="700">DZIAŁKA</text></g></svg>')
+    return left, right
+
+SEAL_L, SEAL_R = _seal_halves()
+
 def tabs(active="", home=False):
     """Zakładki nad górną krawędzią arkusza."""
     out = []
     for i, (u, t, k) in enumerate(TABS, 1):
         cur = ' aria-current="page"' if k == active else ""
         out.append(f'<a class="tab{" tab-cta" if k == "wycena" else ""}" href="{_href(u, home)}"{cur}><small>{i:02d}</small>{t}</a>')
-    # jedna nazwa linku (aria-label); napisy na pieczęci są tylko obrazkiem (svg aria-hidden), bez dodatkowego ukrytego tekstu
-    out.append(f'<a class="seal" href="/ai/" target="_blank" rel="noopener" aria-label="Wizualizacja AI" title="Wizualizacja AI - zobacz wiatę na zdjęciu swojego podjazdu (osobne okno)">'
-               f'{SEAL}</a>')
+    # pieczęć: po najechaniu pęka na dwie połówki - AI (wizualizacja) i MAPA (wiata na działce); każda połówka to osobny link
+    out.append('<div class="seal" data-seal>'
+               f'<span class="seal-whole" aria-hidden="true">{SEAL}</span>'
+               f'<a class="seal-half seal-l" href="/ai/" target="_blank" rel="noopener" aria-label="Wizualizacja AI" title="Wizualizacja AI - wiata na zdjęciu Twojego podjazdu (osobne okno)">{SEAL_L}</a>'
+               f'<a class="seal-half seal-r" href="/wiata-na-dzialce/" target="_blank" rel="noopener" aria-label="Wiata na działce - mapa" title="Wiata na działce - zdjęcie lotnicze i wiata w skali (osobne okno)">{SEAL_R}</a>'
+               '</div>')
     return '<nav class="tabs" aria-label="Główne działy">' + "".join(out) + '</nav>'
 
 def sticker(img, alt, caption="", href=None, r=-3, w=800, h=600, lazy=True):

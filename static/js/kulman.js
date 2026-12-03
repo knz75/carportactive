@@ -352,3 +352,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   layout();
 })();
+
+/* pieczęć AI / MAPA: na ekranie dotykowym pierwsze dotknięcie rozłamuje pieczęć, drugie (na połówce) otwiera stronę */
+(function () {
+  var seals = document.querySelectorAll('[data-seal]'); if (!seals.length) return;
+  var touch = window.matchMedia('(hover: none)').matches;
+  seals.forEach(function (s) {
+    s.addEventListener('click', function (ev) {
+      if (touch && !s.classList.contains('open')) { ev.preventDefault(); s.classList.add('open'); }
+    });
+  });
+  document.addEventListener('click', function (ev) {
+    seals.forEach(function (s) { if (!s.contains(ev.target)) s.classList.remove('open'); });
+  });
+})();

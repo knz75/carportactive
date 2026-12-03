@@ -926,8 +926,16 @@ html.printing .book-pages ol.steps > li { margin-bottom: 8px; }
 /* pieczęć lakowa "Wizualizacja AI" obok zakładek - otwiera wizualizator w osobnym oknie */
 .seal { position: relative; z-index: 6; align-self: center; flex-shrink: 0; width: 112px; height: 112px; margin: -6px 0 -60px 30px; transform: rotate(-9deg);
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45)); transition: transform .2s; }
+.seal > * { position: absolute; inset: 0; display: block; }
 .seal svg { display: block; width: 100%; height: 100%; }
-.seal:hover { transform: rotate(-3deg) scale(1.07); }
+/* po najechaniu pieczęć pęka na dwie połówki: lewa - AI, prawa - MAPA (wiata na działce) */
+.seal-whole { transition: opacity .18s; }
+.seal-half { opacity: 0; pointer-events: none; transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .18s, filter .15s; }
+.seal:hover .seal-whole, .seal:focus-within .seal-whole, .seal.open .seal-whole { opacity: 0; }
+.seal:hover .seal-half, .seal:focus-within .seal-half, .seal.open .seal-half { opacity: 1; pointer-events: auto; }
+.seal:hover .seal-l, .seal:focus-within .seal-l, .seal.open .seal-l { transform: translate(-16px, 3px) rotate(-12deg); }
+.seal:hover .seal-r, .seal:focus-within .seal-r, .seal.open .seal-r { transform: translate(16px, 3px) rotate(12deg); }
+.seal-half:hover, .seal-half:focus-visible { filter: brightness(1.15) drop-shadow(0 0 4px rgba(255, 255, 255, .35)); outline: none; }
 @media print { .seal { display: none !important; } }
 /* adres e-mail w oknie kontaktu i w stopce menu */
 .doc-mail { font-size: 15px; margin: -8px 0 18px; }
