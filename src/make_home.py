@@ -204,7 +204,7 @@ def build_ai():
             <svg class="bp-wait" viewBox="0 0 320 200" aria-hidden="true"></svg>
           </div>
           <div class="ai-done" id="done" hidden>
-            <p class="note">Wizualizacje AI są poglądowe - dokładne miejsce, wymiary i układ dobierze nasz specjalista na miejscu.</p>
+            <p class="note">Wysyłamy je też na Twój e-mail (jeśli nie widzisz wiadomości, zajrzyj do folderu Spam). Wizualizacje AI są poglądowe - dokładne miejsce, wymiary i układ dobierze nasz specjalista na miejscu.</p>
             <div class="results" id="results"></div>
           </div>
         </figure>'''
