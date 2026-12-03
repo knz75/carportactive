@@ -353,16 +353,11 @@
   layout();
 })();
 
-/* pieczęć AI / MAPA: na ekranie dotykowym pierwsze dotknięcie rozłamuje pieczęć, drugie (na połówce) otwiera stronę */
+/* pieczęć: kliknięcie pokazuje / chowa dwie karteczki (Wizualizacja AI, Wiata na działce); klik obok albo Esc - zamyka */
 (function () {
-  var seals = document.querySelectorAll('[data-seal]'); if (!seals.length) return;
-  var touch = window.matchMedia('(hover: none)').matches;
-  seals.forEach(function (s) {
-    s.addEventListener('click', function (ev) {
-      if (touch && !s.classList.contains('open')) { ev.preventDefault(); s.classList.add('open'); }
-    });
-  });
-  document.addEventListener('click', function (ev) {
-    seals.forEach(function (s) { if (!s.contains(ev.target)) s.classList.remove('open'); });
-  });
+  var seal = document.querySelector('[data-seal]'), pop = document.getElementById('seal-pop'); if (!seal || !pop) return;
+  function set(open) { pop.hidden = !open; seal.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  seal.addEventListener('click', function (ev) { ev.stopPropagation(); set(pop.hidden); });
+  document.addEventListener('click', function (ev) { if (!pop.hidden && !pop.contains(ev.target)) set(false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) { set(false); seal.focus(); } });
 })();

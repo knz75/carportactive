@@ -926,16 +926,25 @@ html.printing .book-pages ol.steps > li { margin-bottom: 8px; }
 /* pieczęć lakowa "Wizualizacja AI" obok zakładek - otwiera wizualizator w osobnym oknie */
 .seal { position: relative; z-index: 6; align-self: center; flex-shrink: 0; width: 112px; height: 112px; margin: -6px 0 -60px 30px; transform: rotate(-9deg);
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45)); transition: transform .2s; }
-.seal > * { position: absolute; inset: 0; display: block; }
+.seal { padding: 0; border: 0; background: none; cursor: pointer; }
 .seal svg { display: block; width: 100%; height: 100%; }
-/* po najechaniu pieczęć pęka na dwie połówki: lewa - AI, prawa - MAPA (wiata na działce) */
-.seal-whole { transition: opacity .18s; }
-.seal-half { opacity: 0; pointer-events: none; transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .18s, filter .15s; }
-.seal:hover .seal-whole, .seal:focus-within .seal-whole, .seal.open .seal-whole { opacity: 0; }
-.seal:hover .seal-half, .seal:focus-within .seal-half, .seal.open .seal-half { opacity: 1; pointer-events: auto; }
-.seal:hover .seal-l, .seal:focus-within .seal-l, .seal.open .seal-l { transform: translate(-16px, 3px) rotate(-12deg); }
-.seal:hover .seal-r, .seal:focus-within .seal-r, .seal.open .seal-r { transform: translate(16px, 3px) rotate(12deg); }
-.seal-half:hover, .seal-half:focus-visible { filter: brightness(1.15) drop-shadow(0 0 4px rgba(255, 255, 255, .35)); outline: none; }
+.seal:hover, .seal[aria-expanded="true"] { transform: rotate(-3deg) scale(1.06); }
+.seal:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 50%; }
+/* po kliknięciu pieczęci - dwie karteczki na spinaczu */
+.seal-wrap { position: relative; align-self: center; flex-shrink: 0; z-index: 60; }
+.seal-wrap .seal { margin: -6px 0 -60px 30px; }
+.seal-pop { position: absolute; top: calc(100% + 64px); left: -40px; display: flex; gap: 22px; }
+.seal-pop[hidden] { display: none; }
+.seal-card { position: relative; display: grid; gap: 6px; width: 230px; padding: 16px 14px 12px; background: #fff; color: var(--ink); text-decoration: none;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .2); font: 12px/1.4 var(--mono); transform: rotate(-2.5deg); transition: transform .15s; animation: sc-in .2s ease-out; }
+.seal-card.sc-map { transform: rotate(2deg); margin-top: 14px; }
+.seal-card:hover, .seal-card:focus-visible { transform: rotate(0) translateY(-3px); outline: none; box-shadow: 0 18px 36px rgba(0, 0, 0, .4); }
+.seal-card .clip { top: -22px; left: 22px; height: 44px; }
+.seal-card b { font: 700 15px var(--mono); text-transform: uppercase; letter-spacing: .03em; }
+.seal-card .sc-draw { width: 100%; height: auto; color: var(--ink); background: #f7f6f0; border: 1px solid #d3d5cd; }
+.seal-card span { color: #4b5257; }
+.seal-card i { justify-self: end; font-style: normal; font-weight: 600; color: var(--green); }
+@keyframes sc-in { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
 @media print { .seal { display: none !important; } }
 /* adres e-mail w oknie kontaktu i w stopce menu */
 .doc-mail { font-size: 15px; margin: -8px 0 18px; }
@@ -1075,3 +1084,4 @@ html.printing .fg-plot, .fg-plot { grid-template-columns: max-content minmax(0, 
 .ai-tries { margin: 6px 0 0; font: 600 12px var(--mono); color: var(--ink); }
 .ai-go:disabled { background: #9aa0a4; border-color: #9aa0a4; cursor: not-allowed; }
 .ai-panel .err a { color: var(--green); }
+@media print { .seal-wrap, .seal-pop { display: none !important; } }
