@@ -152,7 +152,7 @@ M = [
   gallery=[("realizacje/z02-wiata-przelotowa-dwie-bramy.jpg","Wiata przelotowa - brama z przodu i z tyłu, widok na wylot"),
            ("realizacje/z03-wiata-zamknieta-z-brama-segmentowa.jpg","Zamknięta wiata z bramą segmentową i ścianą z żaluzji"),
            ("realizacje/z04-sciana-zaluzja-bez-szczelin.jpg","Ściana z żaluzji bez szczelin - kuna nie wejdzie")],
-  faq=[("Czym zamknięta wiata różni się od garażu blaszanego?","Konstrukcją i wykonaniem. U nas słupy 100 x 100 x 3 mm stoją w fundamentach poniżej strefy przemarzania, a ściany i brama są dobrane do domu. Blaszak to zwykle cienka blacha na lekkim profilu, często przykręcony do podłoża."),
+  faq=[("Czym zamknięta wiata różni się od garażu blaszanego?","Konstrukcją i wykonaniem. U nas słupy 100 x 100 x 2 mm stoją w fundamentach poniżej strefy przemarzania, a ściany i brama są dobrane do domu. Blaszak to zwykle cienka blacha na lekkim profilu, często przykręcony do podłoża."),
        ("Czy w środku nie będzie się skraplać woda?","Dach ma powłokę antykondensacyjną. Ściany z samej blachy mogą się pocić w chłodne dni, dlatego tam, gdzie ma być schowek, proponujemy płytę PIR."),
        ("Czy można zrobić bramę z dwóch stron?","Tak. W wersji przelotowej brama jest z przodu i z tyłu, więc po otwarciu można przejechać na tył działki."),
        ("Ile kosztuje zamknięta wiata?","To projekt indywidualny: cena zależy od wymiaru, ścian, liczby i rodzaju bram. Podajemy ją po pomiarze na miejscu.")]),

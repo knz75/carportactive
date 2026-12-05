@@ -1127,7 +1127,7 @@ html.narrow .fg-cfg:not([data-app]) .cfg label { grid-template-columns: calc(14p
 html.narrow .fg-cfg:not([data-app]) .cfg label:nth-of-type(even) { border-right: none; }
 html.narrow .fg-cfg:not([data-app]) .cfg input { width: calc(12px * var(--zs)); height: calc(12px * var(--zs)); }
 html.narrow .fg-cfg:not([data-app]) .cfg small { font-size: calc(9.5px * var(--zs)); }
-html.narrow .fg-cfg:not([data-app]) .cfg a { grid-column: span 1; font-size: calc(11px * var(--zs)); padding: calc(6px * var(--zs)); }
+html.narrow .fg-cfg:not([data-app]) .cfg a:not(.cfg-q) { grid-column: span 1; font-size: calc(11px * var(--zs)); padding: calc(6px * var(--zs)); }
 html.narrow .fg-cfg:not([data-app]) .iso-hint, html.narrow .fg-cfg:not([data-app]) .dw-hint { font-size: calc(11px * var(--zs)); }
 /* na telefonie arkusz główny jest pionowy (A3 stojący): rośnie razem z rysunkiem zamiast ściskać widoki do proporcji poziomego A3 */
 html.narrow .sheet:has(.fg-cfg:not([data-app])) { height: auto; min-height: calc(var(--mm) * 594); }
@@ -1204,3 +1204,32 @@ html.narrow .fg-cfg:not([data-app]) .cfg .cfg-plot { grid-column: 1 / -1; }
 .tab-drop { min-width: calc(220px * var(--zs, 1)); padding: calc(8px * var(--zs, 1)) 0; }
 .tab-drop a { padding: calc(9px * var(--zs, 1)) calc(18px * var(--zs, 1)); font-size: calc(15px * var(--zs, 1)); gap: calc(10px * var(--zs, 1)); }
 .tab-drop a small { font-size: calc(11px * var(--zs, 1)); }
+.book-pages .spec-h { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; margin: 14px 0 6px; }
+
+/* ---------- Rysunek: gotowe rozmiary z cenami, moduły (pola wyboru), linia o pozwoleniu ---------- */
+.cfg-pre { display: grid; gap: 3px; padding: 5px 6px; border-bottom: 1.5px solid var(--ink); }
+.mob-pre button { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.cfg-pre button { display: flex; justify-content: space-between; align-items: baseline; font: 700 12px var(--mono); padding: 3px 7px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.cfg-pre button small, .mob-pre button small { font-size: .78em; font-weight: 500; font-style: normal; color: var(--green); grid-column: auto; }
+.cfg-pre button:hover { background: #eef0ea; }
+.cfg-pre button[aria-pressed="true"], .mob-pre button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.cfg-pre button[aria-pressed="true"] small, .mob-pre button[aria-pressed="true"] small { color: #b9dcae; }
+.cfg-title small { font: 400 10px var(--mono); text-transform: none; letter-spacing: 0; color: #6b7378; font-style: italic; margin-left: 4px; }
+.cfg-mt { border-top: 0; }
+.cfg-mods label { padding: 4px 8px; font-size: 12px; }
+.cfg-q { display: inline-block; width: 14px; height: 14px; margin-left: 3px; border: 1px solid #8a9296; border-radius: 50%; font: 600 9.5px/12px var(--mono); text-align: center; color: #5b6368; text-decoration: none; vertical-align: 1px; }
+.cfg-q:hover { border-color: var(--green); color: var(--green); }
+.permit { margin: 4px 0 0; font: 600 12.5px var(--mono); color: var(--green); }
+.mob-buy .permit { margin: 0 0 calc(8px * var(--zs, 1)); font-size: calc(11.5px * var(--zs, 1)); }
+html.narrow .fg-cfg:not([data-app]) .cfg-pt, html.narrow .fg-cfg:not([data-app]) .cfg-pre { display: none; }
+html.narrow .fg-cfg:not([data-app]) .cfg-mods { display: contents; }
+html.narrow .fg-cfg:not([data-app]) .cfg-q { width: calc(13px * var(--zs)); height: calc(13px * var(--zs)); font-size: calc(9px * var(--zs)); line-height: calc(11px * var(--zs)); }
+@media print { .cfg-pre, .cfg-pt, .cfg-q { display: none !important; } }
+html.printing .cfg-pre, html.printing .cfg-pt, html.printing .cfg-q { display: none !important; }
+.fg-cfg:not([data-app]) .cfg { width: max(196px, calc(var(--mm, 4px) * 44)); }
+.cfg label { padding-top: 5px; padding-bottom: 5px; }
+.cfg-mods label { padding-top: 3px; padding-bottom: 3px; }
+/* duży ekran: krótsze pole wyposażenia (podpowiedzi pod garażem i pomieszczeniem tylko na telefonie) */
+html:not(.narrow) .fg-cfg:not([data-app]) .cfg label:has([data-opt="shed"]) small,
+html:not(.narrow) .fg-cfg:not([data-app]) .cfg label:has([data-opt="garage"]) small { display: none; }
+.fg-cfg:not([data-app]) .cfg { overflow-y: auto; scrollbar-width: thin; }

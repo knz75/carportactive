@@ -1,50 +1,46 @@
 {
- "tytul": "Różnica w cenie wiaty: 3 tys. zł czy 30 tys. zł? Zobacz, skąd wynika",
- "opis_meta": "Dlaczego wiata garażowa kosztuje 3 tys. zł, a inna 30 tys. zł? Poznaj różnice w stali, montażu i fundamentach z perspektywy montera.",
- "wstep": "Gdy przeglądasz oferty zadaszeń, rozstrzał cenowy potrafi mocno zaskoczyć. W markecie kupisz lekką konstrukcję za około 3-5 tys. zł, podczas gdy stabilna wiata stalowa kosztuje kilkanaście lub kilkadziesiąt tysięcy złotych. Ta różnica nie bierze się z przypadku, ale z grubości użytej stali, bezpieczeństwa w czasie wichury i sposobu montażu w gruncie.",
+ "tytul": "Skad roznica w cenie wiaty: 3 tys. zl czy 30 tys. zl?",
+ "opis_meta": "Zastanawiasz sie, dlaczego jedna wiata kosztuje 3 tys. zl, a inna 30 tys. zl? Poznaj roznice w profilach, fundamentach i kosztach montazu.",
+ "wstep": "Przegladasz oferty i widzisz proste zadaszenia za 3-5 tys. zl, a obok konstrukcje wyceniane na 30 tys. zl lub wiecej. Taka przepasc cenowa nie wynika z przypadku. Glowna roznica lezy w jakosci stali, sposobie kotwienia oraz nakladzie prac ziemnych, ktorych nie widac na zdjeciach w markecie.",
  "sekcje": [
   {
-   "h2": "Przekrój stali i wytrzymałość na śnieg",
+   "h2": "Przekroje stali i odpornosc na ciezki snieg",
    "akapity": [
-    "Tanią wiatę można wyprodukować z profili 40 x 40 mm o ściance 2 mm. Takie słupy wyglądają wątło, przypominają zapałki i przy gwałtownym wietrze mogą się po prostu wygiąć lub złamać. Marketowe daszki są projektowane pod minimalne obciążenia wiatrem oraz śniegiem.",
-    "Na wielu posesjach widać ugięte dachy, które nie wytrzymały naporu mokrego śniegu. Jeśli parkujesz pod zadaszeniem wartościowy samochód, warto dobrze przekalkulować ryzyko przed zakupem najtańszego produktu."
+    "Tania wiate z marketu mozna wykonac z profili 40 x 40 mm o sciance zaledwie 2 mm. Tego typu slupy wygladaja jak zapalki, przez co przy silnym wietrze calosc jest watla i moze ulec zlamaniu. Budzetowe daszki sa projektowane na minimalne obciazenia sniegiem i wiatrem. Podczas zimowych montazy czesto widujemy wygiete konstrukcje marketowe, ktore nie wytrzymaly ciezaru sniegu. Jezeli pod dachem parkujesz wartosciowy samochod, warto przemyslec taki pozorny zysk przed zakupem."
    ]
   },
   {
-   "h2": "Posadowienie: kołki w kostce czy beton poniżej przemarzania",
+   "h2": "Prawidlowy fundament a stabilnosc konstrukcji",
    "akapity": [
-    "Wiaty z marketu są zazwyczaj przykręcane bezpośrednio do betonowych płyt lub kostki brukowej. Przy silnej wichurze lekka konstrukcja potrafi zachować się jak żagiel i polecieć na sąsiednią działkę niczym trampolina, a za powstałe szkody trzeba potem zapłacić z własnej kieszeni.",
-    "Prawidłowy montaż wymaga wykonania wykopów poniżej strefy przemarzania gruntu, która w Polsce wynosi zwykle około 80 cm lub więcej. Do zalania jednego solidnego słupa potrzeba od 5 do 10 worków betonu. Alternatywą są specjalistyczne pale, jednak ich wkręcanie wymaga użycia ciężkiego sprzętu."
+    "Lekkie wiaty z marketu bywaja przykrecane bezposrednio do kostki brukowej lub cienkich plyt betonowych. Podczas wichury taka konstrukcja moze zachowac sie jak trampolina z filmikow w internecie, odleciec i uszkodzic mienie Twoje lub sasiada. Solidne posadowienie wymaga wykopania fundamentow ponizej strefy przemarzania gruntu, co w Polsce oznacza zwykle okolo 80 cm glebokosci lub wiecej. Do zalania tylko jednego slupa potrzeba od 5 do 10 workow betonu. Alternatywe dla tradycyjnego betonu stanowia pale, ale ich montaz wymaga specjalistycznego sprzetu."
    ]
   },
   {
-   "h2": "Ukryte koszty prac ziemnych i montażu",
+   "h2": "Rzeczywiste koszty montazu i prac ziemnych",
    "akapity": [
-    "Wielu inwestorów dziwi się, dlaczego sam profesjonalny montaż i fundamenty kosztują od około 4 tys. zł w górę, czyli tyle, co cała tania wiata z marketu. Na ten koszt składa się nie tylko skręcanie elementów, ale też rozebranie kostki brukowej, jej ponowne ułożenie wokół słupów oraz wywóz urobku i ziemi.",
-    "Możesz oczywiście kupić jeszcze tańszy namiot garażowy albo pokrowiec na auto. Musisz się jednak liczyć z tym, że mokry pokrowiec brudzi ręce i przymarza zimą, a z dachu namiotu trzeba po ulewie ręcznie zsuwać worki wody, żeby konstrukcja się nie zapadła. Pozorna oszczędność na początku oznacza dodatkową pracę przy codziennym użytkowaniu."
+    "Sam montaz solidnej konstrukcji kosztuje czesto od okolo 4 tys. zl w gore, czyli tyle, ile cala tania wiata w markecie. Na te kwote skladaja sie etapy prac, o ktorych malo kto mysli na samym poczatku planowania. Trzeba precyzyjnie rozebrac kostke brukowa, wykopac grunt, zabetonowac slupy i pozniej ponownie ulozyc nawierzchnie. Dochodzi do tego rowniez wywoz ziemi oraz gruzu. Oszczedzanie na fundamentach zazwyczaj wychodzi bokiem w trakcie pozniejszego uzytkowania."
    ]
   },
   {
-   "h2": "Katalogowy gotowiec a indywidualny projekt inżynieryjny",
+   "h2": "Gotowy produkt z polki a projekt liczony przez inzyniera",
    "akapity": [
-    "Tani produkt z marketu to zamknięta konstrukcja z paczki o sztywnych wymiarach. Dobre wiaty stalowe są przeliczane przez inżyniera pod konkretne miejsce i potrzeby, co pozwala dopasować wysokość pod kampera, łódź z przyczepą czy flotę karetek.",
-    "Im bardziej skomplikowana forma, tym wyższa cena materiału i prac ziemnych. Na przykład wiata konsolowa na dwóch słupach wymaga użycia około dwa razy większej ilości stali oraz potężnych stóp fundamentowych o wymiarach 1,2 x 1,2 x 1,2 m pod każdy słup, chyba że słupy zostaną przesunięte do środka, tworząc przeciwwagę."
+    "Wiata z marketu to masowy produkt o stalej cenie, natomiast trwalsze wiaty wymagaja indywidualnego podejscia. Konstrukcje sa przeliczane przez inzyniera, a przed budowa nastepuje pomiar podworka i weryfikacja podloza. Nasze ceny bazowe wiat stalowych bez montazu wynosza brutto: 16 500 zl za wariant 3 x 6 m, 17 605 zl za 4 x 6 m oraz 21 949 zl za 6 x 6 m. Z kolei wieksze projekty na 12-14 slupow, wyposazone w pomieszczenie gospodarcze i instalacje elektryczna, osiagaja koszt 60-70 tys. zl."
    ]
   }
  ],
- "rozwiazanie": "W CarportActive budujemy konstrukcje ze stali S235 ze słupami 100 x 100 x 3 mm, zabezpieczone ocynkiem ogniowym oraz malowaniem proszkowym w kolorze antracyt RAL 7016. Nasze bazy o wymiarach 3 x 6 m, 4 x 6 m i 6 x 6 m o wysokości 2,7 m kotwimy w fundamentach poniżej strefy przemarzania, a czas prac ustalamy indywidualnie. Wiatę możesz rozbudować o moduł sportowy, panel narzędziowy, ogród wertykalny, przechowalnię rowerów czy system Solar Box pod fotowoltaikę. Działamy w Pruszkowie, montując w Warszawie i na całym Mazowszu, a przed zakupem możesz sprawdzić 3 warianty wiaty na zdjęciu swojego podjazdu dzięki naszemu wizualizatorowi AI.",
+ "rozwiazanie": "Trwale rozwiazanie stanowi Stalowa wiata garazowa CarportActive, budowana ze stali konstrukcyjnej S235 ze slupami o profilu 100 x 100 x 2 mm. Konstrukcja jest zabezpieczona przez ocynk ogniowy i malowanie proszkowe w kolorze antracyt RAL 7016, a jej slupy kotwimy do fundamentow wylewanych ponizej strefy przemarzania gruntu. Oferujemy wymiary bazowe 3 x 6 m, 4 x 6 m oraz 6 x 6 m o wysokosci 2,7 m, a takze wymiary na zamowienie z mozliwoscia wdrozenia modulu sportowego, paneli narzedziowych, przasel zaluzjowych czy systemu Solar Box pod fotowoltaike. Klient moze wgrac zdjecie podjazdu do wizualizatora AI, aby zobaczyc wiate na podworku w 3 wariantach.",
  "faq": [
   {
-   "pytanie": "Ile kosztuje baza stalowej wiaty CarportActive bez montażu?",
-   "odpowiedz": "Ceny bazowe brutto wynoszą 16 500 zł za wymiar 3 x 6 m, 17 605 zł za 4 x 6 m oraz 21 949 zł za wariant 6 x 6 m."
+   "pytanie": "Dlaczego marketowe zadaszenia kosztuja tylko 3-5 tys. zl?",
+   "odpowiedz": "Tanie wiaty sa tworzone z cienkosciennych profili i liczone na minimalne obciazenia sniegiem, a ich cena nie zawiera fundamentow, transportu ani montazu."
   },
   {
-   "pytanie": "Dlaczego fundamenty pod wiatę muszą mieć co najmniej 80 cm głębokości?",
-   "odpowiedz": "Taka głębokość pozwala zejść poniżej strefy przemarzania gruntu w Polsce, co zapobiega wysadzaniu fundamentów zimą i gwarantuje stabilność słupów podczas wichur."
+   "pytanie": "Na jaka glebokosc nalezy posadowic slupy wiaty garazowej?",
+   "odpowiedz": "Fundamenty nalezy wykonac ponizej strefy przemarzania gruntu, co w warunkach polskich oznacza zazwyczaj okolo 80 cm glebokosci lub wiecej w zaleznosci od regionu."
   },
   {
-   "pytanie": "Czy wiatę można dopasować do nietypowego pojazdu?",
-   "odpowiedz": "Tak, oprócz wymiarów bazowych wykonujemy projekty indywidualne, dopasowując wysokość i szerokość konstrukcji na przykład pod kampera lub łódź."
+   "pytanie": "Ile wynosi koszt bazowej wiaty stalowej bez montazu?",
+   "odpowiedz": "Ceny bazowe brutto wynosza 16 500 zl za rozmiar 3 x 6 m, 17 605 zl za 4 x 6 m oraz 21 949 zl za wariant 6 x 6 m."
   }
  ],
  "nr": 177,
@@ -52,15 +48,7 @@
  "temat": "skąd różnica w cenie wiaty: 3 tys. zł czy 30 tys. zł",
  "adres": "skad-roznica-w-cenie-wiaty-3-tys-zl-czy-30-tys-zl",
  "link": "wiata",
- "wygenerowano": "2026-12-01",
- "uwagi": [
-  "16 500 zł",
-  "17 605 zł",
-  "21 949 zł",
-  "3 tys. zł",
-  "30 tys. zł",
-  "4 tys. zł",
-  "5 tys. zł"
- ],
+ "wygenerowano": "2026-11-12",
+ "uwagi": [],
  "wydano": "2026-11-17"
 }

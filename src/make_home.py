@@ -31,12 +31,21 @@ FAQ = [
 ]
 
 # Wyposażenie wiaty: pola wyboru obok rysunku (zwykły HTML - tekst czytają wyszukiwarki)
+# moduły jako pola wyboru na rysunku (bez ceny - wyceniamy osobno); przęsło i zamknięta wiata to "Ściany" i "Garaż" wyżej
+CFG_MODS = [("sportowy", "Moduł sportowy"), ("panel-narzedziowy", "Panel narzędziowy"), ("ogrod-wertykalny", "Ogród wertykalny"),
+            ("plac-zabaw", "Plac zabaw"), ("przechowalnia-rowerow", "Przechowalnia rowerów"), ("solar-box", "Solar Box (PV)")]
 CFG = '''        <aside class="cfg" aria-label="Wyposażenie wiaty">
+          <p class="cfg-title cfg-pt">Rozmiary bazowe</p>
+          <div class="cfg-pre"><button type="button" data-pre="3000x6000">3 × 6 m<small>16 500 zł</small></button><button type="button" data-pre="4000x6000">4 × 6 m<small>17 605 zł</small></button><button type="button" data-pre="6000x6000">6 × 6 m<small>21 949 zł</small></button></div>
           <p class="cfg-title">Wyposażenie</p>
-          <label><input type="checkbox" data-opt="walls"><span>Ściany</span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
+          <label><input type="checkbox" data-opt="walls"><span>Ściany <a class="cfg-q" href="/moduly/przeslo-zaluzjowe/" target="_blank" rel="noopener" title="Przęsło żaluzjowe - opis">?</a></span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
           <label><input type="checkbox" data-opt="gut" checked><span>Rynna i rura spustowa</span></label>
           <label><input type="checkbox" data-opt="shed"><span>Pomieszczenie gospodarcze</span><small>z tyłu wiaty</small></label>
-          <label><input type="checkbox" data-opt="garage"><span>Garaż</span><small>ściany z 3 stron, bramy z przodu</small></label>
+          <label><input type="checkbox" data-opt="garage"><span>Garaż <a class="cfg-q" href="/moduly/zamknieta-wiata/" target="_blank" rel="noopener" title="Zamknięta wiata - opis">?</a></span><small>ściany z 3 stron, bramy z przodu</small></label>
+          <p class="cfg-title cfg-mt">Moduły <small>wyceniamy osobno</small></p>
+          <div class="cfg-mods">
+''' + "\n".join(f'          <label><input type="checkbox" data-mod="{s}"><span>{n} <a class="cfg-q" href="/moduly/{s}/" target="_blank" rel="noopener" title="{n} - opis">?</a></span></label>' for s, n in CFG_MODS) + '''
+          </div>
           <a class="cfg-open" href="/konfigurator/" target="_blank" rel="noopener">Otwórz w osobnym oknie &#8599;</a>
           <a class="cfg-plot" href="/wiata-na-dzialce/" target="_blank" rel="noopener">Postaw na swojej działce &#8599;</a>
         </aside>'''
@@ -56,7 +65,7 @@ VIEWS = '''        <figure class="view">
         </figure>'''
 
 # specyfikacja z cenami: dokument na głównej i treść strony /wiaty/ (jeden tekst w dwóch miejscach)
-SPEC_INNER = '''<p class="doc-lead">Trzy sprawdzone rozmiary bazowe, wysokość 2,7 m, słupy z profilu 100 x 100 x 3 mm. Każdy wymiar możemy też zrobić indywidualnie.</p>
+SPEC_INNER = '''<p class="doc-lead">Trzy sprawdzone rozmiary bazowe, wysokość 2,7 m, słupy z profilu 100 x 100 x 2 mm. Każdy wymiar możemy też zrobić indywidualnie.</p>
     <div class="table-scroll">
     <table class="spec-table">
       <thead><tr><th class="poz">Poz.</th><th>Wymiar</th><th>Wariant</th><th>Dla kogo</th><th class="num">Cena brutto*</th></tr></thead>
@@ -325,11 +334,12 @@ def build(robots="index, follow", guides_html=""):
                                f'<input type="number" inputmode="numeric" data-mdim="{k}" step="100"><button type="button" data-step="{k}:{d}" aria-label="{t} więcej">+</button><i>mm</i></label>')
     mob = f'''        <div class="mob mob-size" id="mob">
           <p class="mob-t">Rozmiar wiaty</p>
-          <div class="mob-pre"><button type="button" data-pre="3000x6000">3 × 6 m</button><button type="button" data-pre="4000x6000">4 × 6 m</button><button type="button" data-pre="6000x6000">6 × 6 m</button></div>
+          <div class="mob-pre"><button type="button" data-pre="3000x6000">3 × 6 m<small>16 500 zł</small></button><button type="button" data-pre="4000x6000">4 × 6 m<small>17 605 zł</small></button><button type="button" data-pre="6000x6000">6 × 6 m<small>21 949 zł</small></button></div>
           {dim_row("w", "Szerokość", 500)}{dim_row("lmax", "Długość", 500)}{dim_row("h", "Wysokość", 100)}
         </div>
         <div class="mob mob-buy">
           <p class="mob-price">Cena konstrukcji*<b data-k="price">21 949 zł brutto</b><small>*Bez fundamentów i montażu.</small></p>
+          <p class="permit" data-k="permit">Do 50 m² bez pozwolenia i zgłoszenia**</p>
           <a class="mob-go" href="#wycena">Wyślij do wyceny &#8594;</a>
           <a class="mob-mail" href="mailto:{EMAIL}">{EMAIL}</a>
         </div>
@@ -359,9 +369,12 @@ def build(robots="index, follow", guides_html=""):
             <li>Słupy 100 × 100 mm: <span data-k="n-posts">9 szt.</span>, 15-35 cm pod kostką. Boki co ok. 2,2 m, tył co ok. 3 m, przód do 6 m (wjazd).</li>
             <li>Dach: blacha T55, spadek 2°, poprzeczki: <span data-k="n-purlins">4 szt.</span><span data-k="n-gut">, rynna i rura spustowa Ø90 za słupem</span>.</li>
             <li>Wyposażenie: <span data-k="n-equip">bez ścian</span>.</li>
+            <li>Moduły: <span data-k="n-mods">brak</span>.</li>
             <li>Rysunek poglądowy - wymiary i cenę potwierdzamy po pomiarze.</li>
           </ol>
           <p class="price-note" data-k="pricenote">*Bez fundamentów i montażu.</p>
+          <p class="permit" data-k="permit">Do 50 m² bez pozwolenia i zgłoszenia**</p>
+          <p class="price-note">**Na działce z domem jednorodzinnym, limit 2 wiaty na każde 1000 m² działki. Zasady zależą też od MPZP - zweryfikuj je w urzędzie gminy lub starostwie.</p>
         </div>
         {stamp("CA-01-W6000×6000×2700", "Wiata, która robi więcej", kicker="Stalowe wiaty garażowe z modułami",
                extra=[("Masa wiaty", "ok. 640 kg", "mass"), ("Blacha T55", "ok. 200 kg", "sheet"), ("Ściany", "-", "walls"), ("Pow. wiaty", "36,0 m²", "area")],
@@ -404,12 +417,46 @@ def build_wiaty():
     code = page_code("/wiaty/")
     st = stamp(code, "Wiaty garażowe", kicker="Stalowe wiaty garażowe z modułami", material="Stal S235, ocynk + malowanie proszkowe RAL 7016",
                big_label="Cena konstrukcji*", big_value="od 16 500 zł brutto")
+    # zwykły tekst zamiast tabeli (tabela specyfikacji zostaje jako dodatek do rysunku na głównej)
+    size_txt = [
+        ("3000", "3 × 6 m - jednostanowiskowa, 18 m²", "16 500 zł",
+         "Na jeden samochód osobowy. Dobra na wąski podjazd i mniejszą działkę."),
+        ("4000", "4 × 6 m - jednostanowiskowa szeroka, 24 m²", "17 605 zł",
+         "Duży SUV i jeszcze miejsce z boku - na moduł sportowy, rowery albo mały warsztat."),
+        ("6000", "6 × 6 m - dwustanowiskowa, 36 m²", "21 949 zł",
+         "Dwa samochody pod jednym dachem i duża połać pod Solar Box, do 12 paneli PV."),
+    ]
+    sizes_html = "".join(
+        f'<h3>{t}</h3><p>{d} Cena konstrukcji: <b>{pr} brutto*</b>. <a href="{cfg(w)}">Zobacz ten rozmiar na rysunku &#8594;</a></p>'
+        for w, t, pr, d in size_txt)
     text = ('<p class="page-title" aria-hidden="true">Wiaty garażowe</p>'
-            + SPEC_INNER.replace('class="doc-lead"', 'class="page-lead"')
-            + '<p>Wymiary i wyposażenie - ściany, rynnę, pomieszczenie gospodarcze albo garaż - ustawisz na <a href="/">rysunku na stronie głównej</a>. '
-              'Cena przelicza się od razu, a gotowy rysunek wyślesz nam do wyceny.</p>'
-            + '<p>Jak wygląda zakup krok po kroku i ile kosztuje montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>. '
-              'Dodatki do wiaty znajdziesz w zakładce <a href="/moduly/">Moduły</a>.</p>')
+            '<p class="page-lead">Stalowa wiata garażowa na wymiar: konstrukcja ze stali S235, ocynk ogniowy i malowanie proszkowe '
+            'w kolorze antracyt RAL 7016. Mamy trzy sprawdzone rozmiary bazowe o wysokości 2,7 m, a każdy inny wymiar '
+            'liczymy indywidualnie.</p>'
+            '<h2>Rozmiary bazowe i ceny</h2>' + sizes_html +
+            '<p class="footnote">*Cena samej konstrukcji, bez fundamentów i montażu. Żadna cena nie jest ostateczna - '
+            'całość potwierdzamy po pomiarze na miejscu.</p>'
+            '<h2>Co dostajesz w konstrukcji</h2>'
+            '<p>Słupy z profilu 100 x 100 x 2 mm, rama dachu z tego samego profilu i dach z blachy trapezowej T55 ze spadkiem ok. 2°. '
+            'Rynnę i rurę spustową Ø90 chowamy za słupem. Liczbę słupów i poprzeczek dobieramy do wymiaru wiaty - '
+            'na <a href="/">rysunku na stronie głównej</a> widzisz je od razu po zmianie wymiarów.</p>'
+            '<h2>Co dochodzi do ceny</h2>'
+            '<p><b>Fundamenty i montaż - od ok. 4 000 zł.</b> Stopy fundamentowe poniżej strefy przemarzania i montaż konstrukcji, '
+            'dwa przyjazdy ekipy. Szczegóły na stronie <a href="/montaz/">Montaż wiat</a>.</p>'
+            '<p><b>Wywóz ziemi i gruzu, elektryka i oświetlenie</b> - do uzgodnienia, wyceniamy po pomiarze.</p>'
+            '<p><b>Pomiar na miejscu - 300 zł.</b> Przyjeżdżamy, mierzymy i sprawdzamy podłoże. 300 zł zwracamy przy zakupie wiaty u nas.</p>'
+            '<h2>Ściany, garaż i moduły</h2>'
+            '<p>Wiatę możesz zamknąć <a href="/moduly/przeslo-zaluzjowe/">przęsłami żaluzjowymi</a>, dodać z tyłu pomieszczenie '
+            'gospodarcze albo zrobić z niej <a href="/moduly/zamknieta-wiata/">zamkniętą wiatę z bramą</a>. Do słupów dokręcisz też '
+            'moduły - sportowy, plac zabaw, przechowalnię rowerów, ogród wertykalny, panel narzędziowy albo Solar Box pod fotowoltaikę. '
+            'Moduły wyceniamy osobno, wszystkie opisujemy w zakładce <a href="/moduly/">Moduły</a>.</p>'
+            '<h2>Czy potrzebne jest pozwolenie?</h2>'
+            '<p>Wiaty do 50 m² na działce z domem jednorodzinnym nie wymagają pozwolenia na budowę ani zgłoszenia '
+            '(limit: 2 wiaty na każde 1000 m² działki). Wszystkie trzy rozmiary bazowe mieszczą się w tym limicie. '
+            'Zasady zależą też od miejscowego planu (MPZP) - zweryfikuj je w urzędzie gminy lub starostwie.</p>'
+            '<h2>Jak zamówić</h2>'
+            '<p>Ustaw wymiary i wyposażenie na <a href="/">rysunku na stronie głównej</a> i wyślij go do wyceny jednym kliknięciem. '
+            'Dalej: pomiar na miejscu, umowa, płatność i rozpoczęcie prac.</p>')
     body = sheet_layout("wiaty", code, st, contact_doc(), "/wiaty/", text=text, spis=spis, photos=photos)
     return page("Wiaty garażowe stalowe - wymiary i ceny 3×6, 4×6, 6×6 m | CarportActive",
                 "Stalowe wiaty garażowe CarportActive: 3 × 6 m 16 500 zł, 4 × 6 m 17 605 zł, 6 × 6 m 21 949 zł brutto (konstrukcja, bez fundamentów i montażu). Inne wymiary na zamówienie.",

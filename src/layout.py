@@ -160,7 +160,7 @@ def page(title, desc, canonical, body, robots="index, follow", og_image="/img/so
 
 # Zakładki (działy) i ich podrozdziały (drugi rząd - rubryki na górnej krawędzi ramki).
 # Klucz strony (active) to klucz podrozdziału; dział i numer arkusza wynikają z grupy.
-TABS = [("/", "Główna", "konfigurator"), ("/moduly/", "Oferta", "oferta"), ("/realizacje/", "Realizacje", "realizacje-g"),
+TABS = [("/", "CA", "konfigurator"), ("/moduly/", "Oferta", "oferta"), ("/realizacje/", "Realizacje", "realizacje-g"),
         ("/poradnik/", "Porady", "porady"), ("#kontakt", "Kontakt", "wycena")]
 SUBTABS = {"oferta": [("/wiaty/", "Wiaty", "wiaty"), ("/moduly/", "Moduły", "moduly"), ("/zadaszenia/", "Zadaszenia", "zadaszenia")],
            "realizacje-g": [("/realizacje/", "Realizacje", "realizacje"), ("/inspiracje/", "Inspiracje", "inspiracje")],

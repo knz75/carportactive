@@ -20,7 +20,7 @@
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css?v=544477fd">
-<link rel="stylesheet" href="/css/kulman.css?v=2e0ecc0b">
+<link rel="stylesheet" href="/css/kulman.css?v=f64e95e7">
 
 </head>
 <body class="app">
@@ -33,11 +33,22 @@
   <h1 class="visually-hidden">Konfigurator wiaty CarportActive</h1>
   <div class="fg fg-cfg" id="rysunek" data-app="1" data-w="6000" data-l="6000" data-h="2700">
         <aside class="cfg" aria-label="Wyposażenie wiaty">
+          <p class="cfg-title cfg-pt">Rozmiary bazowe</p>
+          <div class="cfg-pre"><button type="button" data-pre="3000x6000">3 × 6 m<small>16 500 zł</small></button><button type="button" data-pre="4000x6000">4 × 6 m<small>17 605 zł</small></button><button type="button" data-pre="6000x6000">6 × 6 m<small>21 949 zł</small></button></div>
           <p class="cfg-title">Wyposażenie</p>
-          <label><input type="checkbox" data-opt="walls"><span>Ściany</span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
+          <label><input type="checkbox" data-opt="walls"><span>Ściany <a class="cfg-q" href="/moduly/przeslo-zaluzjowe/" target="_blank" rel="noopener" title="Przęsło żaluzjowe - opis">?</a></span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
           <label><input type="checkbox" data-opt="gut" checked><span>Rynna i rura spustowa</span></label>
           <label><input type="checkbox" data-opt="shed"><span>Pomieszczenie gospodarcze</span><small>z tyłu wiaty</small></label>
-          <label><input type="checkbox" data-opt="garage"><span>Garaż</span><small>ściany z 3 stron, bramy z przodu</small></label>
+          <label><input type="checkbox" data-opt="garage"><span>Garaż <a class="cfg-q" href="/moduly/zamknieta-wiata/" target="_blank" rel="noopener" title="Zamknięta wiata - opis">?</a></span><small>ściany z 3 stron, bramy z przodu</small></label>
+          <p class="cfg-title cfg-mt">Moduły <small>wyceniamy osobno</small></p>
+          <div class="cfg-mods">
+          <label><input type="checkbox" data-mod="sportowy"><span>Moduł sportowy <a class="cfg-q" href="/moduly/sportowy/" target="_blank" rel="noopener" title="Moduł sportowy - opis">?</a></span></label>
+          <label><input type="checkbox" data-mod="panel-narzedziowy"><span>Panel narzędziowy <a class="cfg-q" href="/moduly/panel-narzedziowy/" target="_blank" rel="noopener" title="Panel narzędziowy - opis">?</a></span></label>
+          <label><input type="checkbox" data-mod="ogrod-wertykalny"><span>Ogród wertykalny <a class="cfg-q" href="/moduly/ogrod-wertykalny/" target="_blank" rel="noopener" title="Ogród wertykalny - opis">?</a></span></label>
+          <label><input type="checkbox" data-mod="plac-zabaw"><span>Plac zabaw <a class="cfg-q" href="/moduly/plac-zabaw/" target="_blank" rel="noopener" title="Plac zabaw - opis">?</a></span></label>
+          <label><input type="checkbox" data-mod="przechowalnia-rowerow"><span>Przechowalnia rowerów <a class="cfg-q" href="/moduly/przechowalnia-rowerow/" target="_blank" rel="noopener" title="Przechowalnia rowerów - opis">?</a></span></label>
+          <label><input type="checkbox" data-mod="solar-box"><span>Solar Box (PV) <a class="cfg-q" href="/moduly/solar-box/" target="_blank" rel="noopener" title="Solar Box (PV) - opis">?</a></span></label>
+          </div>
           <table class="cfg-spec"><tbody data-k="spec"></tbody></table><a class="cfg-open app-quote" href="/#wycena">Wyślij do wyceny &#8594;</a>
           <a class="cfg-plot" href="/wiata-na-dzialce/" target="_blank" rel="noopener">Postaw na swojej działce &#8599;</a>
         </aside>
@@ -56,6 +67,6 @@
         </figure>
   </div>
 </main>
-<script src="/js/arkusz.js?v=e11e53f1" defer></script>
+<script src="/js/arkusz.js?v=c8ecb8aa" defer></script>
 </body>
 </html>

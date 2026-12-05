@@ -11,7 +11,8 @@
   var S = { w: +sheet.dataset.w, l: +sheet.dataset.l, lr: +sheet.dataset.l, h: +sheet.dataset.h, car: 'sedan',
             opt: { walls: false, gut: true, shed: false, garage: false },  // wyposażenie (pola wyboru obok rysunku)
             sd: 1500,                                                      // głębokość pomieszczenia gospodarczego z tyłu
-            walls: {} };                                                   // ściany dodane plusem: id przęsła -> true
+            walls: {},                                                     // ściany dodane plusem: id przęsła -> true
+            mods: {} };                                                    // moduły (bez ceny - wyceniamy osobno): slug -> true                                                   // ściany dodane plusem: id przęsła -> true
   var WALL_T = 50;                // ściana (przęsło żaluzjowe) w osi słupów
   var SLAT = 150;                 // rozstaw lameli przęsła żaluzjowego (rysunek poglądowy)
   var GATE_SEG = 500;             // wysokość segmentu bramy segmentowej
@@ -775,7 +776,11 @@
     var pq = priceOf(st), pr = pq.exact;
     setK('price', pq.text);
     var note = document.querySelector('[data-k="pricenote"]');
-    if (note) { note.hidden = false; note.textContent = pr ? '*Bez fundamentów i montażu.' : '*Cena orientacyjna.'; }
+    var mods = modNames();
+    if (note) { note.hidden = false; note.textContent = (pr ? '*Bez fundamentów i montażu.' : '*Cena orientacyjna.') + (mods.length ? ' Moduły wyceniamy osobno.' : ''); }
+    var m2 = S.w * (S.l + S.lr) / 2 / 1e6;
+    setK('permit', m2 <= 50 ? 'Do 50 m² bez pozwolenia i zgłoszenia**' : 'Powyżej 50 m² (' + m2f(m2) + ') - zasady sprawdź w urzędzie**');
+    setK('n-mods', mods.length ? mods.join(', ') + ' (wyceniamy osobno)' : 'brak');
     // Uwagi pod rysunkiem: opis aktualnej wiaty (to samo co w wycenie)
     var nW = 0, nG = 0, eq = [];
     st.closed.forEach(function (c) { if (c.sp.shed) return; if (c.kind === 'gate') nG++; else nW++; });
@@ -818,21 +823,24 @@
   // ---------- Telefon: gotowe rozmiary, wymiary z przyciskami -/+, rysunek techniczny po rozwinięciu ----------
   var mob = document.getElementById('mob');
   function mobSync() {
+    document.querySelectorAll('[data-pre]').forEach(function (b) {
+      var p = b.getAttribute('data-pre').split('x');
+      b.setAttribute('aria-pressed', (S.w === +p[0] && S.l === +p[1] && S.lr === +p[1] && S.h === 2700) ? 'true' : 'false');
+    });
     if (!mob) return;
     var v = { w: S.w, lmax: Lmax(), h: S.h };
     mob.querySelectorAll('[data-mdim]').forEach(function (i) { if (document.activeElement !== i) i.value = v[i.getAttribute('data-mdim')]; });
-    mob.querySelectorAll('[data-pre]').forEach(function (b) {
-      var p = b.getAttribute('data-pre').split('x');
-      b.setAttribute('aria-pressed', (S.w === +p[0] && S.l === +p[1] && S.lr === +p[1]) ? 'true' : 'false');
-    });
   }
+  // gotowe rozmiary (telefon i pole "Rozmiary bazowe" obok rysunku): bazowa wysokość 2,7 m
+  document.querySelectorAll('[data-pre]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.getAttribute('data-pre').split('x');
+      S.w = +p[0]; S.l = S.lr = +p[1]; S.h = 2700; touched = true; draw();
+    });
+  });
   if (mob) {
     mob.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button'); if (!b) return;
-      if (b.hasAttribute('data-pre')) {
-        var p = b.getAttribute('data-pre').split('x');
-        S.w = +p[0]; S.l = S.lr = +p[1]; touched = true; draw(); return;
-      }
+      var b = ev.target.closest('button'); if (!b || b.hasAttribute('data-pre')) return;
       if (b.hasAttribute('data-step')) {
         var a = b.getAttribute('data-step').split(':'), cur = a[0] === 'lmax' ? Lmax() : S[a[0]];
         setDim(a[0], cur + (+a[1]));
@@ -902,7 +910,20 @@
   // ---------- Wyposażenie: pola wyboru obok rysunku ----------
   var OPTS = ['walls', 'gut', 'shed', 'garage'];
   var optBoxes = document.querySelectorAll('[data-opt]');
-  function syncBoxes() { optBoxes.forEach(function (b) { b.checked = !!S.opt[b.getAttribute('data-opt')]; }); }
+  var modBoxes = document.querySelectorAll('[data-mod]');
+  function modNames() {
+    if (!modBoxes) return [];
+    var out = [];
+    modBoxes.forEach(function (b) { if (S.mods[b.getAttribute('data-mod')] && out.indexOf(b.parentNode.textContent.replace('?', '').trim()) < 0) out.push(b.parentNode.textContent.replace('?', '').trim()); });
+    return out;
+  }
+  function syncBoxes() {
+    optBoxes.forEach(function (b) { b.checked = !!S.opt[b.getAttribute('data-opt')]; });
+    modBoxes.forEach(function (b) { b.checked = !!S.mods[b.getAttribute('data-mod')]; });
+  }
+  modBoxes.forEach(function (b) {
+    b.addEventListener('change', function () { var m = b.getAttribute('data-mod'); if (b.checked) S.mods[m] = true; else delete S.mods[m]; touched = true; draw(); });
+  });
   optBoxes.forEach(function (b) {
     b.addEventListener('change', function () { S.opt[b.getAttribute('data-opt')] = b.checked; touched = true; draw(); });
   });
@@ -910,7 +931,7 @@
   // ---------- Konfiguracja w adresie: osobne okno (/konfigurator/) dostaje tę samą wiatę ----------
   function enc() {
     return 'w=' + S.w + '&l=' + S.l + '&lr=' + S.lr + '&h=' + S.h + '&car=' + S.car + '&sd=' + S.sd +
-      '&o=' + OPTS.filter(function (k2) { return S.opt[k2]; }).join('.') + '&sc=' + Object.keys(S.walls).join('.');
+      '&o=' + OPTS.filter(function (k2) { return S.opt[k2]; }).join('.') + '&sc=' + Object.keys(S.walls).join('.') + '&m=' + Object.keys(S.mods).join('.');
   }
   function dec(hash) {
     var q = new URLSearchParams(hash.replace(/^#/, ''));
@@ -922,13 +943,25 @@
     OPTS.forEach(function (k2) { S.opt[k2] = o.indexOf(k2) >= 0; });
     S.walls = {};
     (q.get('sc') || '').split('.').forEach(function (id) { if (/^[LRFB]\d+$/.test(id)) S.walls[id] = true; });
+    S.mods = {};
+    (q.get('m') || '').split('.').forEach(function (m) { if (/^[a-z-]+$/.test(m)) S.mods[m] = true; });
     touched = true;
   }
   var isApp = sheet.getAttribute('data-app') === '1';
   if (isApp) dec(location.hash);
   else { var qcfg = new URLSearchParams(location.search).get('cfg'); if (qcfg) dec(qcfg); }   // powrót z osobnego okna z tą samą wiatą
   syncBoxes();
+  // pole wyposażenia nie może wyjść poza rysunek (na niskim ekranie przewija się w środku)
+  var cfgBox = document.querySelector('.fg-cfg:not([data-app]) .cfg');
+  function fitCfg() {
+    if (!cfgBox) return;
+    cfgBox.style.maxHeight = '';
+    if (document.documentElement.classList.contains('narrow')) return;
+    var room = (sheet.getBoundingClientRect().bottom - cfgBox.getBoundingClientRect().top) / ZM() - 8;
+    if (cfgBox.scrollHeight > room) cfgBox.style.maxHeight = Math.max(160, room) + 'px';
+  }
   function afterDraw() {
+    fitCfg();
     var h = enc();
     if (isApp && history.replaceState) history.replaceState(null, '', '#' + h);
     document.querySelectorAll('.cfg-open').forEach(function (a) { a.href = '/konfigurator/#' + h; });
@@ -952,6 +985,7 @@
       ['Ściany', nWalls ? nWalls + ' szt., ' + m2f(wa) : 'nie'],
       ['Pomieszczenie gospodarcze', st.D ? 'tak, głębokość ' + st.D + ' mm' : 'nie'],
       ['Garaż', o.garage ? 'tak, bramy: ' + nGates + ' szt.' : 'nie'],
+      ['Moduły', modNames().length ? modNames().join(', ') + ' (wyceniamy osobno)' : 'nie'],
       ['Masa wiaty', 'ok. ' + totalMass(st) + ' kg'],
       ['Cena konstrukcji', price]
     ];
