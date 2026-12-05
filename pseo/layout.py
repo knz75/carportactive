@@ -158,8 +158,24 @@ def page(title, desc, canonical, body, robots="index, follow", og_image="/img/so
 # ===================== KULMAN: każda strona to arkusz rysunku =====================
 # Pokój (ciemne tło) -> arkusz (statyczny) -> na nim naklejki ze zdjęciami i dokumenty (z cieniem).
 
-TABS = [("/", "CA", "konfigurator"), ("/moduly/", "CA-Moduły", "moduly"), ("/realizacje/", "Realizacje", "realizacje"),
-        ("/montaz/", "Montaż", "montaz"), ("/poradnik/", "Poradnik", "poradnik"), ("#kontakt", "Kontakt", "wycena")]
+# Zakładki (działy) i ich podrozdziały (drugi rząd - rubryki na górnej krawędzi ramki).
+# Klucz strony (active) to klucz podrozdziału; dział i numer arkusza wynikają z grupy.
+TABS = [("/", "Główna", "konfigurator"), ("/moduly/", "Oferta", "oferta"), ("/realizacje/", "Realizacje", "realizacje-g"),
+        ("/poradnik/", "Porady", "porady"), ("#kontakt", "Kontakt", "wycena")]
+SUBTABS = {"oferta": [("/#wymiary", "Wiaty", "wiaty"), ("/moduly/", "Moduły", "moduly"), ("/zadaszenia/", "Zadaszenia", "zadaszenia")],
+           "realizacje-g": [("/realizacje/", "Realizacje", "realizacje"), ("/inspiracje/", "Inspiracje", "inspiracje")],
+           "porady": [("/poradnik/", "Poradnik", "poradnik"), ("/montaz/", "Montaż", "montaz")]}
+# litera podrozdziału w numerze arkusza (CA-02-M1, CA-02-Z1, CA-03-R1, CA-03-I1, CA-04-P1, CA-04-MT)
+SUB_LETTER = {"moduly": "M", "zadaszenia": "Z", "realizacje": "R", "inspiracje": "I", "poradnik": "P", "montaz": "MT"}
+
+def tab_of(active):
+    """Klucz zakładki (działu), do której należy strona."""
+    if active in [k for _, _, k in TABS]:
+        return active
+    for g, subs in SUBTABS.items():
+        if active in [k for _, _, k in subs]:
+            return g
+    return ""
 
 CLIP = '<svg class="clip" viewBox="0 0 22 56" aria-hidden="true"><path d="M7 44V10a4 4 0 0 1 8 0v36a7 7 0 0 1-14 0V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 
@@ -214,8 +230,9 @@ def seal_cards():
 def tabs(active="", home=False):
     """Zakładki nad górną krawędzią arkusza."""
     out = []
+    grp = tab_of(active)
     for i, (u, t, k) in enumerate(TABS, 1):
-        cur = ' aria-current="page"' if k == active else ""
+        cur = ' aria-current="page"' if k == grp else ""
         out.append(f'<a class="tab{" tab-cta" if k == "wycena" else ""}" href="{_href(u, home)}"{cur}><small>{i:02d}</small>{t}</a>')
     # pieczęć: po kliknięciu wysuwają się dwie karteczki na spinaczu - Wizualizacja AI i Wiata na działce
     out.append('<div class="seal-wrap"><button type="button" class="seal" data-seal aria-expanded="false" aria-controls="seal-pop" '
@@ -300,6 +317,14 @@ def gost_margin(home=False):
 def extra_box(code):
     return f'<div class="g-extra" aria-hidden="true"><span>{e(code)}</span></div>'
 
+def sub_tabs(active, home=False):
+    """Drugi rząd zakładek: podrozdziały aktywnego działu jako rubryki obok rubryki z numerem (górna krawędź ramki)."""
+    subs = SUBTABS.get(tab_of(active), [])
+    if not subs:
+        return ""
+    links = "".join(f'<a href="{_href(u, home)}"{" aria-current=" + chr(34) + "page" + chr(34) if k == active else ""}>{e(t)}</a>' for u, t, k in subs)
+    return f'<nav class="g-sub" aria-label="Podrozdziały">{links}</nav>'
+
 EMAIL = "kontakt@carportactive.pl"
 MAIL_LINE = f'<p class="doc-mail">Wolisz e-mail? Napisz: <a href="mailto:{EMAIL}">{EMAIL}</a></p>'
 
@@ -321,7 +346,12 @@ def island(active="", home=False, doc_items=None):
     def link(u, t, k="", no=""):
         cur = ' aria-current="page"' if k and k == active else ""
         return f'<a href="{_href(u, home)}"{cur}>{"<small>" + no + "</small>" if no else ""}{e(t)}</a>'
-    main = "".join(link(u, t, k, f"{sheet_no(k):02d}") for u, t, k in TABS + MORE_LINKS)
+    main = ""
+    for i, (u, t, k) in enumerate(TABS, 1):
+        # dział z podrozdziałami: sama nazwa (bez linku), żeby ten sam adres nie stał w menu dwa razy
+        main += link(u, t, k, f"{i:02d}") if k not in SUBTABS else f'<span class="im-grp"><small>{i:02d}</small>{e(t)}</span>'
+        main += "".join(f'<a class="im-sub" href="{_href(su, home)}"{" aria-current=" + chr(34) + "page" + chr(34) if sk == active else ""}>{e(st)}</a>'
+                        for su, st, sk in SUBTABS.get(k, []))
     docs = "".join(link(u, t) for u, t in (doc_items or []))
     mods = "".join(link(u, t, no=f"M{i}") for i, (u, t) in enumerate(MODULE_LINKS, 1))
     return f'''<header class="island" id="island">
@@ -350,7 +380,7 @@ def desk(field, active="", strip_items=None, docs="", home=False, code="CarportA
     <main class="sheet{(" " + sheet_cls) if sheet_cls else ""}" id="arkusz-main">
       {gost_margin(home)}
       <div class="frame">
-        {extra_box(code)}
+        {extra_box(code)}{sub_tabs(active, home)}
 {field}
       </div>
     </main>
@@ -373,17 +403,20 @@ SECTION_INFO = {
     "inspiracje": ("CA-INSPIRACJA", "Wizualizacja koncepcyjna, wycena indywidualna", "Inspiracje"),
     "poradnik": ("CA-PORADNIK", "Praktyczne porady CarportActive", "Poradnik"),
     "realizacje": ("CA-R", "Realizacje CarportActive", "Realizacje"),
+    "zadaszenia": ("CA-Z", "Zadaszenie aluminiowe, montaż CarportActive", "Zadaszenia"),
 }
 def sheet_no(active):
-    """Numer działu: zakładki 01-06, dalej Inspiracje (07) - tak samo na zakładkach, w menu i w tabliczce."""
-    keys = [k for _, _, k in TABS] + [k for _, _, k in MORE_LINKS]
-    return keys.index(active) + 1 if active in keys else 0
+    """Numer działu = numer zakładki (01-05), tak samo na zakładkach, w menu i w tabliczce."""
+    keys = [k for _, _, k in TABS]
+    g = tab_of(active)
+    return keys.index(g) + 1 if g in keys else 0
 
 def sheet_code(active, item=""):
-    """Oznaczenie rysunku jak numer dokumentu: CA-<numer działu>[-pozycja], np. CA-02-M1.
-       Pozycja = litera listy + numer: M moduły i dodatki, R realizacje, O miejscowości, P porady, I inspiracje.
-       Nazwa działu jest już na zakładce, więc w tabliczce i w ramce jej nie powtarzamy."""
+    """Oznaczenie rysunku jak numer dokumentu: CA-<numer działu>-<podrozdział+numer>, np. CA-02-M1.
+       Litery: M moduły i dodatki, Z zadaszenia, R realizacje, O miejscowości, I inspiracje, P porady, MT montaż.
+       Strona spisu podrozdziału ma samą literę (CA-02-M). Nazwa działu jest na zakładce, w tabliczce jej nie powtarzamy."""
     n = sheet_no(active)
+    item = item or SUB_LETTER.get(active, "")
     return f"CA-{n:02d}" + (f"-{item}" if item else "") if n else ""
 
 _PORADY = None
@@ -422,11 +455,18 @@ def page_code(path):
         return sheet_code("inspiracje", f"I{urls.index(url) + 1}" if url in urls else "")
     if sec == "montaz":
         return sheet_code("montaz")
+    if sec == "zadaszenia":
+        try:
+            from make_zadaszenia import TYPES
+            slugs = [t["slug"] for t in TYPES]
+            return sheet_code("zadaszenia", f"Z{slugs.index(sub) + 1}" if sub in slugs else "")
+        except Exception:
+            return sheet_code("zadaszenia")
     if sec == "realizacje":
         return sheet_code("realizacje")
     return ""
 
-ACTIVE_BY_HREF = {"/realizacje/": "realizacje", "/montaz/": "montaz", "/poradnik/": "poradnik", "/moduly/": "moduly", "/dodatki/ca-stand/": "moduly"}
+ACTIVE_BY_HREF = {"/inspiracje/": "inspiracje", "/realizacje/": "realizacje", "/montaz/": "montaz", "/poradnik/": "poradnik", "/moduly/": "moduly", "/dodatki/ca-stand/": "moduly"}
 
 def _text(s):
     return _re.sub(r"\s+", " ", html.unescape(_re.sub(r"<[^>]+>", " ", s))).strip()
@@ -607,6 +647,8 @@ def legacy_to_sheet(body, canonical):
     path = canonical.replace(SITE, "")
     if not active and path.startswith("/okolice/"):
         active = "realizacje"  # obszar działania jest częścią zakładki Realizacje
+    if path.startswith("/zadaszenia/"):
+        active = "zadaszenia"
     main = _re.search(r"<main>(.*)</main>", body, _re.S).group(1)
     hm = _re.search(r'<section class="(?:page-hero|art-head)">(.*?)</section>', main, _re.S)
     hero = hm.group(1) if hm else ""

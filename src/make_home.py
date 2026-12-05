@@ -295,7 +295,22 @@ def build(robots="index, follow", guides_html=""):
     <p class="footnote"><a data-k="speclink" href="/konfigurator/" target="_blank" rel="noopener">Otwórz ten rysunek &#8599;</a> - link do rysunku dołączamy do zapytania.</p>
     {form([], placeholder="Miejscowość, termin, pytania", button="Wyślij do wyceny", fid="q", spec=True)}''', "Karta wyceny")
 
-    docs = "\n".join([doc_quote, doc_spec, doc_kup, doc_faq, doc_ai, contact_doc()])
+    # karteczka dla nowego gościa (pokazuje ją kulman.js tylko przy pierwszej wizycie); tekst jest w HTML
+    welcome = f'''<aside class="welcome" id="witaj" hidden aria-labelledby="witaj-t">
+  <div class="welcome-paper">{CLIP}
+    <button type="button" class="welcome-x" aria-label="Zamknij">&#10005;</button>
+    <h2 id="witaj-t">Jak korzystać z arkusza</h2>
+    <p class="welcome-lead">Projektujemy i montujemy stalowe wiaty garażowe na wymiar.</p>
+    <ul>
+      <li><b>Zmień wymiary</b> - przeciągnij zielone znaczniki na rysunku albo kliknij liczbę. Cena przelicza się od razu.</li>
+      <li><b>Przymierz</b> - postaw wiatę na mapie działki albo na zdjęciu podwórka (AI) - pieczęć u góry.</li>
+      <li><b>Wyślij do wyceny</b> - jednym kliknięciem, razem z Twoim rysunkiem.</li>
+    </ul>
+    <p class="welcome-small">Zakładki u góry: oferta, realizacje, porady i kontakt.</p>
+    <button type="button" class="welcome-go">Zaczynam &#8594;</button>
+  </div>
+</aside>'''
+    docs = "\n".join([doc_quote, doc_spec, doc_kup, doc_faq, doc_ai, contact_doc(), welcome])
 
     # --- naklejki: realizacje ---
     rots = [-4, 3, -2, 5, -6, 2]

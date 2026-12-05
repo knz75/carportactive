@@ -361,3 +361,26 @@
   document.addEventListener('click', function (ev) { if (!pop.hidden && !pop.contains(ev.target)) set(false); });
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !pop.hidden) { set(false); seal.focus(); } });
 })();
+/* Karteczka dla nowego gościa: tylko na głównej, tylko przy pierwszej wizycie (i nie gdy adres otwiera dokument).
+   Po zamknięciu zielone znaczniki na rysunku kilka razy pulsują - widać, co można ciągnąć. */
+(function () {
+  var w = document.getElementById('witaj'); if (!w) return;
+  var KEY = 'ca-witaj';
+  try { if (localStorage.getItem(KEY) || location.hash) return; } catch (e) { return; }
+  w.hidden = false;
+  // telefon: cały arkusz jest pomniejszony (zoom na body), karteczka ma mieć normalny, czytelny rozmiar
+  function unzoom() { var z = parseFloat(document.body.style.zoom) || 1; w.style.zoom = z < 1 ? (1 / z) : ''; }
+  unzoom(); window.addEventListener('resize', unzoom);
+  function close() {
+    if (w.hidden) return;
+    w.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    var h = document.documentElement; h.classList.add('hint-pulse');
+    setTimeout(function () { h.classList.remove('hint-pulse'); }, 3200);
+  }
+  w.querySelector('.welcome-go').addEventListener('click', close);
+  w.querySelector('.welcome-x').addEventListener('click', close);
+  document.addEventListener('click', function (ev) { if (!w.contains(ev.target)) close(); }, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+  w.querySelector('.welcome-go').focus({ preventScroll: true });
+})();
