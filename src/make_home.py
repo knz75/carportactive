@@ -317,8 +317,23 @@ def build(robots="index, follow", guides_html=""):
     works = [sticker(f"/img/realizacje/{f}.jpg", c, c, ("/realizacje/" + sl + "/") if sl else "/realizacje/", rots[i % len(rots)], lazy=i > 0)
              for i, (f, c, sl) in enumerate(WORKS)]
 
+    # telefon: uproszczony arkusz - gotowe rozmiary, wymiary z przyciskami -/+, 3D, cena i wycena; rysunek techniczny po rozwinięciu
+    dim_row = lambda k, t, d: (f'<label class="mob-dim"><span>{t}</span><button type="button" data-step="{k}:-{d}" aria-label="{t} mniej">&#8722;</button>'
+                               f'<input type="number" inputmode="numeric" data-mdim="{k}" step="100"><button type="button" data-step="{k}:{d}" aria-label="{t} więcej">+</button><i>mm</i></label>')
+    mob = f'''        <div class="mob mob-size" id="mob">
+          <p class="mob-t">Rozmiar wiaty</p>
+          <div class="mob-pre"><button type="button" data-pre="3000x6000">3 × 6 m</button><button type="button" data-pre="4000x6000">4 × 6 m</button><button type="button" data-pre="6000x6000">6 × 6 m</button></div>
+          {dim_row("w", "Szerokość", 500)}{dim_row("lmax", "Długość", 500)}{dim_row("h", "Wysokość", 100)}
+        </div>
+        <div class="mob mob-buy">
+          <p class="mob-price">Cena konstrukcji*<b data-k="price">21 949 zł brutto</b><small>*Bez fundamentów i montażu.</small></p>
+          <a class="mob-go" href="#wycena">Wyślij do wyceny &#8594;</a>
+          <a class="mob-mail" href="mailto:{EMAIL}">{EMAIL}</a>
+        </div>
+        <button type="button" class="mob-tech" aria-expanded="false">Pokaż rysunek techniczny &#8595;</button>'''
     field = f'''      <div class="fg fg-cfg" id="rysunek" data-w="6000" data-l="6000" data-h="2700">
 {CFG}
+{mob}
         <figure class="view">
           <svg id="view-a" role="img" aria-label="Widok z przodu (główny) wiaty: szerokość 6000 mm, wysokość 2700 mm"></svg>
         </figure>

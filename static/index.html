@@ -20,7 +20,7 @@
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css?v=544477fd">
-<link rel="stylesheet" href="/css/kulman.css?v=31a074e7">
+<link rel="stylesheet" href="/css/kulman.css?v=604ac794">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://carportactive.pl/#organization", "name": "CarportActive", "url": "https://carportactive.pl/", "email": "kontakt@carportactive.pl", "description": "Producent stalowych wiat modułowych i carportów fotowoltaicznych ze stali konstrukcyjnej S235.", "areaServed": "PL"}, {"@type": "Product", "name": "Modułowa Wiata Garażowa CarportActive S235", "description": "Stalowa wiata samochodowa (carport) ocynkowana ogniowo z możliwością rozbudowy o moduł fotowoltaiczny Solar Box, moduł sportowy, warsztat, ogród wertykalny i plac zabaw.", "brand": {"@type": "Brand", "name": "CarportActive"}, "material": "Stal konstrukcyjna S235 ocynkowana ogniowo", "image": ["https://carportactive.pl/img/realizacje/r01-wiata-przesla-orzech.jpg"], "offers": {"@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": "16500", "highPrice": "21949", "offerCount": "3", "availability": "https://schema.org/MadeToOrder", "url": "https://carportactive.pl/#wymiary"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy na wiatę garażową potrzebne jest pozwolenie na budowę?", "acceptedAnswer": {"@type": "Answer", "text": "Zazwyczaj nie. Wiaty o powierzchni zabudowy do 50 m² na działce z budynkiem mieszkalnym nie wymagają pozwolenia na budowę ani zgłoszenia (limit: 2 wiaty na każde 1000 m² działki). Wszystkie nasze modele bazowe - 18, 24 i 36 m² - mieszczą się w tym limicie. Miejscowy plan zagospodarowania może nakładać dodatkowe warunki, dlatego zasady zawsze potwierdź w urzędzie gminy lub starostwie."}}, {"@type": "Question", "name": "Czy mogę zamówić samą wiatę, a moduły dokupić w przyszłości?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Każda wiata CarportActive ma zunifikowane otwory montażowe i zapas wytrzymałości konstrukcyjnej. Możesz zamontować samo zadaszenie dziś, a moduł sportowy, ściankę dla dzieci czy panel narzędziowy dokręcić w kolejnym sezonie."}}, {"@type": "Question", "name": "Jak wygląda przygotowanie podłoża i montaż?", "acceptedAnswer": {"@type": "Answer", "text": "Wiatę montujemy na stopach fundamentowych (punktowych) albo na istniejącej płycie betonowej lub kostce z odpowiednim podbudowaniem. Czas montażu wiaty zależy od jej wielkości i złożoności, ustalamy go indywidualnie."}}]}]}
 </script>
@@ -58,6 +58,17 @@
           <a class="cfg-open" href="/konfigurator/" target="_blank" rel="noopener">Otwórz w osobnym oknie &#8599;</a>
           <a class="cfg-plot" href="/wiata-na-dzialce/" target="_blank" rel="noopener">Postaw na swojej działce &#8599;</a>
         </aside>
+        <div class="mob mob-size" id="mob">
+          <p class="mob-t">Rozmiar wiaty</p>
+          <div class="mob-pre"><button type="button" data-pre="3000x6000">3 × 6 m</button><button type="button" data-pre="4000x6000">4 × 6 m</button><button type="button" data-pre="6000x6000">6 × 6 m</button></div>
+          <label class="mob-dim"><span>Szerokość</span><button type="button" data-step="w:-500" aria-label="Szerokość mniej">&#8722;</button><input type="number" inputmode="numeric" data-mdim="w" step="100"><button type="button" data-step="w:500" aria-label="Szerokość więcej">+</button><i>mm</i></label><label class="mob-dim"><span>Długość</span><button type="button" data-step="lmax:-500" aria-label="Długość mniej">&#8722;</button><input type="number" inputmode="numeric" data-mdim="lmax" step="100"><button type="button" data-step="lmax:500" aria-label="Długość więcej">+</button><i>mm</i></label><label class="mob-dim"><span>Wysokość</span><button type="button" data-step="h:-100" aria-label="Wysokość mniej">&#8722;</button><input type="number" inputmode="numeric" data-mdim="h" step="100"><button type="button" data-step="h:100" aria-label="Wysokość więcej">+</button><i>mm</i></label>
+        </div>
+        <div class="mob mob-buy">
+          <p class="mob-price">Cena konstrukcji*<b data-k="price">21 949 zł brutto</b><small>*Bez fundamentów i montażu.</small></p>
+          <a class="mob-go" href="#wycena">Wyślij do wyceny &#8594;</a>
+          <a class="mob-mail" href="mailto:kontakt@carportactive.pl">kontakt@carportactive.pl</a>
+        </div>
+        <button type="button" class="mob-tech" aria-expanded="false">Pokaż rysunek techniczny &#8595;</button>
         <figure class="view">
           <svg id="view-a" role="img" aria-label="Widok z przodu (główny) wiaty: szerokość 6000 mm, wysokość 2700 mm"></svg>
         </figure>
@@ -284,7 +295,7 @@ async function submitForm(e) {
   }
 }
 </script>
-<script src="/js/kulman.js?v=6c1cb121" defer></script>
-<script src="/js/arkusz.js?v=db5edb01" defer></script>
+<script src="/js/kulman.js?v=6732eba4" defer></script>
+<script src="/js/arkusz.js?v=e11e53f1" defer></script>
 </body>
 </html>

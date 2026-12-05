@@ -3,11 +3,18 @@
 (function () {
   var DESIGN = 1000;
   var printing = false;
-  function fitZoom() { if (printing) return; var w = document.documentElement.clientWidth; document.body.style.zoom = w < DESIGN ? (w / DESIGN) : ''; }
+  function fitZoom() {
+    if (printing) return; var w = document.documentElement.clientWidth; document.body.style.zoom = w < DESIGN ? (w / DESIGN) : '';
+    // telefon i pionowy tablet: rysunek na głównej w jednej kolumnie - każdy widok na całą szerokość;
+    // --zs = o ile powiększyć napisy, żeby po pomniejszeniu arkusza były czytelne
+    var h = document.documentElement;
+    h.classList.toggle('narrow', w < DESIGN && window.innerHeight > window.innerWidth);
+    h.style.setProperty('--zs', w < DESIGN ? Math.max(1, 0.85 * DESIGN / w) : 1);
+  }
   fitZoom(); window.addEventListener('resize', fitZoom); window.addEventListener('orientationchange', fitZoom);
   // druk: arkusz A3 1:1 - bez pomniejszenia z wąskiego okna; klasa printing włącza układ druku jeszcze przed drukiem,
   // żeby rysunek (arkusz.js) dopasował skalę do arkusza A3
-  window.addEventListener('beforeprint', function () { printing = true; document.body.style.zoom = ''; document.documentElement.classList.add('printing'); });
+  window.addEventListener('beforeprint', function () { printing = true; document.body.style.zoom = ''; document.documentElement.classList.remove('narrow'); document.documentElement.classList.add('printing'); });
   window.addEventListener('afterprint', function () { printing = false; document.documentElement.classList.remove('printing'); fitZoom(); });
 })();
 /* CarportActive - "kulman": dokumenty kładzione na arkusz i naklejki ze zdjęciami.

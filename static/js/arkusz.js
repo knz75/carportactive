@@ -32,6 +32,9 @@
   var k = 0.07;                   // px na mm, liczone przy rysowaniu
   var u = 1;                      // na wąskich ekranach mniejsze odstępy wokół rysunku
   function px(n) { return n * u / k; }
+  // telefon: kulman.js pomniejsza cały arkusz (zoom na body); getBoundingClientRect zwraca wymiary po pomniejszeniu,
+  // a rysunek liczymy w pikselach układu strony - dlatego dzielimy przez zoom
+  function ZM() { return parseFloat(document.body.style.zoom) || 1; }
   function pxT(n) { return Math.max(n * u, 11) / k; }
 
   function f(n) { return Math.round(n * 10) / 10; }
@@ -265,7 +268,8 @@
   }
   function scaleFor(wpx) {
     if (frozen) { k = frozen.k; E = frozen.E; u = frozen.u; return; }
-    u = wpx < 520 ? 0.7 : 1;
+    // telefon: arkusz pomniejszony ok. 2,5 raza - napisy wymiarów, odstępy i uchwyty odpowiednio większe (czytelne, łatwe do złapania palcem)
+    u = document.documentElement.classList.contains('narrow') && !sheet.hasAttribute('data-app') ? Math.max(1, 0.85 / ZM()) : wpx < 520 ? 0.7 : 1;
     k = kForce || widthK(wpx);
     if (!kForce && wpx >= 400 && !(window.innerWidth >= 0 && sheet.clientHeight)) k = Math.min(k, Math.max(window.innerHeight, 560) * 0.57 / (Lmax() + 300));
     E = wpx / k;
@@ -686,13 +690,19 @@
     kForce = lo; renderViews(wpx, st);
   }
   function draw() {
-    var wpx = svgA.getBoundingClientRect().width || svgA.parentNode.clientWidth;
+    // na telefonie widoki techniczne mogą być schowane - wtedy szerokość z pola rysunku
+    var wpx = svgA.getBoundingClientRect().width / ZM() || svgA.parentNode.clientWidth || sheet.clientWidth;
     if (!wpx) return;
     var st = structure();
-    if (!frozen && window.innerWidth >= 0 && sheet.clientHeight) fit(wpx, st);
+    // telefon (html.narrow): widoki jeden pod drugim, arkusz rośnie razem z nimi - skala tylko z szerokości
+    var narrow = document.documentElement.classList.contains('narrow') && !sheet.hasAttribute('data-app');
+    if (!frozen && !narrow && sheet.clientHeight) fit(wpx, st);
     else { kForce = 0; renderViews(wpx, st); }
-    if (svgD) { svgD.style.maxHeight = Math.round(svgC.getBoundingClientRect().height) + 'px'; put(svgD, drawIso(st)); }
+    // 3D tak wysoki jak widok z góry; na telefonie widok z góry bywa schowany - wtedy 3D bez ograniczenia (z szerokości)
+    var hC = svgC.getBoundingClientRect().height / ZM();
+    if (svgD) { svgD.style.maxHeight = hC ? Math.round(hC) + 'px' : ''; put(svgD, drawIso(st)); }
     fillStamp(st);
+    mobSync();
     if (typeof afterDraw === 'function') afterDraw();
   }
 
@@ -805,6 +815,41 @@
     if (JSON.stringify([S.w, S.l, S.lr, S.h, S.sd]) === before) return false;
     touched = true; draw(); return true;
   }
+  // ---------- Telefon: gotowe rozmiary, wymiary z przyciskami -/+, rysunek techniczny po rozwinięciu ----------
+  var mob = document.getElementById('mob');
+  function mobSync() {
+    if (!mob) return;
+    var v = { w: S.w, lmax: Lmax(), h: S.h };
+    mob.querySelectorAll('[data-mdim]').forEach(function (i) { if (document.activeElement !== i) i.value = v[i.getAttribute('data-mdim')]; });
+    mob.querySelectorAll('[data-pre]').forEach(function (b) {
+      var p = b.getAttribute('data-pre').split('x');
+      b.setAttribute('aria-pressed', (S.w === +p[0] && S.l === +p[1] && S.lr === +p[1]) ? 'true' : 'false');
+    });
+  }
+  if (mob) {
+    mob.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-pre')) {
+        var p = b.getAttribute('data-pre').split('x');
+        S.w = +p[0]; S.l = S.lr = +p[1]; touched = true; draw(); return;
+      }
+      if (b.hasAttribute('data-step')) {
+        var a = b.getAttribute('data-step').split(':'), cur = a[0] === 'lmax' ? Lmax() : S[a[0]];
+        setDim(a[0], cur + (+a[1]));
+      }
+    });
+    mob.querySelectorAll('[data-mdim]').forEach(function (i) {
+      i.addEventListener('change', function () { if (i.value) setDim(i.getAttribute('data-mdim'), +i.value); mobSync(); });
+    });
+    var tech = document.querySelector('.mob-tech');
+    if (tech) tech.addEventListener('click', function () {
+      var on = document.documentElement.classList.toggle('show-tech');
+      tech.setAttribute('aria-expanded', on ? 'true' : 'false');
+      tech.innerHTML = on ? 'Schowaj rysunek techniczny &#8593;' : 'Pokaż rysunek techniczny &#8595;';
+      draw();
+    });
+    mobSync();
+  }
   function svgPoint(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
   [svgA, svgB, svgC].forEach(function (svg) {
     var drag = null;
@@ -844,8 +889,8 @@
       var inp = document.createElement('input'), lim = limOf(key);
       inp.type = 'number'; inp.className = 'dw-input'; inp.value = key === 'lmax' ? Lmax() : key === 'sd' ? shedD() : S[key]; inp.step = STEP; inp.min = lim[0]; inp.max = lim[1];
       inp.setAttribute('aria-label', { w: 'Szerokość, mm', lmax: 'Długość, mm', h: 'Wysokość, mm', sd: 'Głębokość pomieszczenia, mm' }[key]);
-      inp.style.left = (box.left - hb.left + box.width / 2) + 'px';
-      inp.style.top = (box.top - hb.top + box.height / 2) + 'px';
+      inp.style.left = (box.left - hb.left + box.width / 2) / ZM() + 'px';
+      inp.style.top = (box.top - hb.top + box.height / 2) / ZM() + 'px';
       host.appendChild(inp); inp.focus(); inp.select();
       var done = false;
       function commit(ok) { if (done) return; done = true; if (ok && inp.value) setDim(key, +inp.value); inp.remove(); }
@@ -939,5 +984,5 @@
   window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(draw, 80); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   window.CarportArkusz = { state: S, draw: draw, structure: structure, sheetMaxSpan: sheetMaxSpan,
-    probe: function (kk) { var wpx = svgA.getBoundingClientRect().width; if (svgD) svgD.style.maxHeight = '0px'; kForce = kk; renderViews(wpx, structure()); var r = { fits: viewsFit(), k: k }; kForce = 0; return r; } };
+    probe: function (kk) { var wpx = svgA.getBoundingClientRect().width / ZM(); if (svgD) svgD.style.maxHeight = '0px'; kForce = kk; renderViews(wpx, structure()); var r = { fits: viewsFit(), k: k }; kForce = 0; return r; } };
 })();
