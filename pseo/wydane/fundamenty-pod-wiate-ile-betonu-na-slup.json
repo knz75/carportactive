@@ -1,12 +1,12 @@
 {
  "tytul": "Fundamenty pod wiatę - ile betonu na słup",
  "opis_meta": "Sprawdź, ile betonu wlać pod słup wiaty i jakie wymiary powinien mieć wykop. Praktyczny poradnik montera o głębokości dołów i czasie schnięcia.",
- "wstep": "Planujesz postawienie wiaty i zastanawiasz się, ile betonu przygotować pod każdy słup. Odpowiedź zależy od wielkości wykopu, ale sprawdzonym standardem jest dół o wymiarach 50 x 50 x 80 cm. Taka głębokość pozwala oprzeć konstrukcję stabilnie i bezpiecznie.",
+ "wstep": "Planujesz postawienie wiaty i zastanawiasz się, ile betonu przygotować pod każdy słup. Przy dole 50 x 50 x 80 cm na jeden słup wychodzi około 0,2 m³ betonu. Przy wiacie 6 x 6 m na 9 słupach to ok. 1,8 m³ - zamów trochę więcej, bo część betonu idzie w grunt i na straty. Taka głębokość pozwala oprzeć konstrukcję stabilnie i bezpiecznie.",
  "sekcje": [
   {
    "h2": "Wymiary wykopu i wyliczenie ilości betonu",
    "akapity": [
-    "Pod każdy słup wiaty kopiemy dół o wymiarach około 50 x 50 x 80 cm. Głębokość 80 cm pozwala zejść poniżej strefy przemarzania gruntu, co chroni fundament przed ruchami ziemi w zimie. Aby poznać łączną ilość potrzebnego betonu, mnożysz objętość takiego dołu przez liczbę wszystkich słupów w projekcie.",
+    "Pod każdy słup wiaty kopiemy dół o wymiarach około 50 x 50 x 80 cm. Głębokość 80 cm pozwala zejść poniżej strefy przemarzania gruntu, co chroni fundament przed ruchami ziemi w zimie. Aby poznać łączną ilość potrzebnego betonu, mnożysz objętość takiego dołu (0,5 x 0,5 x 0,8 m = 0,2 m³) przez liczbę wszystkich słupów w projekcie.",
     "Pamiętaj, że z każdego otworu wybierzesz sporo urobku. Wywóz ziemi to osobna kwestia, o której trzeba pomyśleć wcześniej. Jeśli słupy wypadają na podjeździe, osobną pracą jest rozebranie i ponowne ułożenie kostki brukowej wokół stóp fundamentowych."
    ]
   },
