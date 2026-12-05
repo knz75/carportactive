@@ -20,7 +20,7 @@
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css?v=544477fd">
-<link rel="stylesheet" href="/css/kulman.css?v=f64e95e7">
+<link rel="stylesheet" href="/css/kulman.css?v=9428a61c">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://carportactive.pl/#organization", "name": "CarportActive", "url": "https://carportactive.pl/", "email": "kontakt@carportactive.pl", "description": "Producent stalowych wiat modułowych i carportów fotowoltaicznych ze stali konstrukcyjnej S235.", "areaServed": "PL"}, {"@type": "Product", "name": "Modułowa Wiata Garażowa CarportActive S235", "description": "Stalowa wiata samochodowa (carport) ocynkowana ogniowo z możliwością rozbudowy o moduł fotowoltaiczny Solar Box, moduł sportowy, warsztat, ogród wertykalny i plac zabaw.", "brand": {"@type": "Brand", "name": "CarportActive"}, "material": "Stal konstrukcyjna S235 ocynkowana ogniowo", "image": ["https://carportactive.pl/img/realizacje/r01-wiata-przesla-orzech.jpg"], "offers": {"@type": "AggregateOffer", "priceCurrency": "PLN", "lowPrice": "16500", "highPrice": "21949", "offerCount": "3", "availability": "https://schema.org/MadeToOrder", "url": "https://carportactive.pl/#wymiary"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Czy na wiatę garażową potrzebne jest pozwolenie na budowę?", "acceptedAnswer": {"@type": "Answer", "text": "Zazwyczaj nie. Wiaty o powierzchni zabudowy do 50 m² na działce z budynkiem mieszkalnym nie wymagają pozwolenia na budowę ani zgłoszenia (limit: 2 wiaty na każde 1000 m² działki). Wszystkie nasze modele bazowe - 18, 24 i 36 m² - mieszczą się w tym limicie. Miejscowy plan zagospodarowania może nakładać dodatkowe warunki, dlatego zasady zawsze potwierdź w urzędzie gminy lub starostwie."}}, {"@type": "Question", "name": "Czy mogę zamówić samą wiatę, a moduły dokupić w przyszłości?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Każda wiata CarportActive ma zunifikowane otwory montażowe i zapas wytrzymałości konstrukcyjnej. Możesz zamontować samo zadaszenie dziś, a moduł sportowy, ściankę dla dzieci czy panel narzędziowy dokręcić w kolejnym sezonie."}}, {"@type": "Question", "name": "Jak wygląda przygotowanie podłoża i montaż?", "acceptedAnswer": {"@type": "Answer", "text": "Wiatę montujemy na stopach fundamentowych (punktowych) albo na istniejącej płycie betonowej lub kostce z odpowiednim podbudowaniem. Czas montażu wiaty zależy od jej wielkości i złożoności, ustalamy go indywidualnie."}}]}]}
 </script>
@@ -52,20 +52,23 @@
         <aside class="cfg" aria-label="Wyposażenie wiaty">
           <p class="cfg-title cfg-pt">Rozmiary bazowe</p>
           <div class="cfg-pre"><button type="button" data-pre="3000x6000">3 × 6 m<small>16 500 zł</small></button><button type="button" data-pre="4000x6000">4 × 6 m<small>17 605 zł</small></button><button type="button" data-pre="6000x6000">6 × 6 m<small>21 949 zł</small></button></div>
-          <p class="cfg-title">Wyposażenie</p>
-          <label><input type="checkbox" data-opt="walls"><span>Ściany <a class="cfg-q" href="/moduly/przeslo-zaluzjowe/" target="_blank" rel="noopener" title="Przęsło żaluzjowe - opis">?</a></span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
+          <details class="cfg-sec" open><summary class="cfg-title">Wyposażenie</summary><div class="cfg-body">
+          <label><input type="checkbox" data-opt="walls"><span>Ściany <a class="cfg-q" href="/moduly/przeslo-zaluzjowe/" target="_blank" rel="noopener" title="Przęsło żaluzjowe - opis" aria-label="Przęsło żaluzjowe - opis">?</a></span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
           <label><input type="checkbox" data-opt="gut" checked><span>Rynna i rura spustowa</span></label>
           <label><input type="checkbox" data-opt="shed"><span>Pomieszczenie gospodarcze</span><small>z tyłu wiaty</small></label>
-          <label><input type="checkbox" data-opt="garage"><span>Garaż <a class="cfg-q" href="/moduly/zamknieta-wiata/" target="_blank" rel="noopener" title="Zamknięta wiata - opis">?</a></span><small>ściany z 3 stron, bramy z przodu</small></label>
-          <p class="cfg-title cfg-mt">Moduły <small>wyceniamy osobno</small></p>
-          <div class="cfg-mods">
-          <label><input type="checkbox" data-mod="sportowy"><span>Moduł sportowy <a class="cfg-q" href="/moduly/sportowy/" target="_blank" rel="noopener" title="Moduł sportowy - opis">?</a></span></label>
-          <label><input type="checkbox" data-mod="panel-narzedziowy"><span>Panel narzędziowy <a class="cfg-q" href="/moduly/panel-narzedziowy/" target="_blank" rel="noopener" title="Panel narzędziowy - opis">?</a></span></label>
-          <label><input type="checkbox" data-mod="ogrod-wertykalny"><span>Ogród wertykalny <a class="cfg-q" href="/moduly/ogrod-wertykalny/" target="_blank" rel="noopener" title="Ogród wertykalny - opis">?</a></span></label>
-          <label><input type="checkbox" data-mod="plac-zabaw"><span>Plac zabaw <a class="cfg-q" href="/moduly/plac-zabaw/" target="_blank" rel="noopener" title="Plac zabaw - opis">?</a></span></label>
-          <label><input type="checkbox" data-mod="przechowalnia-rowerow"><span>Przechowalnia rowerów <a class="cfg-q" href="/moduly/przechowalnia-rowerow/" target="_blank" rel="noopener" title="Przechowalnia rowerów - opis">?</a></span></label>
-          <label><input type="checkbox" data-mod="solar-box"><span>Solar Box (PV) <a class="cfg-q" href="/moduly/solar-box/" target="_blank" rel="noopener" title="Solar Box (PV) - opis">?</a></span></label>
-          </div>
+          <label><input type="checkbox" data-opt="garage"><span>Garaż <a class="cfg-q" href="/moduly/zamknieta-wiata/" target="_blank" rel="noopener" title="Zamknięta wiata - opis" aria-label="Zamknięta wiata - opis">?</a></span><small>ściany z 3 stron, bramy z przodu</small></label>
+          </div></details>
+          <details class="cfg-sec"><summary class="cfg-title">Moduły <small>wyceniamy osobno</small></summary><div class="cfg-body">
+          <p class="cfg-li"><span>Moduł sportowy</span><a class="cfg-q" href="/moduly/sportowy/" target="_blank" rel="noopener" title="Moduł sportowy - opis" aria-label="Moduł sportowy - opis">?</a></p>
+          <p class="cfg-li"><span>Panel narzędziowy</span><a class="cfg-q" href="/moduly/panel-narzedziowy/" target="_blank" rel="noopener" title="Panel narzędziowy - opis" aria-label="Panel narzędziowy - opis">?</a></p>
+          <p class="cfg-li"><span>Ogród wertykalny</span><a class="cfg-q" href="/moduly/ogrod-wertykalny/" target="_blank" rel="noopener" title="Ogród wertykalny - opis" aria-label="Ogród wertykalny - opis">?</a></p>
+          <p class="cfg-li"><span>Plac zabaw</span><a class="cfg-q" href="/moduly/plac-zabaw/" target="_blank" rel="noopener" title="Plac zabaw - opis" aria-label="Plac zabaw - opis">?</a></p>
+          <p class="cfg-li"><span>Przechowalnia rowerów</span><a class="cfg-q" href="/moduly/przechowalnia-rowerow/" target="_blank" rel="noopener" title="Przechowalnia rowerów - opis" aria-label="Przechowalnia rowerów - opis">?</a></p>
+          <p class="cfg-li"><span>Solar Box (PV)</span><a class="cfg-q" href="/moduly/solar-box/" target="_blank" rel="noopener" title="Solar Box (PV) - opis" aria-label="Solar Box (PV) - opis">?</a></p>
+          </div></details>
+          <details class="cfg-sec"><summary class="cfg-title">Zadaszenia <small>aluminiowe</small></summary><div class="cfg-body">
+          <p class="cfg-li"><span>Pinela Carport</span><a class="cfg-q" href="/zadaszenia/pinela-carport/" target="_blank" rel="noopener" title="Pinela Carport - opis" aria-label="Pinela Carport - opis">?</a></p>
+          </div></details>
           <a class="cfg-open" href="/konfigurator/" target="_blank" rel="noopener">Otwórz w osobnym oknie &#8599;</a>
           <a class="cfg-plot" href="/wiata-na-dzialce/" target="_blank" rel="noopener">Postaw na swojej działce &#8599;</a>
         </aside>
@@ -103,7 +106,6 @@
             <li>Słupy 100 × 100 mm: <span data-k="n-posts">9 szt.</span>, 15-35 cm pod kostką. Boki co ok. 2,2 m, tył co ok. 3 m, przód do 6 m (wjazd).</li>
             <li>Dach: blacha T55, spadek 2°, poprzeczki: <span data-k="n-purlins">4 szt.</span><span data-k="n-gut">, rynna i rura spustowa Ø90 za słupem</span>.</li>
             <li>Wyposażenie: <span data-k="n-equip">bez ścian</span>.</li>
-            <li>Moduły: <span data-k="n-mods">brak</span>.</li>
             <li>Rysunek poglądowy - wymiary i cenę potwierdzamy po pomiarze.</li>
           </ol>
           <p class="price-note" data-k="pricenote">*Bez fundamentów i montażu.</p>
@@ -311,6 +313,6 @@ async function submitForm(e) {
 }
 </script>
 <script src="/js/kulman.js?v=13b85a49" defer></script>
-<script src="/js/arkusz.js?v=c8ecb8aa" defer></script>
+<script src="/js/arkusz.js?v=7e3c398a" defer></script>
 </body>
 </html>

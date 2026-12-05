@@ -1215,21 +1215,32 @@ html.narrow .fg-cfg:not([data-app]) .cfg .cfg-plot { grid-column: 1 / -1; }
 .cfg-pre button[aria-pressed="true"], .mob-pre button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .cfg-pre button[aria-pressed="true"] small, .mob-pre button[aria-pressed="true"] small { color: #b9dcae; }
 .cfg-title small { font: 400 10px var(--mono); text-transform: none; letter-spacing: 0; color: #6b7378; font-style: italic; margin-left: 4px; }
-.cfg-mt { border-top: 0; }
-.cfg-mods label { padding: 4px 8px; font-size: 12px; }
 .cfg-q { display: inline-block; width: 14px; height: 14px; margin-left: 3px; border: 1px solid #8a9296; border-radius: 50%; font: 600 9.5px/12px var(--mono); text-align: center; color: #5b6368; text-decoration: none; vertical-align: 1px; }
 .cfg-q:hover { border-color: var(--green); color: var(--green); }
 .permit { margin: 4px 0 0; font: 600 12.5px var(--mono); color: var(--green); }
 .mob-buy .permit { margin: 0 0 calc(8px * var(--zs, 1)); font-size: calc(11.5px * var(--zs, 1)); }
 html.narrow .fg-cfg:not([data-app]) .cfg-pt, html.narrow .fg-cfg:not([data-app]) .cfg-pre { display: none; }
-html.narrow .fg-cfg:not([data-app]) .cfg-mods { display: contents; }
 html.narrow .fg-cfg:not([data-app]) .cfg-q { width: calc(13px * var(--zs)); height: calc(13px * var(--zs)); font-size: calc(9px * var(--zs)); line-height: calc(11px * var(--zs)); }
 @media print { .cfg-pre, .cfg-pt, .cfg-q { display: none !important; } }
 html.printing .cfg-pre, html.printing .cfg-pt, html.printing .cfg-q { display: none !important; }
 .fg-cfg:not([data-app]) .cfg { width: max(196px, calc(var(--mm, 4px) * 44)); }
 .cfg label { padding-top: 5px; padding-bottom: 5px; }
-.cfg-mods label { padding-top: 3px; padding-bottom: 3px; }
 /* duży ekran: krótsze pole wyposażenia (podpowiedzi pod garażem i pomieszczeniem tylko na telefonie) */
 html:not(.narrow) .fg-cfg:not([data-app]) .cfg label:has([data-opt="shed"]) small,
 html:not(.narrow) .fg-cfg:not([data-app]) .cfg label:has([data-opt="garage"]) small { display: none; }
 .fg-cfg:not([data-app]) .cfg { overflow-y: auto; scrollbar-width: thin; }
+/* rozwijane działy pola obok rysunku */
+.cfg-sec > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 4px; user-select: none; }
+.cfg-sec > summary::-webkit-details-marker { display: none; }
+.cfg-sec > summary::after { content: "+"; margin-left: auto; font-weight: 700; color: var(--green); }
+.cfg-sec[open] > summary::after { content: "−"; }
+.cfg-sec > summary:hover { background: #fff; }
+.cfg-sec:not([open]) > summary { border-bottom: 1px solid #b9bdb5; }
+.cfg-li { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0; padding: 4px 8px; border-bottom: 1px solid #b9bdb5; font-size: 12px; line-height: 1.25; }
+html.narrow .fg-cfg:not([data-app]) .cfg-sec { grid-column: 1 / -1; }
+html.narrow .fg-cfg:not([data-app]) .cfg-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.narrow .fg-cfg:not([data-app]) .cfg-li { padding: calc(6px * var(--zs)); font-size: calc(12px * var(--zs)); border-right: 1px solid #b9bdb5; }
+html.narrow .fg-cfg:not([data-app]) .cfg-li:nth-of-type(even) { border-right: none; }
+html.narrow .fg-cfg:not([data-app]) .cfg-sec > summary { padding: 8px 14px; font-size: calc(11px * var(--zs)); }
+@media print { .cfg-sec:not(:first-of-type) { display: none !important; } }
+html.printing .cfg-sec:not(:first-of-type) { display: none !important; }

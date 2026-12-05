@@ -31,21 +31,29 @@ FAQ = [
 ]
 
 # Wyposażenie wiaty: pola wyboru obok rysunku (zwykły HTML - tekst czytają wyszukiwarki)
-# moduły jako pola wyboru na rysunku (bez ceny - wyceniamy osobno); przęsło i zamknięta wiata to "Ściany" i "Garaż" wyżej
+# pole obok rysunku: rozmiary bazowe (zawsze widoczne) i trzy rozwijane działy.
+# Wyposażenie rysuje się na rysunku (pola wyboru). Moduły i zadaszenia to na razie tylko odnośniki "?" do ich stron
+# (modułów nie ma czego rysować; zadaszenia - później osobny rysunek zamiast wiaty).
+from make_zadaszenia import TYPES as ZAD_TYPES
 CFG_MODS = [("sportowy", "Moduł sportowy"), ("panel-narzedziowy", "Panel narzędziowy"), ("ogrod-wertykalny", "Ogród wertykalny"),
             ("plac-zabaw", "Plac zabaw"), ("przechowalnia-rowerow", "Przechowalnia rowerów"), ("solar-box", "Solar Box (PV)")]
+_q = lambda href, n: f'<a class="cfg-q" href="{href}" target="_blank" rel="noopener" title="{n} - opis" aria-label="{n} - opis">?</a>'
+_li = lambda href, n: f'          <p class="cfg-li"><span>{n}</span>{_q(href, n)}</p>'
 CFG = '''        <aside class="cfg" aria-label="Wyposażenie wiaty">
           <p class="cfg-title cfg-pt">Rozmiary bazowe</p>
           <div class="cfg-pre"><button type="button" data-pre="3000x6000">3 × 6 m<small>16 500 zł</small></button><button type="button" data-pre="4000x6000">4 × 6 m<small>17 605 zł</small></button><button type="button" data-pre="6000x6000">6 × 6 m<small>21 949 zł</small></button></div>
-          <p class="cfg-title">Wyposażenie</p>
-          <label><input type="checkbox" data-opt="walls"><span>Ściany <a class="cfg-q" href="/moduly/przeslo-zaluzjowe/" target="_blank" rel="noopener" title="Przęsło żaluzjowe - opis">?</a></span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
+          <details class="cfg-sec" open><summary class="cfg-title">Wyposażenie</summary><div class="cfg-body">
+          <label><input type="checkbox" data-opt="walls"><span>Ściany ''' + _q("/moduly/przeslo-zaluzjowe/", "Przęsło żaluzjowe") + '''</span><small>przęsła żaluzjowe, kliknij + na rysunku</small></label>
           <label><input type="checkbox" data-opt="gut" checked><span>Rynna i rura spustowa</span></label>
           <label><input type="checkbox" data-opt="shed"><span>Pomieszczenie gospodarcze</span><small>z tyłu wiaty</small></label>
-          <label><input type="checkbox" data-opt="garage"><span>Garaż <a class="cfg-q" href="/moduly/zamknieta-wiata/" target="_blank" rel="noopener" title="Zamknięta wiata - opis">?</a></span><small>ściany z 3 stron, bramy z przodu</small></label>
-          <p class="cfg-title cfg-mt">Moduły <small>wyceniamy osobno</small></p>
-          <div class="cfg-mods">
-''' + "\n".join(f'          <label><input type="checkbox" data-mod="{s}"><span>{n} <a class="cfg-q" href="/moduly/{s}/" target="_blank" rel="noopener" title="{n} - opis">?</a></span></label>' for s, n in CFG_MODS) + '''
-          </div>
+          <label><input type="checkbox" data-opt="garage"><span>Garaż ''' + _q("/moduly/zamknieta-wiata/", "Zamknięta wiata") + '''</span><small>ściany z 3 stron, bramy z przodu</small></label>
+          </div></details>
+          <details class="cfg-sec"><summary class="cfg-title">Moduły <small>wyceniamy osobno</small></summary><div class="cfg-body">
+''' + "\n".join(_li(f"/moduly/{s}/", n) for s, n in CFG_MODS) + '''
+          </div></details>
+          <details class="cfg-sec"><summary class="cfg-title">Zadaszenia <small>aluminiowe</small></summary><div class="cfg-body">
+''' + "\n".join(_li(f"/zadaszenia/{t['slug']}/", t["short"]) for t in ZAD_TYPES) + '''
+          </div></details>
           <a class="cfg-open" href="/konfigurator/" target="_blank" rel="noopener">Otwórz w osobnym oknie &#8599;</a>
           <a class="cfg-plot" href="/wiata-na-dzialce/" target="_blank" rel="noopener">Postaw na swojej działce &#8599;</a>
         </aside>'''
@@ -369,7 +377,6 @@ def build(robots="index, follow", guides_html=""):
             <li>Słupy 100 × 100 mm: <span data-k="n-posts">9 szt.</span>, 15-35 cm pod kostką. Boki co ok. 2,2 m, tył co ok. 3 m, przód do 6 m (wjazd).</li>
             <li>Dach: blacha T55, spadek 2°, poprzeczki: <span data-k="n-purlins">4 szt.</span><span data-k="n-gut">, rynna i rura spustowa Ø90 za słupem</span>.</li>
             <li>Wyposażenie: <span data-k="n-equip">bez ścian</span>.</li>
-            <li>Moduły: <span data-k="n-mods">brak</span>.</li>
             <li>Rysunek poglądowy - wymiary i cenę potwierdzamy po pomiarze.</li>
           </ol>
           <p class="price-note" data-k="pricenote">*Bez fundamentów i montażu.</p>
