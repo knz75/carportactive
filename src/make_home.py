@@ -55,6 +55,27 @@ VIEWS = '''        <figure class="view">
           <span class="iso-hint">przeciągnij - obrót, kółko - zoom</span>
         </figure>'''
 
+# specyfikacja z cenami: dokument na głównej i treść strony /wiaty/ (jeden tekst w dwóch miejscach)
+SPEC_INNER = '''<p class="doc-lead">Trzy sprawdzone rozmiary bazowe, wysokość 2,7 m, słupy z profilu 100 x 100 x 3 mm. Każdy wymiar możemy też zrobić indywidualnie.</p>
+    <div class="table-scroll">
+    <table class="spec-table">
+      <thead><tr><th class="poz">Poz.</th><th>Wymiar</th><th>Wariant</th><th>Dla kogo</th><th class="num">Cena brutto*</th></tr></thead>
+      <tbody>
+        <tr><td class="poz">1</td><td class="dim">3 × 6 m</td><td>Jednostanowiskowa<br><small>18 m²</small></td><td class="desc">Jeden samochód osobowy, wąskie podjazdy i mniejsze działki.</td><td class="num">16 500 zł</td></tr>
+        <tr><td class="poz">2</td><td class="dim">4 × 6 m</td><td>Jednostanowiskowa szeroka<br><small>24 m²</small></td><td class="desc">Duży SUV i miejsce z boku na moduł sportowy, rowery albo warsztat.</td><td class="num">17 605 zł</td></tr>
+        <tr><td class="poz">3</td><td class="dim">6 × 6 m</td><td>Dwustanowiskowa<br><small>36 m²</small></td><td class="desc">Dwa samochody i duża połać pod Solar Box, do 12 paneli PV.</td><td class="num">21 949 zł</td></tr>
+        <tr class="spec-group"><td colspan="5">Prace i dodatki</td></tr>
+        <tr><td class="poz">4</td><td colspan="2" class="item">Fundamenty i montaż</td><td class="desc">Stopy fundamentowe poniżej strefy przemarzania i montaż konstrukcji. Dwa przyjazdy ekipy.</td><td class="num">od ok. 4 000 zł*</td></tr>
+        <tr><td class="poz">5</td><td colspan="2" class="item">Wywóz ziemi i gruzu</td><td class="desc">Ziemia z wykopów pod słupy i gruz po pracach.</td><td class="num">do uzgodnienia*</td></tr>
+        <tr><td class="poz">6</td><td colspan="2" class="item">Elektryka i oświetlenie</td><td class="desc">Prąd i oświetlenie pod wiatą.</td><td class="num">do uzgodnienia*</td></tr>
+        <tr><td class="poz">7</td><td colspan="2" class="item">Wymiar niestandardowy</td><td class="desc">Inny wymiar, kształt albo układ słupów.</td><td class="num">do uzgodnienia*</td></tr>
+        <tr><td class="poz">8</td><td colspan="2" class="item">Pomiar na miejscu</td><td class="desc">Przyjazd, pomiar i sprawdzenie podłoża. Zwracamy przy zakupie wiaty u nas.</td><td class="num">300 zł*</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="footnote">*Ceny poz. 1-3 to ceny bazowe konstrukcji, bez fundamentów i montażu. Żadna cena nie jest ostateczna. Pozycje „do uzgodnienia” wyceniamy po pomiarze. To projekty policzone przez inżyniera - każdy inny wymiar i układ liczymy indywidualnie po pomiarze na miejscu. Jak liczymy fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>
+    <p class="footnote">Wiaty do 50 m² na działce z domem nie wymagają pozwolenia ani zgłoszenia. Zasady zależą od lokalizacji i MPZP - zweryfikuj je w urzędzie gminy lub starostwie.</p>'''
+
 def build_app():
     """Konfigurator w osobnym oknie: ten sam rysunek i wyposażenie, bez arkusza. Konfiguracja przychodzi w adresie (#w=...)."""
     # zamiast linku "osobne okno" - podsumowanie wiaty (to samo, co w wycenie) i przycisk wyceny z tą wiatą
@@ -245,25 +266,7 @@ def build(robots="index, follow", guides_html=""):
 {mods}
     </div>''', "Moduły i dodatki")
 
-    doc_spec = doc("wymiary", "Wymiary i ceny", '''<p class="doc-lead">Trzy sprawdzone rozmiary bazowe, wysokość 2,7 m, słupy z profilu 100 x 100 x 3 mm. Każdy wymiar możemy też zrobić indywidualnie.</p>
-    <div class="table-scroll">
-    <table class="spec-table">
-      <thead><tr><th class="poz">Poz.</th><th>Wymiar</th><th>Wariant</th><th>Dla kogo</th><th class="num">Cena brutto*</th></tr></thead>
-      <tbody>
-        <tr><td class="poz">1</td><td class="dim">3 × 6 m</td><td>Jednostanowiskowa<br><small>18 m²</small></td><td class="desc">Jeden samochód osobowy, wąskie podjazdy i mniejsze działki.</td><td class="num">16 500 zł</td></tr>
-        <tr><td class="poz">2</td><td class="dim">4 × 6 m</td><td>Jednostanowiskowa szeroka<br><small>24 m²</small></td><td class="desc">Duży SUV i miejsce z boku na moduł sportowy, rowery albo warsztat.</td><td class="num">17 605 zł</td></tr>
-        <tr><td class="poz">3</td><td class="dim">6 × 6 m</td><td>Dwustanowiskowa<br><small>36 m²</small></td><td class="desc">Dwa samochody i duża połać pod Solar Box, do 12 paneli PV.</td><td class="num">21 949 zł</td></tr>
-        <tr class="spec-group"><td colspan="5">Prace i dodatki</td></tr>
-        <tr><td class="poz">4</td><td colspan="2" class="item">Fundamenty i montaż</td><td class="desc">Stopy fundamentowe poniżej strefy przemarzania i montaż konstrukcji. Dwa przyjazdy ekipy.</td><td class="num">od ok. 4 000 zł*</td></tr>
-        <tr><td class="poz">5</td><td colspan="2" class="item">Wywóz ziemi i gruzu</td><td class="desc">Ziemia z wykopów pod słupy i gruz po pracach.</td><td class="num">do uzgodnienia*</td></tr>
-        <tr><td class="poz">6</td><td colspan="2" class="item">Elektryka i oświetlenie</td><td class="desc">Prąd i oświetlenie pod wiatą.</td><td class="num">do uzgodnienia*</td></tr>
-        <tr><td class="poz">7</td><td colspan="2" class="item">Wymiar niestandardowy</td><td class="desc">Inny wymiar, kształt albo układ słupów.</td><td class="num">do uzgodnienia*</td></tr>
-        <tr><td class="poz">8</td><td colspan="2" class="item">Pomiar na miejscu</td><td class="desc">Przyjazd, pomiar i sprawdzenie podłoża. Zwracamy przy zakupie wiaty u nas.</td><td class="num">300 zł*</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="footnote">*Ceny poz. 1-3 to ceny bazowe konstrukcji, bez fundamentów i montażu. Żadna cena nie jest ostateczna. Pozycje „do uzgodnienia” wyceniamy po pomiarze. To projekty policzone przez inżyniera - każdy inny wymiar i układ liczymy indywidualnie po pomiarze na miejscu. Jak liczymy fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>
-    <p class="footnote">Wiaty do 50 m² na działce z domem nie wymagają pozwolenia ani zgłoszenia. Zasady zależą od lokalizacji i MPZP - zweryfikuj je w urzędzie gminy lub starostwie.</p>''', "Specyfikacja")
+    doc_spec = doc("wymiary", "Wymiary i ceny", SPEC_INNER, "Specyfikacja")
 
     doc_kup = doc("jak-kupic", "Jak kupić", '''<p class="doc-lead">Od pierwszego kontaktu do rozpoczęcia prac - krok po kroku.</p>
     <ol class="steps steps-light">
@@ -383,6 +386,36 @@ def build(robots="index, follow", guides_html=""):
                 "Stalowe wiaty garażowe S235 ocynkowane ogniowo. Modułowa konstrukcja: carport pod fotowoltaikę (Solar Box), moduł sportowy, warsztat, plac zabaw i ogród wertykalny. Sprawdź wizualizację AI!",
                 SITE + "/", body, robots=robots, ld=ld, og_image="/img/realizacje/r01-wiata-przesla-orzech.jpg")
 
+def build_wiaty():
+    """Oferta -> Wiaty: zwykły arkusz jak u modułów - trzy rozmiary bazowe z cenami (ten sam tekst co specyfikacja na głównej),
+       zdjęcia z realizacji, odnośniki do rysunku na głównej z wybranym rozmiarem."""
+    url = SITE + "/wiaty/"
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "CarportActive", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Wiaty garażowe", "item": url}]}
+    sizes = [("3000", "3 × 6 m - jednostanowiskowa"), ("4000", "4 × 6 m - jednostanowiskowa szeroka"), ("6000", "6 × 6 m - dwustanowiskowa")]
+    cfg = lambda w: "/?cfg=" + f"w%3D{w}%26l%3D6000%26lr%3D6000%26h%3D2700%26o%3Dgut"
+    spis = spis_list("Rozmiary bazowe", [(cfg(w), t, f"W{n}", None) for n, (w, t) in enumerate(sizes, 1)])
+    imgs = [("r03-wiata-przesla-ciemny-orzech", "Wiata z przęsłami - Serock", "/realizacje/wiata-serock/"),
+            ("r04-wiata-przy-garazu", "Wiata dobudowana do garażu - Otwock Mały", "/realizacje/wiata-otwock-maly/"),
+            ("r05-wiata-z-oswietleniem", "Wiata na kampera przy garażu - Chrzanów Mały", "/realizacje/wiata-chrzanow-maly/"),
+            ("r08-wiata-wzdluz-sciany", "Wiata wzdłuż ściany budynku - Żyrardów", "/realizacje/wiata-zyrardow/")]
+    photos = photo_stack([(f"/img/realizacje/{f}.jpg", t, t, h) for f, t, h in imgs], "Zdjęcia z realizacji")
+    code = page_code("/wiaty/")
+    st = stamp(code, "Wiaty garażowe", kicker="Stalowe wiaty garażowe z modułami", material="Stal S235, ocynk + malowanie proszkowe RAL 7016",
+               big_label="Cena konstrukcji*", big_value="od 16 500 zł brutto")
+    text = ('<p class="page-title" aria-hidden="true">Wiaty garażowe</p>'
+            + SPEC_INNER.replace('class="doc-lead"', 'class="page-lead"')
+            + '<p>Wymiary i wyposażenie - ściany, rynnę, pomieszczenie gospodarcze albo garaż - ustawisz na <a href="/">rysunku na stronie głównej</a>. '
+              'Cena przelicza się od razu, a gotowy rysunek wyślesz nam do wyceny.</p>'
+            + '<p>Jak wygląda zakup krok po kroku i ile kosztuje montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>. '
+              'Dodatki do wiaty znajdziesz w zakładce <a href="/moduly/">Moduły</a>.</p>')
+    body = sheet_layout("wiaty", code, st, contact_doc(), "/wiaty/", text=text, spis=spis, photos=photos)
+    return page("Wiaty garażowe stalowe - wymiary i ceny 3×6, 4×6, 6×6 m | CarportActive",
+                "Stalowe wiaty garażowe CarportActive: 3 × 6 m 16 500 zł, 4 × 6 m 17 605 zł, 6 × 6 m 21 949 zł brutto (konstrukcja, bez fundamentów i montażu). Inne wymiary na zamówienie.",
+                url, body, og_image="/img/realizacje/r03-wiata-przesla-ciemny-orzech.jpg", ld=ld)
+
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "static/index.html"
     rob = "noindex, nofollow" if "podglad" in out else "index, follow"
@@ -399,3 +432,6 @@ if __name__ == "__main__":
         os.makedirs("static/ai", exist_ok=True)
         open("static/ai/index.html", "w", encoding="utf-8").write(build_ai())
         print("ok static/ai/index.html")
+        os.makedirs("static/wiaty", exist_ok=True)
+        open("static/wiaty/index.html", "w", encoding="utf-8").write(build_wiaty())
+        print("ok static/wiaty/index.html")

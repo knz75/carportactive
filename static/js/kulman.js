@@ -391,3 +391,21 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
   w.querySelector('.welcome-go').focus({ preventScroll: true });
 })();
+/* Zakładki z podrozdziałami: klik na zakładkę otwiera listę podrozdziałów, klik obok albo Esc zamyka. */
+(function () {
+  var open = null;
+  function set(a, on) {
+    var d = a.parentNode.querySelector('.tab-drop'); if (!d) return;
+    d.hidden = !on; a.setAttribute('aria-expanded', on ? 'true' : 'false'); open = on ? a : null;
+  }
+  document.querySelectorAll('[data-drop]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      var was = open === a;
+      if (open) set(open, false);
+      if (!was) set(a, true);
+    });
+  });
+  document.addEventListener('click', function (ev) { if (open && !open.parentNode.contains(ev.target)) set(open, false); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && open) { var a = open; set(a, false); a.focus(); } });
+})();

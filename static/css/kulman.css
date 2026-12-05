@@ -1178,3 +1178,29 @@ html.narrow .fg-cfg:not([data-app]) .view-iso > svg { max-height: calc(var(--mm)
 /* telefon: osobne okno konfiguratora nie jest potrzebne (główna ma uproszczoną wersję) - link schowany */
 html.narrow .fg-cfg:not([data-app]) .cfg .cfg-open { display: none; }
 html.narrow .fg-cfg:not([data-app]) .cfg .cfg-plot { grid-column: 1 / -1; }
+
+/* ---------- Zakładki z podrozdziałami: klik otwiera listę (ciemna jak menu ☰) ---------- */
+.tab-grp { position: relative; display: flex; align-items: flex-end; height: 100%; }
+.tab-now { text-transform: none; font-weight: 500; color: var(--green); }
+.tab-arr { font-size: 10px; margin-left: 2px; color: #59626a; }
+.tab[aria-expanded="true"] { transform: translateY(0); background: #d2d8dc; }
+.tab[aria-current="page"][aria-expanded="true"] { background: var(--paper); }
+.tab-drop { position: absolute; top: calc(100% + 2px); left: 0; z-index: 70; min-width: 220px; padding: 8px 0; background: #121618; border-radius: 0 10px 10px 10px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5); }
+.tab-drop[hidden] { display: none; }
+.tab-drop a { display: flex; align-items: baseline; gap: 10px; padding: 9px 18px; color: #dfe4e7; text-decoration: none; font: 500 15px var(--body, inherit); white-space: nowrap; }
+.tab-drop a small { font: 500 11px var(--mono); color: #7f888e; min-width: 2.6em; }
+.tab-drop a:hover { color: #8fd17e; background: #1c2226; }
+.tab-drop a[aria-current="page"] { color: #8fd17e; }
+.tab-drop a[aria-current="page"]::after { content: ' ●'; font-size: 9px; }
+/* tabela cen na zwykłym arkuszu (strona /wiaty/): zwarta, żeby mieściła się na stronie razem z wstępem */
+.book-pages .spec-table th, .book-pages .spec-table td { padding: 5px 8px; font-size: 13.5px; line-height: 1.35; }
+.book-pages .spec-table th { font-size: 11px; }
+.book-pages .spec-table .dim { font-size: 18px; }
+.book-pages .spec-table .desc { font-size: 13px; }
+.book-pages .spec-table .poz { width: 40px; }
+.book-pages .footnote { font-size: 13px; color: var(--muted); }
+/* telefon: arkusz pomniejszony - lista podrozdziałów w normalnym, czytelnym rozmiarze */
+.tab-drop { min-width: calc(220px * var(--zs, 1)); padding: calc(8px * var(--zs, 1)) 0; }
+.tab-drop a { padding: calc(9px * var(--zs, 1)) calc(18px * var(--zs, 1)); font-size: calc(15px * var(--zs, 1)); gap: calc(10px * var(--zs, 1)); }
+.tab-drop a small { font-size: calc(11px * var(--zs, 1)); }

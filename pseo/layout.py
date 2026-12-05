@@ -162,11 +162,11 @@ def page(title, desc, canonical, body, robots="index, follow", og_image="/img/so
 # Klucz strony (active) to klucz podrozdziału; dział i numer arkusza wynikają z grupy.
 TABS = [("/", "Główna", "konfigurator"), ("/moduly/", "Oferta", "oferta"), ("/realizacje/", "Realizacje", "realizacje-g"),
         ("/poradnik/", "Porady", "porady"), ("#kontakt", "Kontakt", "wycena")]
-SUBTABS = {"oferta": [("/#wymiary", "Wiaty", "wiaty"), ("/moduly/", "Moduły", "moduly"), ("/zadaszenia/", "Zadaszenia", "zadaszenia")],
+SUBTABS = {"oferta": [("/wiaty/", "Wiaty", "wiaty"), ("/moduly/", "Moduły", "moduly"), ("/zadaszenia/", "Zadaszenia", "zadaszenia")],
            "realizacje-g": [("/realizacje/", "Realizacje", "realizacje"), ("/inspiracje/", "Inspiracje", "inspiracje")],
            "porady": [("/poradnik/", "Poradnik", "poradnik"), ("/montaz/", "Montaż", "montaz")]}
 # litera podrozdziału w numerze arkusza (CA-02-M1, CA-02-Z1, CA-03-R1, CA-03-I1, CA-04-P1, CA-04-MT)
-SUB_LETTER = {"moduly": "M", "zadaszenia": "Z", "realizacje": "R", "inspiracje": "I", "poradnik": "P", "montaz": "MT"}
+SUB_LETTER = {"wiaty": "W", "moduly": "M", "zadaszenia": "Z", "realizacje": "R", "inspiracje": "I", "poradnik": "P", "montaz": "MT"}
 
 def tab_of(active):
     """Klucz zakładki (działu), do której należy strona."""
@@ -233,7 +233,19 @@ def tabs(active="", home=False):
     grp = tab_of(active)
     for i, (u, t, k) in enumerate(TABS, 1):
         cur = ' aria-current="page"' if k == grp else ""
-        out.append(f'<a class="tab{" tab-cta" if k == "wycena" else ""}" href="{_href(u, home)}"{cur}><small>{i:02d}</small>{t}</a>')
+        subs = SUBTABS.get(k)
+        if not subs:
+            out.append(f'<a class="tab{" tab-cta" if k == "wycena" else ""}" href="{_href(u, home)}"{cur}><small>{i:02d}</small>{t}</a>')
+            continue
+        # dział z podrozdziałami: klik otwiera listę (bez skryptu link prowadzi do pierwszej strony działu);
+        # na zakładce aktywnego działu widać też bieżący podrozdział
+        now = next((st for _, st, sk in subs if sk == active), "")
+        now = "" if now == t else now   # "Realizacje / Realizacje" - nie powtarzamy
+        lab = f'{t}<span class="tab-now">{" / " + e(now) if now else ""}</span><b class="tab-arr" aria-hidden="true">&#9662;</b>'
+        items = "".join(f'<a href="{_href(su, home)}"{" aria-current=" + chr(34) + "page" + chr(34) if sk == active else ""}><small>{i:02d}.{n}</small>{e(st)}</a>'
+                        for n, (su, st, sk) in enumerate(subs, 1))
+        out.append(f'<div class="tab-grp"><a class="tab" href="{_href(u, home)}"{cur} data-drop aria-haspopup="true" aria-expanded="false">'
+                   f'<small>{i:02d}</small>{lab}</a><div class="tab-drop" hidden>{items}</div></div>')
     # pieczęć: po kliknięciu wysuwają się dwie karteczki na spinaczu - Wizualizacja AI i Wiata na działce
     out.append('<div class="seal-wrap"><button type="button" class="seal" data-seal aria-expanded="false" aria-controls="seal-pop" '
                'aria-label="Wizualizacja AI i wiata na działce" title="Wizualizacja AI i wiata na działce">'
@@ -380,7 +392,7 @@ def desk(field, active="", strip_items=None, docs="", home=False, code="CarportA
     <main class="sheet{(" " + sheet_cls) if sheet_cls else ""}" id="arkusz-main">
       {gost_margin(home)}
       <div class="frame">
-        {extra_box(code)}{sub_tabs(active, home)}
+        {extra_box(code)}
 {field}
       </div>
     </main>
@@ -455,6 +467,8 @@ def page_code(path):
         return sheet_code("inspiracje", f"I{urls.index(url) + 1}" if url in urls else "")
     if sec == "montaz":
         return sheet_code("montaz")
+    if sec == "wiaty":
+        return sheet_code("wiaty")
     if sec == "zadaszenia":
         try:
             from make_zadaszenia import TYPES
