@@ -19,7 +19,8 @@ HEAD = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="alternate icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="''' + ver("/css/site.css") + '''">
-<link rel="stylesheet" href="''' + ver("/css/kulman.css") + '''">'''
+<link rel="stylesheet" href="''' + ver("/css/kulman.css") + '''">
+<script src="''' + ver("/js/zgoda.js") + '''" defer></script>'''
 
 def header(active=""):
     items = [("/moduly/", "Moduły", "moduly"), ("/realizacje/", "Realizacje", "realizacje"), ("/inspiracje/", "Inspiracje", "inspiracje"), ("/montaz/", "Montaż", "montaz"), ("/dodatki/ca-stand/", "Stojaki", "stojaki"),
@@ -375,7 +376,7 @@ def island(active="", home=False, doc_items=None):
     <div><h3>Arkusze</h3>{main}</div>
     <div><h3>Dokumenty</h3>{docs}</div>
     <div><h3>Moduły i dodatki</h3>{mods}</div>
-    <p class="island-copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Pruszków, Warszawa i Mazowsze - <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p class="island-copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Pruszków, Warszawa i Mazowsze - <a href="mailto:{EMAIL}">{EMAIL}</a> - <a href="#cookies" data-cookies>Ustawienia cookies</a></p>
   </nav>
 </header>'''
 
