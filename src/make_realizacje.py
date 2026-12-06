@@ -16,8 +16,11 @@ ALL = [
  ("r10-zabudowa-boczna", "Pełna zabudowa boczna wiaty - Piskórka", "wiata-piskorka"),
  ("r11-wiata-przeszklona", "Wiata z przeszkleniem i bramą garażową - Konstancin-Jeziorna", "wiata-konstancin-jeziorna"),
  ("r12-wiata-przeszklona-detal", "Przeszklona wiata z bliska - Konstancin-Jeziorna", "wiata-konstancin-jeziorna"),
+ ("r15-domek-narzedziowy-konstancin", "Domek narzędziowy z blachy falistej - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
+ ("r16-domek-narzedziowy-pod-dachem", "Pod dachem domku: od środka jasna blacha - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
+ ("r17-blacha-falista-detal", "Ściana z blachy falistej w kolorze antracyt - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
  ("z03-wiata-zamknieta-z-brama-segmentowa", "Zamknięta wiata z bramą segmentową i ścianą z żaluzji", None),
- ("z02-wiata-przelotowa-dwie-bramy", "Wiata przelotowa z bramą z przodu i z tyłu", None),
+ ("z02-wiata-przelotowa-dwie-bramy", "Wiata przelotowa z bramą z przodu i z tyłu - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
  ("r14-zadaszenie-tarasu", "Zadaszenie tarasu w kolorze dopasowanym do domu", None),
 ]
 
@@ -57,6 +60,15 @@ CASES = [
       imgs=["r08-wiata-wzdluz-sciany"],
       done=["Wiata wzdłuż ściany budynku", "Płaski dach", "Konstrukcja w kolorze antracyt RAL 7016"],
       module=None),
+ dict(slug="domek-narzedziowy-konstancin-jeziorna", town="Konstancin-Jeziorna", spis="Konstancin-Jeziorna - domek", h1="Domek narzędziowy z blachy falistej - Konstancin-Jeziorna",
+      lead="Domek narzędziowy 3 x 4 m z dachem jednospadowym, postawiony przy domu. Ściany z blachy falistej w kolorze antracyt, od środka jasne. "
+           "U tego samego klienta stoi nasza wiata przelotowa z bramami z przodu i z tyłu.",
+      imgs=["r15-domek-narzedziowy-konstancin", "r16-domek-narzedziowy-pod-dachem", "r17-blacha-falista-detal", "z02-wiata-przelotowa-dwie-bramy"],
+      done=["Domek narzędziowy 3 x 4 m z dachem jednospadowym", "Dach z blachy trapezowej T55 z powłoką antykondensacyjną",
+            "Ściany z blachy falistej, od środka jasne", "Drzwi zewnętrzne", "Rynna i rura spustowa"],
+      note="W trakcie (11.2026): wzmocnienia ścian i system półek na listwach ściennych z wieszakami - 3 rzędy półek.",
+      film=dict(id="OJ8rwUh7tHQ", pion=True, date="2026-12-06", title="Nowoczesny domek narzędziowy - realizacja Konstancin-Jeziorna"),
+      module=None),
 ]
 
 CAPTION = {f: c for f, c, s in ALL}
@@ -84,9 +96,17 @@ def case_page(c):
     st = stamp(code, c["h1"], kicker="Realizacja",
                material="Realizacja u klienta. Stal S235, profile 100 × 100 mm",
                big_label="Miejscowość", big_value=e(c["town"]))
-    text = (f'<p class="page-title" aria-hidden="true">{e(c["h1"])}</p><p class="page-lead">{e(c["lead"])}</p>'
-            f'<h2>Co zrobiliśmy</h2><ol class="spec-list">{done}</ol>{mod}')
-    spis = spis_list("Realizacje", [(f"/realizacje/{o['slug']}/", o["town"], f"R{n}", None) for n, o in enumerate(CASES, 1)],
+    note = f'<p class="note">{e(c["note"])}</p>' if c.get("note") else ""
+    film = c.get("film")
+    film_html = ""
+    if film:
+        box = "max-width:360px;aspect-ratio:9/16" if film.get("pion") else "max-width:800px;aspect-ratio:16/9"
+        film_html = (f'<h2>Film</h2><div style="{box};margin:16px auto 0"><iframe src="https://www.youtube-nocookie.com/embed/{film["id"]}?rel=0" '
+                     f'title="{e(film["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen '
+                     f'style="width:100%;height:100%;border:0"></iframe></div>')
+    text = (f'<p class="page-title" aria-hidden="true">{e(c["h1"])}</p><p class="page-lead">{e(c["lead"])}</p>{film_html}'
+            f'<h2>Co zrobiliśmy</h2><ol class="spec-list">{done}</ol>{note}{mod}')
+    spis = spis_list("Realizacje", [(f"/realizacje/{o['slug']}/", o.get("spis", o["town"]), f"R{n}", None) for n, o in enumerate(CASES, 1)],
                      current=f"/realizacje/{c['slug']}/")
     items = [(f"/img/realizacje/{f}.jpg", CAPTION[f], CAPTION[f], None) for f in imgs]
     items += [(f"/img/realizacje/{o['imgs'][0]}.jpg", o["h1"], o["h1"], f"/realizacje/{o['slug']}/") for o in CASES if o is not c]
@@ -94,6 +114,11 @@ def case_page(c):
         {"@type": "ListItem", "position": 1, "name": "CarportActive", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Realizacje", "item": SITE + "/realizacje/"},
         {"@type": "ListItem", "position": 3, "name": c["h1"], "item": url}]}
+    if film:
+        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"},
+              {"@type": "VideoObject", "name": film["title"], "description": c["lead"],
+               "thumbnailUrl": [f"https://i.ytimg.com/vi/{film['id']}/hqdefault.jpg"],
+               "uploadDate": film["date"], "embedUrl": f"https://www.youtube.com/embed/{film['id']}"}]}
     docs = contact_doc(f"Chcesz podobną wiatę? Montujemy w całej Polsce, także w okolicy miejscowości {c['town']}. Napisz, jaki rozmiar Cię interesuje i gdzie ma stanąć wiata. Odezwiemy się w ciągu 24 godzin.")
     body = sheet_layout("realizacje", code, st, docs, f"/realizacje/{c['slug']}/", text=text, spis=spis,
                         photos=photo_stack(items, "Zdjęcia realizacji"))
@@ -172,7 +197,12 @@ def mazowsze_map(case_idx):
     LBL = {"wiata-warszawa": (34, -40, "start"), "wiata-serock": (44, 18, "start"), "wiata-konstancin-jeziorna": (44, -16, "start"),
            "wiata-otwock-maly": (44, 58, "start"), "wiata-piskorka": (0, 86, "middle"), "wiata-chrzanow-maly": (-40, 2, "end"),
            "wiata-zyrardow": (-30, 72, "end")}
+    seen = set()
     for c in CASES:
+        # kilka realizacji w jednej miejscowości - na mapie jeden punkt (pierwsza z nich), reszta w spisie
+        if c["town"] in seen:
+            continue
+        seen.add(c["town"])
         la, lo = CASE_POS[c["slug"]]
         x, y = X(lo), Y(la)
         dx, dy, an = LBL.get(c["slug"], (40, 16, "start"))
@@ -214,7 +244,7 @@ def index_page():
         if sl and sl not in case_idx:
             case_idx[sl] = i
         items.append((f"/img/realizacje/{f}.jpg", cap, cap, f"/realizacje/{sl}/" if sl else None))
-    spis = spis_list("Spis realizacji", [(f"/realizacje/{c['slug']}/", c["town"], f"R{n}", case_idx[c["slug"]]) for n, c in enumerate(CASES, 1)])
+    spis = spis_list("Spis realizacji", [(f"/realizacje/{c['slug']}/", c.get("spis", c["town"]), f"R{n}", case_idx[c["slug"]]) for n, c in enumerate(CASES, 1)])
     st = stamp(page_code("/realizacje/"), "Nasze realizacje", kicker="Realizacje i obszar działania", material="Wiaty u klientów, Warszawa i Mazowsze")
     text = f'<p class="page-title" aria-hidden="true">Nasze realizacje</p><p class="page-lead">{e(LEAD)}</p>'
     drawing = f'<div class="map-box">{mazowsze_map(case_idx)}<p class="map-more"><a href="/okolice/">Lista miejscowości, do których dojeżdżamy &#8594;</a></p></div>'

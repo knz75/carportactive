@@ -27,7 +27,7 @@ TOWNS = [
 ]
 CASE_POS = {"wiata-warszawa": (52.2297, 21.0122), "wiata-piskorka": (51.990, 21.025), "wiata-serock": (52.5103, 21.0590),
             "wiata-otwock-maly": (52.035, 21.255), "wiata-chrzanow-maly": (52.100, 20.660),
-            "wiata-konstancin-jeziorna": (52.0931, 21.1166), "wiata-zyrardow": (52.0490, 20.4460)}
+            "wiata-konstancin-jeziorna": (52.0931, 21.1166), "domek-narzedziowy-konstancin-jeziorna": (52.0931, 21.1166), "wiata-zyrardow": (52.0490, 20.4460)}
 
 def km(a, b):
     R = 6371; la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
