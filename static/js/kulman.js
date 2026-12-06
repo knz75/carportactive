@@ -270,6 +270,55 @@
 })();
 
 
+/* Filmy YouTube w tekście: zamiast wysokiego okna z filmem (rozbijało strony książki) - mała karta z miniaturą.
+   Klik otwiera film nad arkuszem. Film ładuje się dopiero po kliknięciu. */
+(function () {
+  var frames = document.querySelectorAll('.sheet iframe[src*="youtube"]'); if (!frames.length) return;
+  var box = null, onKey;
+  function close() { if (!box) return; box.hidden = true; box.querySelector('.yt-player').innerHTML = ''; }
+  function open(src, title, tall) {
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'lightbox yt-box'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      box.innerHTML = '<div class="lb-card yt-pop"><button class="lb-btn lb-close" type="button" aria-label="Zamknij">&#10005;</button><div class="yt-player"></div><div class="lb-cap"><span></span></div></div>';
+      // poza <body>: na telefonie body ma zoom (cały arkusz pomniejszony), a film ma być w pełnym rozmiarze ekranu
+      document.documentElement.appendChild(box);
+      box.addEventListener('click', function (ev) { if (ev.target === box) close(); });
+      box.querySelector('.lb-close').addEventListener('click', close);
+      // strzałki i Esc nie przewracają stron książki pod filmem
+      document.addEventListener('keydown', function (ev) {
+        if (box.hidden) return;
+        if (ev.key === 'Escape') close();
+        ev.stopPropagation();
+      }, true);
+    }
+    box.setAttribute('aria-label', title);
+    box.querySelector('.yt-pop').classList.toggle('yt-tall', tall);
+    box.querySelector('.lb-cap span').textContent = title;
+    var f = document.createElement('iframe');
+    f.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1';
+    f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    box.querySelector('.yt-player').appendChild(f);
+    box.hidden = false; box.querySelector('.lb-close').focus();
+  }
+  Array.prototype.forEach.call(frames, function (fr) {
+    var src = fr.getAttribute('src'), m = src.match(/embed\/([\w-]{6,})/); if (!m) return;
+    var title = fr.getAttribute('title') || 'Film', wrap = fr.parentNode;
+    var tall = /9\s*\/\s*16/.test(wrap.getAttribute('style') || '') || /shorts/.test(src);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'yt-card' + (tall ? ' yt-tall' : '');
+    b.innerHTML = '<span class="yt-thumb"><img alt="" loading="lazy" decoding="async"><i aria-hidden="true">&#9654;</i></span>' +
+      '<span class="yt-txt"><b></b><small>Obejrzyj film &middot; YouTube</small></span>';
+    b.querySelector('img').src = 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg';
+    b.querySelector('b').textContent = title;
+    b.addEventListener('click', function () { open(src, title, tall); });
+    // okno filmu miało własny blok z proporcjami - zastępujemy cały blok, inaczej sam iframe
+    if (wrap !== document.body && wrap.children.length === 1 && /aspect-ratio/.test(wrap.getAttribute('style') || '')) wrap.parentNode.replaceChild(b, wrap);
+    else fr.parentNode.replaceChild(b, fr);
+  });
+})();
+
+
 /* Книга: справа страницы листаются (текст делит на колонки браузер), слева статика */
 (function () {
   var fg = document.querySelector('.fg-book'); if (!fg) return;

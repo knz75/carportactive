@@ -2,6 +2,11 @@ import os, math, re, unicodedata
 from layout import *
 from make_realizacje import CASES, CAPTION
 from make_moduly import M
+import json
+try:
+    FILMY = json.load(open("studio/filmy.json", encoding="utf-8"))
+except FileNotFoundError:
+    FILMY = {}
 
 BASE = ("Pruszków", 52.1706, 20.8119)
 TOWNS = [
@@ -54,6 +59,17 @@ def town_page(t):
         f'''      <figure><a href="/realizacje/{c["slug"]}/"><img src="/img/realizacje/{c["imgs"][0]}.jpg" alt="{e(CAPTION[c["imgs"][0]])}" width="800" height="600" loading="lazy" decoding="async"></a><figcaption><a href="/realizacje/{c["slug"]}/" style="color:inherit">{e(c["h1"])}</a><br>{dist_txt(km((lat, lon), CASE_POS[c["slug"]]), name)}</figcaption></figure>''' for c in cases)
     mods = "".join(f'<li><a href="/moduly/{m["slug"]}/">{e(m["h1"])}</a></li>' for m in M)
     nearby = "".join(f'<li><a href="/okolice/{slug(x[0])}/">Wiaty garażowe - {e(x[0])}</a></li>' for x in near)
+    film = FILMY.get(s)
+    film_html = ""
+    if film:
+        vid = film["id"]
+        box = "max-width:360px;aspect-ratio:9/16" if film.get("pion") else "max-width:800px;aspect-ratio:16/9"
+        ttl = f"Montaż wiaty samochodowej {name} - CarportActive"
+        film_html = (f'<section class="sec sec-zinc"><div class="wrap"><div class="narrow">'
+                     f'<h2 class="sec-title">Film: wiaty garażowe - {e(name)}</h2>'
+                     f'<div style="{box};margin:16px auto 0"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" '
+                     f'title="{e(ttl)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen '
+                     f'style="width:100%;height:100%;border:0"></iframe></div></div></div></section>\n\n')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": f"Wiaty garażowe i montaż - {name}", "areaServed": {"@type": "Place", "name": name},
          "provider": {"@type": "Organization", "name": "CarportActive", "url": SITE + "/", "address": {"@type": "PostalAddress", "addressLocality": "Pruszków", "addressCountry": "PL"}}},
@@ -61,6 +77,11 @@ def town_page(t):
             {"@type": "ListItem", "position": 1, "name": "CarportActive", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Obszar działania", "item": SITE + "/okolice/"},
             {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]}
+    if film:
+        ld["@graph"].append({"@type": "VideoObject", "name": f"Montaż wiaty samochodowej {name} - CarportActive",
+                             "description": f"Wiaty garażowe i montaż - {name} i okolice. CarportActive, Pruszków.",
+                             "thumbnailUrl": [f"https://i.ytimg.com/vi/{film['id']}/hqdefault.jpg"],
+                             "uploadDate": film["date"], "embedUrl": f"https://www.youtube.com/embed/{film['id']}"})
     body = f'''{header()}
 <main>
 <section class="art-head">
@@ -72,7 +93,7 @@ def town_page(t):
   </div>
 </section>
 
-<section class="sec">
+{film_html}<section class="sec">
   <div class="wrap">
     <h2 class="sec-title">Najbliższe realizacje</h2>
     <p class="sec-intro">Wiaty, które postawiliśmy najbliżej miejscowości {e(name)}.</p>

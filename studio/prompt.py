@@ -33,13 +33,12 @@ def main():
     a = None if m else artykul(slug)
     if m:
         video = (f"carportactive.pl реклама вят. Камера летит с космоса, пролетает над Польшей, потом знак {m}. "
-                 f"Пролетает к частному дому, где перед гаражом стоит машина под вятой. "
-                 f"В конце слоган: montaż wiaty samochodowej {m}")
-        teksty = [DOMAIN]
+                 f"Пролетает к частному дому, где перед гаражом стоит машина под вятой.")
+        teksty = [f"montaż wiaty samochodowej {m}"]
     elif a:
         video = (f"carportactive.pl реклама вят. Тема ролика: {a['tytul']}. "
                  f"Показать это во дворе частного дома, рядом вята.")
-        teksty = [DOMAIN, a["tytul"]]
+        teksty = [a["tytul"]]
     else:
         sys.exit(f"Не нашёл страницу '{slug}' ни в okolice, ни в poradnik/kolejka")
 
