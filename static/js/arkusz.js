@@ -107,6 +107,43 @@
     return (spanCache[key] = best);
   }
 
+  // ---------- Dobór profilu belek dachu - logika kalkulatora (sklad_profili v8): belka swobodnie podparta,
+  // nośność Wx przy fy = 235 MPa i ugięcie L/200 (obciążenie charakterystyczne). Profile zamknięte EN 10219
+  // (kwadratowe i prostokątne, stojąco). Najmniej: 100 x 100 x 2 - z niego robimy wszystkie belki standardowo. ----------
+  var PROFS = [['20 x 20 x 2',1.08,0.72,0.72],['25 x 25 x 2',1.39,1.23,1.54],['20 x 20 x 3',1.48,0.88,0.88],['40 x 20 x 2',1.7,2.09,4.18],['30 x 30 x 2',1.7,1.86,2.8],['25 x 25 x 3',1.95,1.56,1.95],['50 x 30 x 2',2.33,3.9,9.75],['40 x 40 x 2',2.33,3.54,7.07],['40 x 20 x 3',2.42,2.75,5.51],['30 x 30 x 3',2.42,2.45,3.67],['60 x 30 x 2',2.65,5.12,15.35],['60 x 40 x 2',2.96,6.24,18.72],['50 x 50 x 2',2.96,5.74,14.36],['50 x 30 x 3',3.36,5.32,13.3],['40 x 40 x 3',3.36,4.81,9.62],['80 x 40 x 2',3.59,9.48,37.9],['60 x 60 x 2',3.59,8.48,25.45],['60 x 30 x 3',3.84,7.06,21.18],['80 x 60 x 2',4.22,12.52,50.07],['100 x 40 x 2',4.22,13.25,66.23],['70 x 70 x 2',4.22,11.75,41.14],['60 x 40 x 3',4.31,8.69,26.06],['40 x 40 x 4',4.31,5.8,11.6],['50 x 50 x 3',4.31,7.98,19.94],['100 x 50 x 2',4.53,15.17,75.83],['100 x 60 x 2',4.84,17.09,85.44],['80 x 80 x 2',4.84,15.56,62.24],['80 x 40 x 3',5.25,13.37,53.47],['60 x 60 x 3',5.25,11.94,35.82],['90 x 90 x 2',5.47,19.9,89.55],['60 x 40 x 4',5.56,10.73,32.19],['50 x 50 x 4',5.56,9.83,24.56],['100 x 60 x 2.5',6.0,20.88,104.41],['100 x 100 x 2',6.1,24.77,123.86],['80 x 60 x 3',6.19,17.82,71.26],['100 x 40 x 3',6.19,18.85,94.25],['70 x 70 x 3',6.19,16.7,58.46],['100 x 50 x 3',6.66,21.67,108.37],['50 x 50 x 5',6.73,11.33,28.32],['80 x 40 x 4',6.82,16.74,66.95],['60 x 60 x 4',6.82,14.92,44.75],['100 x 60 x 3',7.13,24.5,122.48],['80 x 80 x 3',7.13,22.27,89.06],['100 x 100 x 2.5',7.57,30.39,151.96],['80 x 60 x 4',8.07,22.52,90.07],['100 x 40 x 4',8.07,23.81,119.07],['120 x 60 x 3',8.07,31.98,191.87],['70 x 70 x 4',8.07,21.08,73.76],['90 x 90 x 3',8.07,28.63,128.83],['60 x 60 x 5',8.3,17.45,52.35],['100 x 50 x 4',8.7,27.5,137.52],['120 x 80 x 3',9.02,38.82,232.94],['100 x 100 x 3',9.02,35.79,178.96],['100 x 60 x 4',9.33,31.19,155.96],['80 x 80 x 4',9.33,28.3,113.2],['70 x 70 x 5',9.87,24.91,87.18],['140 x 80 x 3',9.96,48.31,338.14],['120 x 60 x 4',10.59,40.94,245.62],['90 x 90 x 4',10.59,36.59,164.65],['100 x 50 x 5',10.65,32.69,163.44],['160 x 80 x 3',10.9,58.59,468.72],['120 x 120 x 3',10.9,52.52,315.09],['150 x 100 x 3',11.37,61.99,464.94],['100 x 60 x 5',11.44,37.2,186.02],['80 x 80 x 5',11.44,33.7,134.78],['120 x 80 x 4',11.84,49.91,299.47],['100 x 100 x 4',11.84,45.95,229.73],['140 x 140 x 3',12.78,72.44,507.09],['120 x 60 x 5',13.01,49.1,294.57],['90 x 90 x 5',13.01,43.82,197.18],['140 x 80 x 4',13.1,62.32,436.26],['80 x 80 x 6',13.46,38.49,153.96],['160 x 80 x 4',14.35,75.8,606.42],['120 x 120 x 4',14.35,67.86,407.16],['120 x 80 x 5',14.58,60.12,360.74],['100 x 100 x 5',14.58,55.27,276.36],['150 x 100 x 4',14.98,80.3,602.25],['140 x 80 x 5',16.15,75.35,527.43],['180 x 100 x 4',16.87,104.12,937.05],['140 x 140 x 4',16.87,94.04,658.27],['100 x 100 x 6',17.22,63.8,319.01],['160 x 80 x 5',17.72,91.91,735.26],['120 x 120 x 5',17.72,82.18,493.07],['200 x 100 x 4',18.12,121.33,1213.31],['150 x 150 x 4',18.12,108.73,815.44],['150 x 100 x 5',18.5,97.48,731.12],['160 x 160 x 4',19.38,124.48,995.85],['180 x 100 x 5',20.86,126.82,1141.34],['140 x 140 x 5',20.86,114.42,800.93],['160 x 80 x 6',20.99,106.94,855.49],['120 x 120 x 6',20.99,95.51,573.05],['150 x 100 x 6',21.93,113.57,851.79],['200 x 100 x 5',22.43,148.05,1480.51],['150 x 150 x 5',22.43,132.54,994.03],['200 x 120 x 5',24.0,167.06,1670.62],['160 x 160 x 5',24.0,151.98,1215.86],['180 x 100 x 6',24.76,148.24,1334.19],['140 x 140 x 6',24.76,133.62,935.31],['200 x 100 x 6',26.64,173.39,1733.85],['150 x 150 x 6',26.64,155.07,1163.01],['120 x 120 x 8',26.84,115.94,695.64],['180 x 180 x 5',27.14,194.89,1754.0],['200 x 120 x 6',28.53,195.96,1959.62],['160 x 160 x 6',28.53,178.11,1424.84],['200 x 200 x 5',30.28,243.13,2431.28],['140 x 140 x 8',31.86,164.68,1152.74],['180 x 180 x 6',32.3,229.01,2061.1],['200 x 100 x 8',34.38,214.62,2146.21],['150 x 150 x 8',34.38,192.4,1443.0],['250 x 150 x 6',36.06,314.66,3933.28],['200 x 200 x 6',36.06,286.32,2863.17],['200 x 120 x 8',36.89,244.01,2440.12],['160 x 160 x 8',36.89,221.94,1775.51],['180 x 180 x 8',41.91,287.73,2589.55],['150 x 150 x 10',41.94,226.44,1698.33],['250 x 150 x 8',46.94,397.68,4971.06],['200 x 200 x 8',46.94,362.04,3620.45],['200 x 200 x 10',57.64,433.48,4334.75]];   // [nazwa, kg/m, Wx cm3, Ix cm4], od najlżejszego
+  var BASE_PROF = (function () { for (var q = 0; q < PROFS.length; q++) if (PROFS[q][0] === '100 x 100 x 2') return PROFS[q]; })();
+  // q_trib: szerokość zbierania obciążenia [m], L: rozpiętość [mm]
+  function beamProfile(trib, L) {
+    var M = QD * trib * Math.pow(L / 1000, 2) / 8;                 // kNm
+    var Wreq = M * 1e6 / 235 / 1000;                                 // cm3
+    var Ireq = 5 * QK * trib * Math.pow(L, 3) * 200 / (384 * 210000) / 1e4;   // cm4
+    if (BASE_PROF[2] >= Wreq && BASE_PROF[3] >= Ireq) return BASE_PROF;
+    for (var q = 0; q < PROFS.length; q++) if (PROFS[q][2] >= Wreq && PROFS[q][3] >= Ireq) return PROFS[q];
+    return PROFS[PROFS.length - 1];
+  }
+  // belki dachu: poprzeczki (między rzędami podłużnic) i podłużnice w osiach środkowych słupów przednich
+  function roofBeams(st) {
+    var out = [], step = Lmax() / (st.n - 1) / 1000, gap = S.w / (st.fx.length - 1), q;   // step [m], gap [mm]
+    for (q = 0; q < st.n; q++) {
+      var trib = (q === 0 || q === st.n - 1) ? step / 2 : step, p = beamProfile(trib, gap);
+      out.push({ kind: 'cross', prof: p, len: st.purlinLen, kg: p[1] * st.purlinLen / 1000 });
+    }
+    st.rows.forEach(function (r) {
+      var p = (r.x === 0 || r.x === S.w) ? BASE_PROF : beamProfile(gap / 1000, r.len);   // boczne leżą na słupach co 2,2 m
+      out.push({ kind: 'long', prof: p, len: r.len, kg: p[1] * r.len / 1000 });
+    });
+    return out;
+  }
+  // stal ponad standard (gdyby wszystko było ze 100 x 100 x 2), kg
+  function extraSteel(st) {
+    var m = 0; roofBeams(st).forEach(function (b) { m += b.kg - BASE_PROF[1] * b.len / 1000; }); return m;
+  }
+  function beamNames(st, kind) {
+    var seen = {}, out = [];
+    roofBeams(st).forEach(function (b) { if (b.kind === kind && !seen[b.prof[0]]) { seen[b.prof[0]] = 1; out.push(b.prof[0]); } });
+    return out.join(' / ') + ' mm';
+  }
+
   // ---------- Konstrukcja: rzędy słupów, słupy, poprzeczki - wszystko liczone z wymiarów ----------
   function Lmax() { return Math.max(S.l, S.lr); }
   function Lmin() { return Math.min(S.l, S.lr); }
@@ -711,7 +748,7 @@
   // Masa stali - orientacyjnie: wszystkie profile 100 x 100 x 2 (ok. 6,15 kg/m), słupy = wysokość + ok. 25 cm pod kostką
   var KG_M = 6.15;
   function steelMass(st) {
-    var m = KG_M * (st.nPosts * (S.h + EMBED) + st.longLen + st.n * st.purlinLen) / 1000;
+    var m = KG_M * (st.nPosts * (S.h + EMBED) + st.longLen + st.n * st.purlinLen) / 1000 + extraSteel(st);
     return Math.round(m / 10) * 10;
   }
   // Blacha T55P 0,50 mm z filcem - jak w kalkulatorze (sklad_profili): 0,049 kN/m2 -> kg/m2 + filc 0,4 kg/m2;
@@ -738,7 +775,7 @@
   }
   // masa wiaty razem: konstrukcja stalowa + blacha dachu + ściany + maskownica
   function totalMass(st) {
-    var m = KG_M * (st.nPosts * (S.h + EMBED) + st.longLen + st.n * st.purlinLen) / 1000 + SHEET_KG * roofSheetArea() + WALL_KG * wallArea(st) + maskMass();
+    var m = KG_M * (st.nPosts * (S.h + EMBED) + st.longLen + st.n * st.purlinLen) / 1000 + extraSteel(st) + SHEET_KG * roofSheetArea() + WALL_KG * wallArea(st) + maskMass();
     return Math.round(m / 10) * 10;
   }
   function wallCount(st) { var n = 0; st.closed.forEach(function (c) { if (c.kind !== 'gate') n++; }); return n; }
@@ -746,22 +783,48 @@
   // Cena orientacyjna przy innych wymiarach: prosta dopasowana do trzech pewnych cen (zł = A + B * m2, metoda najmniejszych kwadratów),
   // ściany (przęsła żaluzjowe, ściany pomieszczenia i garażu) 550 zł/m2 (górna granica cen sekcji na rynku); bramy i drzwi - osobno
   var WALL_ZL = 550;
+  // cena orientacyjna = prosta przez trzy pewne ceny (bez stali ponad standard) + stal ponad standard 100 x 100 x 2
+  // (cięższe poprzeczki i podłużnice dobrane jak w kalkulatorze profili) po 15 zł netto za kg gotowej stali
+  // (stal, ocynk, malowanie, spawanie) + VAT 23%. W cenie 6 x 6 m cięższe poprzeczki już są - odejmujemy je, zanim policzymy prostą.
+  var STEEL_ZL_KG = 15 * 1.23;
+  function baseExtraKg(k2) {
+    var keep = { w: S.w, l: S.l, lr: S.lr, h: S.h, opt: S.opt }, d = k2.split('x');
+    S.h = 2700; S.opt = {}; S.w = +d[0]; S.l = S.lr = +d[1];
+    var kg = extraSteel(structure());
+    S.w = keep.w; S.l = keep.l; S.lr = keep.lr; S.h = keep.h; S.opt = keep.opt;
+    return kg;
+  }
   var FIT = (function () {
-    var pts = Object.keys(PRICES).map(function (k2) { var d = k2.split('x'); return [d[0] * d[1] / 1e6, +PRICES[k2].replace(/\s/g, '')]; });
+    var pts = Object.keys(PRICES).map(function (k2) {
+      var d = k2.split('x');
+      return [d[0] * d[1] / 1e6, +PRICES[k2].replace(/\s/g, '') - baseExtraKg(k2) * STEEL_ZL_KG];
+    });
     var mx = 0, my = 0, sxy = 0, sxx = 0;
     pts.forEach(function (p) { mx += p[0] / pts.length; my += p[1] / pts.length; });
     pts.forEach(function (p) { sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) * (p[0] - mx); });
     var b = sxy / sxx; return { a: my - b * mx, b: b };
   })();
   function baseFit(m2) { return FIT.a + FIT.b * m2; }
+  function steelExtraZl(st) { return extraSteel(st) * STEEL_ZL_KG; }
+  // najcięższy pojedynczy element dachu (kg); w 6 x 6 m to ok. 65 kg - do tej granicy dwie osoby, dalej dopłata
+  var HEAVY_KG = 70, HEAVY2_KG = 150, HEAVY_ZL = 5000, HEAVY2_ZL = 10000;
+  function heaviestKg(st) { var m = 0; roofBeams(st).forEach(function (b) { if (b.kg > m) m = b.kg; }); return m; }
   function zl(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   // cena: dokładna dla rozmiaru bazowego bez dodatków, inaczej orientacyjna (z gwiazdką)
   function priceOf(st) {
     var extras = S.opt.shed || S.opt.garage || st.closed.length > 0;
     var exact = (S.h === 2700 && S.l === S.lr && st.fx.length === 2) ? PRICES[S.w + 'x' + S.l] : null;  // rozmiar bazowy
     if (exact && !extras) return { exact: true, text: exact + ' zł brutto' };
-    var base = exact ? +exact.replace(/\s/g, '') : baseFit(S.w * (S.l + S.lr) / 2 / 1e6);
-    return { exact: false, text: 'ok. ' + zl(Math.round((base + WALL_ZL * wallArea(st)) / 100) * 100) + ' zł*' };
+    var m2 = S.w * (S.l + S.lr) / 2 / 1e6;
+    var base = exact ? +exact.replace(/\s/g, '') : baseFit(m2) + steelExtraZl(st);
+    var sum = base + WALL_ZL * wallArea(st), hv = heaviestKg(st);
+    // duże wiaty: element cięższy niż w 6 x 6 m nie da się już spokojnie podnieść we dwóch - wolniejsza praca,
+    // podnośnik, rusztowanie, dłuższy montaż. Pokazujemy tylko dolną granicę ceny ("powyżej"), zaokrągloną w dół do 5 000 zł.
+    if (hv > HEAVY_KG) {
+      sum += hv > HEAVY2_KG ? HEAVY2_ZL : HEAVY_ZL;
+      return { exact: false, heavy: true, text: 'powyżej ' + zl(Math.floor(sum / 5000) * 5000) + ' zł*' };
+    }
+    return { exact: false, text: 'ok. ' + zl(Math.round(sum / 100) * 100) + ' zł*' };
   }
   function setK(key, v) { document.querySelectorAll('[data-k="' + key + '"]').forEach(function (e2) { e2.textContent = v; }); }
   function fillStamp(st) {
@@ -775,7 +838,7 @@
     var pq = priceOf(st), pr = pq.exact;
     setK('price', pq.text);
     var note = document.querySelector('[data-k="pricenote"]');
-    if (note) { note.hidden = false; note.textContent = pr ? '*Bez fundamentów i montażu.' : '*Cena orientacyjna.'; }
+    if (note) { note.hidden = false; note.textContent = pr ? '*Bez fundamentów i montażu.' : pq.heavy ? '*Duża wiata: ciężkie belki dachu (ok. ' + Math.round(heaviestKg(st) / 5) * 5 + ' kg jedna) - dokładną cenę podamy po pomiarze.' : '*Cena orientacyjna.'; }
     var m2 = S.w * (S.l + S.lr) / 2 / 1e6;
     setK('permit', m2 <= 50 ? 'Do 50 m² bez pozwolenia i zgłoszenia**' : 'Powyżej 50 m² (' + m2f(m2) + ') - zasady sprawdź w urzędzie**');
     // Uwagi pod rysunkiem: opis aktualnej wiaty (to samo co w wycenie)
@@ -787,7 +850,9 @@
     setK('n-dims', S.w + ' × ' + (S.l === S.lr ? S.l : S.l + '/' + S.lr) + ' × ' + S.h + ' mm');
     setK('n-area', m2f(S.w * (S.l + S.lr) / 2 / 1e6));
     setK('n-posts', st.nPosts + ' szt.');
-    setK('n-purlins', st.n + ' szt.');
+    setK('n-purlins', st.n + ' szt. (' + beamNames(st, 'cross') + ')');
+    var mid = st.rows.length > 2 ? beamNames({ rows: st.rows.slice(1, -1), n: 0, fx: st.fx, purlinLen: 0 }, 'long') : '';
+    setK('n-longs', mid ? ', podłużnica środkowa ' + mid : '');
     setK('n-gut', S.opt.gut ? ', rynna i rura spustowa Ø90 za słupem' : ', bez rynny');
     setK('n-equip', eq.length ? eq.join(', ') : 'bez ścian');
     document.querySelectorAll('.st-code, .g-extra span').forEach(function (e2) { e2.textContent = code; });
@@ -965,7 +1030,7 @@
       ['Wymiary (szer. × dł. × wys.)', dims],
       ['Powierzchnia', m2f(S.w * (S.l + S.lr) / 2 / 1e6)],
       ['Słupy 100 × 100 mm', st.nPosts + ' szt.'],
-      ['Poprzeczki dachu', st.n + ' szt.'],
+      ['Poprzeczki dachu', st.n + ' szt., ' + beamNames(st, 'cross')],
       ['Dach', 'blacha T55, spadek 2°'],
       ['Rynna i rura spustowa', o.gut ? 'tak' : 'nie'],
       ['Ściany', nWalls ? nWalls + ' szt., ' + m2f(wa) : 'nie'],
