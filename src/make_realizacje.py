@@ -63,15 +63,29 @@ CASES = [
  dict(slug="domek-narzedziowy-konstancin-jeziorna", town="Konstancin-Jeziorna", spis="Konstancin-Jeziorna - domek", h1="Domek narzędziowy z blachy falistej - Konstancin-Jeziorna",
       lead="Domek narzędziowy 3 x 4 m z dachem jednospadowym, postawiony przy domu. Ściany z blachy falistej w kolorze antracyt, od środka jasne. "
            "U tego samego klienta stoi nasza wiata przelotowa z bramami z przodu i z tyłu.",
-      imgs=["r15-domek-narzedziowy-konstancin", "r16-domek-narzedziowy-pod-dachem", "r17-blacha-falista-detal", "z02-wiata-przelotowa-dwie-bramy"],
+      imgs=["r15-domek-narzedziowy-konstancin", "r16-domek-narzedziowy-pod-dachem", "r17-blacha-falista-detal",
+            "r18-domek-wieczorem-otwarte-drzwi", "r19-domek-polki-na-listwach", "r20-domek-wnetrze-polki",
+            "r21-domek-polki-i-drzwi", "r22-domek-przy-scianie-domu", "r23-domek-dach-z-rynna", "z02-wiata-przelotowa-dwie-bramy"],
       done=["Domek narzędziowy 3 x 4 m z dachem jednospadowym", "Dach z blachy trapezowej T55 z powłoką antykondensacyjną",
-            "Ściany z blachy falistej, od środka jasne", "Drzwi zewnętrzne", "Rynna i rura spustowa"],
-      note="W trakcie (11.2026): wzmocnienia ścian i system półek na listwach ściennych z wieszakami - 3 rzędy półek.",
-      film=dict(id="OJ8rwUh7tHQ", pion=True, date="2026-12-06", title="Nowoczesny domek narzędziowy - realizacja Konstancin-Jeziorna"),
+            "Ściany z blachy falistej, od środka jasne", "Drzwi zewnętrzne", "Rynna i rura spustowa",
+            "Wzmocnienia ścian i system półek na listwach ściennych z wieszakami - 3 rzędy półek"],
+      films=[dict(id="OJ8rwUh7tHQ", pion=True, date="2026-12-06", label="Było: domek przed wykończeniem wnętrza",
+                  title="Nowoczesny domek narzędziowy - realizacja Konstancin-Jeziorna"),
+             dict(id="D0rHwKa0OhM", pion=True, date="2026-12-10", label="Jest: gotowy domek z półkami i wieszakami",
+                  title="Domek narzędziowy z blachy falistej 3x4 m - Konstancin-Jeziorna")],
       module=None),
 ]
 
 CAPTION = {f: c for f, c, s in ALL}
+# zdjęcia tylko na stronie realizacji (nie w galerii /realizacje/)
+CAPTION.update({
+    "r18-domek-wieczorem-otwarte-drzwi": "Domek wieczorem, otwarte drzwi, w środku półki - Konstancin-Jeziorna",
+    "r19-domek-polki-na-listwach": "Półki na listwach ściennych, 3 rzędy - Konstancin-Jeziorna",
+    "r20-domek-wnetrze-polki": "Wnętrze domku: półki wzdłuż dwóch ścian - Konstancin-Jeziorna",
+    "r21-domek-polki-i-drzwi": "Półki i drzwi od środka - Konstancin-Jeziorna",
+    "r22-domek-przy-scianie-domu": "Domek przy ścianie domu - Konstancin-Jeziorna",
+    "r23-domek-dach-z-rynna": "Dach z rynną i ściana z blachy falistej - Konstancin-Jeziorna",
+})
 
 def contact(town):
     return f'''<section class="sec sec-dark" id="kontakt">
@@ -110,13 +124,15 @@ def case_page(c):
                material="Realizacja u klienta. Stal S235, profile 100 × 100 mm",
                big_label="Miejscowość", big_value=e(c["town"]))
     note = f'<p class="note">{e(c["note"])}</p>' if c.get("note") else ""
-    film = c.get("film")
+    films = c.get("films") or ([c["film"]] if c.get("film") else [])
     film_html = ""
-    if film:
-        box = "max-width:360px;aspect-ratio:9/16" if film.get("pion") else "max-width:800px;aspect-ratio:16/9"
-        film_html = (f'<h2>Film</h2><div style="{box};margin:16px auto 0"><iframe src="https://www.youtube-nocookie.com/embed/{film["id"]}?rel=0" '
-                     f'title="{e(film["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen '
-                     f'style="width:100%;height:100%;border:0"></iframe></div>')
+    if films:
+        for f in films:
+            box = "max-width:360px;aspect-ratio:9/16" if f.get("pion") else "max-width:800px;aspect-ratio:16/9"
+            film_html += (f'<div style="{box};margin:16px auto 0"><iframe src="https://www.youtube-nocookie.com/embed/{f["id"]}?rel=0" '
+                          f'title="{e(f.get("label") or f["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen '
+                          f'style="width:100%;height:100%;border:0"></iframe></div>')
+        film_html = ("<h2>Film: było - jest</h2>" if len(films) > 1 else "<h2>Film</h2>") + film_html
     text = (f'<p class="page-title" aria-hidden="true">{e(c["h1"])}</p><p class="page-lead">{e(c["lead"])}</p>{film_html}'
             f'<h2>Co zrobiliśmy</h2><ol class="spec-list">{done}</ol>{note}{mod}{town_link(c)}')
     spis = spis_list("Realizacje", [(f"/realizacje/{o['slug']}/", o.get("spis", o["town"]), f"R{n}", None) for n, o in enumerate(CASES, 1)],
@@ -127,11 +143,11 @@ def case_page(c):
         {"@type": "ListItem", "position": 1, "name": "CarportActive", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Realizacje", "item": SITE + "/realizacje/"},
         {"@type": "ListItem", "position": 3, "name": c["h1"], "item": url}]}
-    if film:
-        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"},
-              {"@type": "VideoObject", "name": film["title"], "description": c["lead"],
-               "thumbnailUrl": [f"https://i.ytimg.com/vi/{film['id']}/hqdefault.jpg"],
-               "uploadDate": film["date"], "embedUrl": f"https://www.youtube.com/embed/{film['id']}"}]}
+    if films:
+        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}] + [
+              {"@type": "VideoObject", "name": f["title"], "description": c["lead"],
+               "thumbnailUrl": [f"https://i.ytimg.com/vi/{f['id']}/hqdefault.jpg"],
+               "uploadDate": f["date"], "embedUrl": f"https://www.youtube.com/embed/{f['id']}"} for f in films]}
     docs = contact_doc(f"Chcesz podobną wiatę? Montujemy w całej Polsce, także w okolicy miejscowości {c['town']}. Napisz, jaki rozmiar Cię interesuje i gdzie ma stanąć wiata. Odezwiemy się w ciągu 24 godzin.")
     body = sheet_layout("realizacje", code, st, docs, f"/realizacje/{c['slug']}/", text=text, spis=spis,
                         photos=photo_stack(items, "Zdjęcia realizacji"))

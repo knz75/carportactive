@@ -74,8 +74,14 @@ def update_module_pages(arts):
 
 def sitemap(arts):
     today = datetime.date.today().isoformat()
-    extra = sorted(f"/{sec}/" + os.path.basename(os.path.dirname(x)) + "/" for sec in ("realizacje", "okolice", "inspiracje", "zadaszenia") for x in glob.glob(os.path.join(STATIC, sec, "*", "index.html")))
-    rows = [f"  <url><loc>{SITE}{u}</loc></url>" for u in BASE_URLS + extra]
+    # strony z generatorów src/ (realizacje, miasta itd.): data ostatniej przebudowy pliku = lastmod
+    extra = sorted((f"/{sec}/" + os.path.basename(os.path.dirname(x)) + "/",
+                    datetime.date.fromtimestamp(os.path.getmtime(x)).isoformat())
+                   for sec in ("realizacje", "okolice", "inspiracje", "zadaszenia")
+                   for x in glob.glob(os.path.join(STATIC, sec, "*", "index.html"))
+                   if 'name="robots" content="noindex' not in open(x, encoding="utf-8").read())  # noindex nie idzie do sitemap
+    rows = [f"  <url><loc>{SITE}{u}</loc></url>" for u in BASE_URLS]
+    rows += [f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in extra]
     if arts:
         rows.append(f"  <url><loc>{SITE}/poradnik/</loc><lastmod>{today}</lastmod></url>")
         rows += [f"  <url><loc>{SITE}/poradnik/{a['adres']}/</loc><lastmod>{a['wydano']}</lastmod></url>" for a in arts]
