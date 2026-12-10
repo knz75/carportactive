@@ -19,6 +19,8 @@ ALL = [
  ("r15-domek-narzedziowy-konstancin", "Domek narzędziowy z blachy falistej - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
  ("r16-domek-narzedziowy-pod-dachem", "Pod dachem domku: od środka jasna blacha - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
  ("r17-blacha-falista-detal", "Ściana z blachy falistej w kolorze antracyt - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
+ ("r24-garaz-falenica-front", "Garaż z płyt warstwowych 6 x 6 m z bramą segmentową - Warszawa-Falenica", "garaz-warszawa-falenica"),
+ ("r25-garaz-falenica-otwarta-brama", "Garaż z płyt warstwowych z otwartą bramą i oświetleniem - Warszawa-Falenica", "garaz-warszawa-falenica"),
  ("z03-wiata-zamknieta-z-brama-segmentowa", "Zamknięta wiata z bramą segmentową i ścianą z żaluzji", None),
  ("z02-wiata-przelotowa-dwie-bramy", "Wiata przelotowa z bramą z przodu i z tyłu - Konstancin-Jeziorna", "domek-narzedziowy-konstancin-jeziorna"),
  ("r14-zadaszenie-tarasu", "Zadaszenie tarasu w kolorze dopasowanym do domu", None),
@@ -74,6 +76,21 @@ CASES = [
              dict(id="D0rHwKa0OhM", pion=True, date="2026-12-10", label="Jest: gotowy domek z półkami i wieszakami",
                   title="Domek narzędziowy z blachy falistej 3x4 m - Konstancin-Jeziorna")],
       module=None),
+ dict(slug="garaz-warszawa-falenica", town="Warszawa", map_label="Falenica", spis="Warszawa-Falenica - garaż", h1="Garaż z płyt warstwowych 6 x 6 m - Warszawa-Falenica",
+      lead="Garaż 6 x 6 m zbudowany na stalowej konstrukcji wiaty z profili 100 x 100 mm i obłożony płytą warstwową 60 mm w kolorze antracyt. "
+           "Brama segmentowa z napędem Hörmann, drzwi boczne z wąskim oknem, oświetlenie w środku i na elewacji. "
+           "Robimy takie garaże pod klucz: bramę, okna i drzwi można kupić osobno, a my je montujemy.",
+      imgs=["r24-garaz-falenica-front", "r25-garaz-falenica-otwarta-brama", "r26-garaz-falenica-oswietlenie", "r27-garaz-falenica-bok",
+            "r28-garaz-falenica-drzwi-okno", "r29-garaz-falenica-od-drogi", "r30-garaz-falenica-brama-od-srodka",
+            "r31-garaz-falenica-naped-hormann", "r32-garaz-falenica-plyta-detal"],
+      done=["Konstrukcja stalowa jak w wiacie, profile 100 x 100 mm", "Ściany i dach z płyty warstwowej 60 mm",
+            "Montaż bramy segmentowej z napędem Hörmann", "Montaż drzwi bocznych i wąskiego okna",
+            "Montaż oświetlenia: 16 punktów w środku i lampy na elewacji. Oprawy wybrał i kupił klient",
+            "Rynna i rura spustowa",
+            "Kostka brukowa: rozebrana w miejscach słupów i ułożona z powrotem (wyceniamy osobno)"],
+      note="Montaż całości zajął 7 dni roboczych. Koszt montażu w tej realizacji: ok. 8-9 tys. zł*. "
+           "*Kwota orientacyjna, bez materiałów. Każdy garaż wyceniamy indywidualnie.",
+      module=("/moduly/zamknieta-wiata/", "Zamknięta wiata")),
 ]
 
 CAPTION = {f: c for f, c, s in ALL}
@@ -85,6 +102,13 @@ CAPTION.update({
     "r21-domek-polki-i-drzwi": "Półki i drzwi od środka - Konstancin-Jeziorna",
     "r22-domek-przy-scianie-domu": "Domek przy ścianie domu - Konstancin-Jeziorna",
     "r23-domek-dach-z-rynna": "Dach z rynną i ściana z blachy falistej - Konstancin-Jeziorna",
+    "r26-garaz-falenica-oswietlenie": "Otwarta brama i lampy na elewacji garażu - Warszawa-Falenica",
+    "r27-garaz-falenica-bok": "Garaż z płyt warstwowych od strony działki - Warszawa-Falenica",
+    "r28-garaz-falenica-drzwi-okno": "Drzwi boczne i wąskie okno w ścianie z płyty - Warszawa-Falenica",
+    "r29-garaz-falenica-od-drogi": "Garaż przy drodze, za nim dom - Warszawa-Falenica",
+    "r30-garaz-falenica-brama-od-srodka": "Brama segmentowa od środka garażu - Warszawa-Falenica",
+    "r31-garaz-falenica-naped-hormann": "Napęd bramy Hörmann pod dachem z płyty - Warszawa-Falenica",
+    "r32-garaz-falenica-plyta-detal": "Narożnik garażu: płyta warstwowa i obróbka - Warszawa-Falenica",
 })
 
 def contact(town):
@@ -225,19 +249,19 @@ def mazowsze_map(case_idx):
     # realizacje (podpisy rozsunięte ręcznie, żeby się nie nakładały)
     LBL = {"wiata-warszawa": (34, -40, "start"), "wiata-serock": (44, 18, "start"), "wiata-konstancin-jeziorna": (44, -16, "start"),
            "wiata-otwock-maly": (44, 58, "start"), "wiata-piskorka": (0, 86, "middle"), "wiata-chrzanow-maly": (-40, 2, "end"),
-           "wiata-zyrardow": (-30, 72, "end")}
+           "wiata-zyrardow": (-30, 72, "end"), "garaz-warszawa-falenica": (40, -34, "start")}
     seen = set()
     for c in CASES:
         # kilka realizacji w jednej miejscowości - na mapie jeden punkt (pierwsza z nich), reszta w spisie
-        if c["town"] in seen:
-            continue
-        seen.add(c["town"])
         la, lo = CASE_POS[c["slug"]]
+        if (la, lo) in seen:
+            continue
+        seen.add((la, lo))
         x, y = X(lo), Y(la)
         dx, dy, an = LBL.get(c["slug"], (40, 16, "start"))
         o.append(f'<a class="m-case" href="/realizacje/{c["slug"]}/" data-i="{case_idx[c["slug"]]}"><title>{e(c["h1"])}</title>'
                  f'<circle class="m-halo" cx="{x}" cy="{y}" r="38"/><circle cx="{x}" cy="{y}" r="22"/>'
-                 f'<text x="{x + dx}" y="{y + dy}" text-anchor="{an}">{e(c["town"])}</text></a>')
+                 f'<text x="{x + dx}" y="{y + dy}" text-anchor="{an}">{e(c.get("map_label", c["town"]))}</text></a>')
     o.append('</g>')
     # legenda (lewy górny róg)
     lx, ly = 40, 40
