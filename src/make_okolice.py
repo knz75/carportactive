@@ -29,6 +29,72 @@ CASE_POS = {"wiata-warszawa": (52.2297, 21.0122), "wiata-piskorka": (51.990, 21.
             "wiata-otwock-maly": (52.035, 21.255), "wiata-chrzanow-maly": (52.100, 20.660),
             "wiata-konstancin-jeziorna": (52.0931, 21.1166), "domek-narzedziowy-konstancin-jeziorna": (52.0931, 21.1166), "wiata-zyrardow": (52.0490, 20.4460)}
 
+# Powiat i siedziba starostwa (zgłoszenie budowy) - dane administracyjne, sprawdzone 10.12.2026
+POWIATY = {
+    "pruszkowski": ("Pruszkowie", ["Pruszków", "Piastów", "Brwinów", "Michałowice", "Raszyn", "Nadarzyn"]),
+    "warszawski zachodni": ("Ożarowie Mazowieckim", ["Ożarów Mazowiecki", "Błonie", "Stare Babice", "Izabelin", "Łomianki", "Leszno", "Kampinos"]),
+    "grodziski": ("Grodzisku Mazowieckim", ["Grodzisk Mazowiecki", "Milanówek", "Jaktorów"]),
+    "piaseczyński": ("Piasecznie", ["Piaseczno", "Lesznowola", "Konstancin-Jeziorna", "Prażmów", "Góra Kalwaria", "Tarczyn"]),
+    "otwocki": ("Otwocku", ["Józefów", "Otwock", "Karczew"]),
+    "wołomiński": ("Wołominie", ["Marki", "Ząbki", "Zielonka", "Kobyłka", "Wołomin", "Radzymin"]),
+    "miński": ("Mińsku Mazowieckim", ["Sulejówek", "Halinów"]),
+    "legionowski": ("Legionowie", ["Legionowo", "Jabłonna", "Serock"]),
+    "nowodworski": ("Nowym Dworze Mazowieckim", ["Nowy Dwór Mazowiecki"]),
+    "żyrardowski": ("Żyrardowie", ["Żyrardów", "Mszczonów"]),
+    "grójecki": ("Grójcu", ["Grójec"]),
+    "sochaczewski": ("Sochaczewie", ["Sochaczew"]),
+}
+POWIAT_OF = {t: (p, seat) for p, (seat, ts) in POWIATY.items() for t in ts}
+
+# Lokalne uwarunkowania - tylko sprawdzone (strony gmin, parków krajobrazowych, rozporządzenia)
+_CHPK = ("Część gminy leży w Chojnowskim Parku Krajobrazowym (lasy chojnowskie, dolina Jeziorki). "
+         "Jeśli działka jest w parku albo tuż przy nim, zapytaj w urzędzie, czy plan miejscowy nie stawia dodatkowych warunków.")
+_MPK = ("Część gminy leży w Mazowieckim Parku Krajobrazowym. "
+        "Przy działce w parku albo na jego skraju warto zapytać w urzędzie o dodatkowe warunki zabudowy.")
+_KPN = ("Gmina graniczy z Kampinoskim Parkiem Narodowym, a część jej terenów leży w parku lub w jego otulinie. "
+        "Przy takich działkach plany miejscowe bywają bardziej restrykcyjne - zapytaj w urzędzie, zanim zamówisz wiatę.")
+LOCAL = {
+    "Konstancin-Jeziorna": ("Konstancin-Jeziorna to uzdrowisko - prawie cała gmina leży w strefach ochrony uzdrowiskowej. "
+                            "Gmina ma też własne zasady dla ogrodzeń: zamiast pełnych płotów - ażurowe, z prześwitami, "
+                            "tak żeby mogły przejść małe zwierzęta, np. jeże i wiewiórki. Jeśli wiata ma mieć ściany przy granicy działki "
+                            "albo łączyć się z ogrodzeniem, zapytaj o to w urzędzie. " + _CHPK),
+    "Piaseczno": _CHPK, "Góra Kalwaria": _CHPK, "Prażmów": _CHPK, "Tarczyn": _CHPK,
+    "Józefów": _MPK, "Otwock": _MPK, "Karczew": _MPK,
+    "Izabelin": _KPN, "Stare Babice": _KPN, "Łomianki": _KPN, "Leszno": _KPN, "Kampinos": _KPN,
+    "Żyrardów": ("Centrum Żyrardowa to XIX-wieczna osada fabryczna - Pomnik Historii i zabytek wpisany do rejestru. "
+                 "Jeśli działka leży w jej obrębie, prace budowlane, także wiatę, trzeba uzgodnić z konserwatorem zabytków."),
+    "Warszawa": ("W dzielnicach Wawer i Wesoła część terenów leży w Mazowieckim Parku Krajobrazowym - tam warto dopytać o dodatkowe warunki."),
+}
+
+def urzad_html(name):
+    """Sekcja: gdzie i o co zapytać w urzędzie przed montażem wiaty."""
+    if name == "Warszawa":
+        where = ("Warszawa jest miastem na prawach powiatu. Plan miejscowy dla działki sprawdzisz w miejskim serwisie mapowym "
+                 "albo w urzędzie dzielnicy. Zgłoszenie budowy, jeśli jest potrzebne, składa się w wydziale architektury "
+                 "i budownictwa urzędu dzielnicy - osobiście albo przez internet (e-Budownictwo).")
+    else:
+        pw, seat = POWIAT_OF[name]
+        pw = " ".join(w + "m" for w in pw.split())  # miejscownik: piaseczyńskim, warszawskim zachodnim
+        where = (f"{name} leży w powiecie {pw}. Miejscowy plan zagospodarowania (MPZP) albo warunki zabudowy dla działki "
+                 f"sprawdzisz w urzędzie miasta lub gminy {name} - w wydziale planowania przestrzennego albo w gminnym geoportalu. "
+                 f"Zgłoszenie budowy, jeśli jest potrzebne, składa się w Starostwie Powiatowym w {seat} - "
+                 f"osobiście albo przez internet (e-Budownictwo).")
+    local = f'<p class="footnote" style="margin-top:14px"><b>Na co zwrócić uwagę - {e(name)}.</b> {e(LOCAL[name])}</p>' if name in LOCAL else ""
+    return f'''<section class="sec sec-zinc">
+  <div class="wrap"><div class="narrow">
+    <h2 class="sec-title">Formalności - {e(name)}</h2>
+    <p>{e(where)}</p>
+    <p>Przepisy krajowe są wszędzie takie same, ale szczegóły ustala gmina w planie miejscowym. Warto zapytać w urzędzie:</p>
+    <ul class="problems">
+      <li>czy plan pozwala postawić wiatę w wybranym miejscu: linia zabudowy od drogi, powierzchnia biologicznie czynna, kolor i kąt dachu;</li>
+      <li>czy wiata ze ścianami, schowkiem albo bramą będzie dla urzędu jeszcze wiatą, czy już budynkiem gospodarczym lub garażem - od tego zależą formalności i odległość od granicy działki;</li>
+      <li>czy gmina ma własne zasady, np. dla ogrodzeń i zabudowy przy granicy.</li>
+    </ul>
+    <p>Otwarta wiata do 50 m² na działce z domem nie wymaga pozwolenia ani zgłoszenia (do 2 wiat na 1000 m² działki). Wolnostojący budynek gospodarczy lub garaż do 35 m² - na zgłoszenie. Jeden telefon do urzędu przed zamówieniem oszczędza nerwów.</p>
+    {local}
+  </div></div>
+</section>'''
+
 def km(a, b):
     R = 6371; la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
@@ -126,6 +192,8 @@ def town_page(t):
     </ul>
   </div></div>
 </section>
+
+{urzad_html(name)}
 
 <section class="sec sec-paper">
   <div class="wrap"><div class="narrow">
