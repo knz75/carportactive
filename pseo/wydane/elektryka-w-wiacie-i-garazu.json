@@ -1,0 +1,65 @@
+{
+ "tytul": "Elektryka w wiacie i garażu: jak schować przewody i zamontować oświetlenie",
+ "opis_meta": "Jak schować kable w wiacie i garażu: przewody w słupach 100 x 100 mm, w poprzeczkach omega, gniazdo do napędu bramy i żarówki GU10 w głębokich oprawach. Praktyka montera.",
+ "wstep": "Kabel przypięty opaskami do słupa psuje wygląd nawet najlepszej wiaty. Przy montażu staramy się, żeby przewodów nie było widać wcale. Pokazujemy, jak robimy to w praktyce i na co uważać przy oświetleniu.",
+ "sekcje": [
+  {
+   "h2": "Przewody w słupach 100 x 100 mm",
+   "akapity": [
+    "Słup wiaty to zamknięty profil stalowy, w którym jest miejsce na kabel. Wiercimy otwór w profilu, kabel prowadzimy w środku, a połączenia robimy w puszce elektrycznej. Z zewnątrz widać tylko oprawę albo gniazdo."
+   ]
+  },
+  {
+   "h2": "Przewody w poprzeczkach omega",
+   "akapity": [
+    "W części wiat poprzeczki dachu mają przekrój omega. Wtedy kabel układamy w poprzeczce i mocujemy klipsami, więc patrząc z dołu go nie widać. Tak było w garażu w Warszawie-Falenicy."
+   ]
+  },
+  {
+   "h2": "Gniazdo do napędu bramy",
+   "akapity": [
+    "Napęd bramy segmentowej potrzebuje zasilania przy suficie. Gniazdo montujemy przy poprzeczce, obok napędu, a kabel chowamy w profilu. W Falenicy to gniazdo bryzgoszczelne z klapką (IP44)."
+   ]
+  },
+  {
+   "h2": "Oświetlenie: oprawy wybiera klient albo my",
+   "akapity": [
+    "Klient może sam wybrać i kupić lampy, a my je montujemy. Tak było w Falenicy: 16 punktów w środku i lampy na elewacji."
+   ]
+  },
+  {
+   "h2": "Głębokie oprawy i żarówki GU10",
+   "akapity": [
+    "Modne oprawy w kształcie tuby mają żarówkę głęboko w środku. Żarówki GU10 nie wkręca się, tylko wciska i przekręca, a w wąskiej tubie nie da się jej chwycić palcami.",
+    "Pomaga przyssawka do montażu żarówek i halogenów (np. Wolfcraft), dostępna w marketach budowlanych. Przy 16 lampach to oszczędność czasu i nerwów. Warto o tym pamiętać, wybierając oprawy: wymiana żarówki będzie potrzebna też za kilka lat."
+   ]
+  }
+ ],
+ "rozwiazanie": "Elektrykę w wiacie lub garażu planujemy razem z konstrukcją: przewody w słupach i poprzeczkach, gniazdo do napędu bramy, oświetlenie w środku i na zewnątrz. Na pomiarze ustalamy, gdzie mają być lampy i gniazda.",
+ "faq": [
+  {
+   "pytanie": "Czy kable będą widoczne na słupach?",
+   "odpowiedz": "Nie, prowadzimy je w środku słupów 100 x 100 mm, a połączenia robimy w puszce elektrycznej."
+  },
+  {
+   "pytanie": "Czy mogę sam kupić lampy?",
+   "odpowiedz": "Tak. Wybierasz i kupujesz oprawy, a montaż jest po naszej stronie."
+  },
+  {
+   "pytanie": "Jak wymienić żarówkę w głębokiej oprawie?",
+   "odpowiedz": "Przyssawką do żarówek: przykładasz ją do szkła, wciskasz i przekręcasz żarówkę GU10."
+  },
+  {
+   "pytanie": "Gdzie podłącza się napęd bramy?",
+   "odpowiedz": "Do gniazda przy poprzeczce obok napędu, z kablem schowanym w profilu."
+  }
+ ],
+ "nr": 9001,
+ "kolejnosc": 9001,
+ "temat": "elektryka w wiacie i garażu",
+ "adres": "elektryka-w-wiacie-i-garazu",
+ "link": "montaz",
+ "wygenerowano": "2026-12-10",
+ "uwagi": [],
+ "wydano": "2026-12-10"
+}
