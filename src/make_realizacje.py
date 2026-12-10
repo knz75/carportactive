@@ -82,10 +82,13 @@ CASES = [
            "Robimy takie garaże pod klucz: bramę, okna i drzwi można kupić osobno, a my je montujemy.",
       imgs=["r24-garaz-falenica-front", "r25-garaz-falenica-otwarta-brama", "r26-garaz-falenica-oswietlenie", "r27-garaz-falenica-bok",
             "r28-garaz-falenica-drzwi-okno", "r29-garaz-falenica-od-drogi", "r30-garaz-falenica-brama-od-srodka",
-            "r31-garaz-falenica-naped-hormann", "r32-garaz-falenica-plyta-detal"],
+            "r31-garaz-falenica-naped-hormann", "r32-garaz-falenica-plyta-detal", "r33-garaz-falenica-gniazdo-napedu"],
       done=["Konstrukcja stalowa jak w wiacie, profile 100 x 100 mm", "Ściany i dach z płyty warstwowej 60 mm",
             "Montaż bramy segmentowej z napędem Hörmann", "Montaż drzwi bocznych i wąskiego okna",
             "Montaż oświetlenia: 16 punktów w środku i lampy na elewacji. Oprawy wybrał i kupił klient",
+            "Instalacja elektryczna schowana w konstrukcji: kable prowadzimy wewnątrz słupów 100 x 100 mm, z otworem w profilu i puszką elektryczną, "
+            "a w tej wiacie także w poprzeczkach typu omega, gdzie trzymają je klipsy. Na wierzchu nic nie wisi",
+            "Gniazdo zasilania napędu bramy zamontowane przy poprzeczce, kabel do napędu schowany w profilu",
             "Rynna i rura spustowa",
             "Kostka brukowa: rozebrana w miejscach słupów i ułożona z powrotem (wyceniamy osobno)"],
       note="Montaż całości zajął 7 dni roboczych. Koszt montażu w tej realizacji: ok. 8-9 tys. zł*. "
@@ -109,6 +112,7 @@ CAPTION.update({
     "r30-garaz-falenica-brama-od-srodka": "Brama segmentowa od środka garażu - Warszawa-Falenica",
     "r31-garaz-falenica-naped-hormann": "Napęd bramy Hörmann pod dachem z płyty - Warszawa-Falenica",
     "r32-garaz-falenica-plyta-detal": "Narożnik garażu: płyta warstwowa i obróbka - Warszawa-Falenica",
+    "r33-garaz-falenica-gniazdo-napedu": "Gniazdo napędu bramy i kabel schowany w poprzeczce omega - Warszawa-Falenica",
 })
 
 def contact(town):
