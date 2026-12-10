@@ -87,6 +87,19 @@ def contact(town):
   </div>
 </section>'''
 
+def town_link(c):
+    """Link do strony miejscowości z /okolice/ - tej samej albo najbliższej z listy."""
+    from make_okolice import TOWNS, CASE_POS, slug as town_slug
+    names = [t[0] for t in TOWNS]
+    if c["town"] in names:
+        t = c["town"]
+        lead = "Wiaty garażowe w tej okolicy"
+    else:
+        la, lo = CASE_POS[c["slug"]]
+        t = min(TOWNS, key=lambda x: (x[1] - la) ** 2 + ((x[2] - lo) * 0.61) ** 2)[0]
+        lead = "Najbliższa miejscowość z naszej listy"
+    return f'<p class="spec-more">{lead}: <a href="/okolice/{town_slug(t)}/">wiaty garażowe - {e(t)}</a>.</p>'
+
 def case_page(c):
     url = f"{SITE}/realizacje/{c['slug']}/"
     imgs = c["imgs"]
@@ -105,7 +118,7 @@ def case_page(c):
                      f'title="{e(film["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen '
                      f'style="width:100%;height:100%;border:0"></iframe></div>')
     text = (f'<p class="page-title" aria-hidden="true">{e(c["h1"])}</p><p class="page-lead">{e(c["lead"])}</p>{film_html}'
-            f'<h2>Co zrobiliśmy</h2><ol class="spec-list">{done}</ol>{note}{mod}')
+            f'<h2>Co zrobiliśmy</h2><ol class="spec-list">{done}</ol>{note}{mod}{town_link(c)}')
     spis = spis_list("Realizacje", [(f"/realizacje/{o['slug']}/", o.get("spis", o["town"]), f"R{n}", None) for n, o in enumerate(CASES, 1)],
                      current=f"/realizacje/{c['slug']}/")
     items = [(f"/img/realizacje/{f}.jpg", CAPTION[f], CAPTION[f], None) for f in imgs]

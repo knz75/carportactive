@@ -268,7 +268,15 @@ def build_ai():
                 "Wgraj zdjęcie podjazdu, zaznacz miejsce i wybierz model. AI przygotuje 3 warianty wizualizacji stalowej wiaty CarportActive.",
                 SITE + "/ai/", body)
 
+AREA_TOWNS = ["Warszawa", "Pruszków", "Piaseczno", "Raszyn", "Michałowice", "Grodzisk Mazowiecki",
+              "Konstancin-Jeziorna", "Otwock", "Serock", "Żyrardów"]
+
+def area_links():
+    from make_okolice import slug as town_slug
+    return ", ".join(f'<a href="/okolice/{town_slug(t)}/">{e(t)}</a>' for t in AREA_TOWNS)
+
 def build(robots="index, follow", guides_html=""):
+    AREA = area_links()
     # --- dokumenty nad arkuszem ---
     mods = "\n".join(f'''      <a href="/moduly/{s}/">
         <img src="/img/{img}" alt="Wiata CarportActive - {e(n.lower())}" width="800" height="600" loading="lazy" decoding="async">
@@ -293,7 +301,8 @@ def build(robots="index, follow", guides_html=""):
       <li><div><strong>Płatność</strong><span>Według warunków zapisanych w umowie.</span></div></li>
       <li><div><strong>Rozpoczęcie prac</strong><span>Najpierw fundamenty, a gdy beton dojrzeje - montaż konstrukcji.</span></div></li>
     </ol>
-    <p class="footnote">Jak wyglądają fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>''', "Jak kupić")
+    <p class="footnote">Jak wyglądają fundamenty i montaż, opisujemy na stronie <a href="/montaz/">Montaż wiat</a>.</p>
+    <p class="footnote"><b>Obszar działania.</b> Montujemy na całym Mazowszu, najczęściej w okolicy: ''' + AREA + '''. <a href="/okolice/">Wszystkie miejscowości</a>.</p>''', "Jak kupić")
 
     faq = "\n".join(f'    <details class="faq-item"><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)
     doc_faq = doc("faq", "Pytania", f'''{faq}
