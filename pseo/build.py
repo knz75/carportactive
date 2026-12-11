@@ -128,13 +128,14 @@ def main():
         print(inx)
     print("na stronie:", len(arts), "| w kolejce:", w_kolejce)
     if a.publish:
-        head = f"Poradnik CarportActive: +{len(wydane_teraz)} | na stronie: {len(arts)} | w kolejce: {w_kolejce}"
-        if inx:
-            head += "\n" + inx
-        if not wydane_teraz:
-            head += "\nKolejka jest pusta - nic nie wydano."
-        body = "\n\n".join(f"{x['tytul']}\n{SITE}/poradnik/{x['adres']}/" for x in wydane_teraz)
-        open(os.path.join(HERE, "ostatni.txt"), "w", encoding="utf-8").write(head + ("\n\n" + body if body else ""))
+        if wydane_teraz:
+            head = f"📘 Poradnik: wydano {len(wydane_teraz)}, wszystkich {len(arts)}, w kolejce {w_kolejce}"
+        else:
+            head = "📘 Poradnik: kolejka pusta, nic nie wydano"
+        if inx and not inx.startswith("IndexNow: 20"):
+            head += "\n\u26a0\ufe0f " + inx
+        body = "\n".join(f"{SITE}/poradnik/{x['adres']}/" for x in wydane_teraz)
+        open(os.path.join(HERE, "ostatni.txt"), "w", encoding="utf-8").write(head + ("\n" + body if body else ""))
 
 if __name__ == "__main__":
     main()
