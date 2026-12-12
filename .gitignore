@@ -4,3 +4,9 @@ pseo/*.log
 static/podglad/
 src/__pycache__/
 pseo/__pycache__/
+
+.env
+*.env
+*.log
+venv/
+__pycache__/

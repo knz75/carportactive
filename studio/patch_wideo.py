@@ -42,7 +42,7 @@ N3 = '''    if film:
         ld["@graph"].append({"@type": "VideoObject", "name": f"Montaż wiaty samochodowej {name} - CarportActive",
                              "description": f"Wiaty garażowe i montaż - {name} i okolice. CarportActive, Pruszków.",
                              "thumbnailUrl": [f"https://i.ytimg.com/vi/{film['id']}/hqdefault.jpg"],
-                             "uploadDate": film["date"], "embedUrl": f"https://www.youtube.com/embed/{film['id']}"})
+                             "uploadDate": film["date"] + ("" if "T" in film["date"] else "T12:00:00+01:00"), "embedUrl": f"https://www.youtube.com/embed/{film['id']}"})
 ''' + A3
 
 A4 = '''<section class="sec">

@@ -18,7 +18,7 @@ $(tail -6 publish.log)"
   exit 1
 fi
 cd /home/ubuntu/sites/carportactive || exit 1
-git add static pseo >> pseo/publish.log 2>&1
+git add -A >> pseo/publish.log 2>&1
 git commit -qm "Poradnik: +$N $(date +%F)" >> pseo/publish.log 2>&1
 MSG="$(cat pseo/ostatni.txt)"
 if ! git push -q >> pseo/publish.log 2>&1; then

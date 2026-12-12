@@ -175,7 +175,7 @@ def case_page(c):
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}] + [
               {"@type": "VideoObject", "name": f["title"], "description": c["lead"],
                "thumbnailUrl": [f"https://i.ytimg.com/vi/{f['id']}/hqdefault.jpg"],
-               "uploadDate": f["date"], "embedUrl": f"https://www.youtube.com/embed/{f['id']}"} for f in films]}
+               "uploadDate": f["date"] + ("" if "T" in f["date"] else "T12:00:00+01:00"), "embedUrl": f"https://www.youtube.com/embed/{f['id']}"} for f in films]}
     docs = contact_doc(f"Chcesz podobną wiatę? Montujemy w całej Polsce, także w okolicy miejscowości {c['town']}. Napisz, jaki rozmiar Cię interesuje i gdzie ma stanąć wiata. Odezwiemy się w ciągu 24 godzin.")
     body = sheet_layout("realizacje", code, st, docs, f"/realizacje/{c['slug']}/", text=text, spis=spis,
                         photos=photo_stack(items, "Zdjęcia realizacji"))
