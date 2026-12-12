@@ -37,7 +37,7 @@
       box = document.createElement('div');
       box.className = 'zgoda'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Zgoda na statystyki');
       box.innerHTML = '<p><b>Statystyki odwiedzin</b>Za Twoją zgodą używamy Google Analytics (pliki cookies), żeby wiedzieć, które strony są czytane, i ulepszać serwis. ' +
-        'Bez zgody strona działa tak samo. Decyzję zmienisz w stopce: „Ustawienia cookies”.</p>' +
+        'Bez zgody strona działa tak samo. Decyzję zmienisz w stopce: „Ustawienia cookies”. <a href="/polityka-prywatnosci/">Polityka prywatności</a></p>' +
         '<div class="zgoda-btn"><button type="button" data-z="tak">Zgadzam się</button><button type="button" data-z="nie">Nie zgadzam się</button></div>';
       box.addEventListener('click', function (ev) { var b = ev.target.closest('[data-z]'); if (b) choose(b.getAttribute('data-z')); });
       // poza <body>: na telefonie body ma zoom (pomniejszony arkusz), a pasek ma być czytelny

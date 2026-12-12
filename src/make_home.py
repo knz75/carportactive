@@ -212,7 +212,7 @@ def build_ai():
               <input type="email" id="email" autocomplete="email" inputmode="email" required>
               <label class="f" for="phone">Telefon (opcjonalnie - oddzwonimy)</label>
               <input type="tel" id="phone" autocomplete="tel" inputmode="tel">
-              <label class="consent"><input type="checkbox" id="consent"><span>Zgadzam się na przetwarzanie moich danych i przesłanego zdjęcia w celu przygotowania wizualizacji i kontaktu w sprawie oferty.</span></label>
+              <label class="consent"><input type="checkbox" id="consent"><span>Zgadzam się na przetwarzanie moich danych i przesłanego zdjęcia w celu przygotowania wizualizacji i kontaktu w sprawie oferty. <a href="/polityka-prywatnosci/" target="_blank" rel="noopener">Polityka prywatności</a></span></label>
               <p class="ai-tries" id="tries"></p>
               <p class="err" id="err" role="alert"></p>
               <button type="button" class="pp-btn ai-go" id="go">Pokaż wizualizację</button>

@@ -119,7 +119,7 @@ def form(options, selected="", placeholder="Wymiary (np. 4x6 m), miejscowość, 
       <input type="text" id="{fid}-contact" name="contact" placeholder="Telefon lub e-mail" aria-label="Telefon lub e-mail" required>
       {sel}
       <textarea id="{fid}-msg" name="msg" placeholder="{e(placeholder)}" aria-label="Wiadomość"></textarea>
-      <label class="rodo"><input type="checkbox" id="{fid}-rodo" required><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania wyceny i kontaktu w sprawie oferty.</span></label>
+      <label class="rodo"><input type="checkbox" id="{fid}-rodo" required><span>Zgadzam się na przetwarzanie moich danych osobowych w celu przygotowania wyceny i kontaktu w sprawie oferty. <a href="/polityka-prywatnosci/" target="_blank" rel="noopener">Polityka prywatności</a></span></label>
       <button type="submit" class="btn btn-green">{e(button)}</button>
     </form>
     <div class="form-ok" id="{fid}-ok">Dziękujemy! Odezwiemy się w ciągu 24 godzin.</div>'''
@@ -376,7 +376,7 @@ def island(active="", home=False, doc_items=None):
     <div><h3>Arkusze</h3>{main}</div>
     <div><h3>Dokumenty</h3>{docs}</div>
     <div><h3>Moduły i dodatki</h3>{mods}</div>
-    <p class="island-copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Pruszków, Warszawa i Mazowsze - <a href="mailto:{EMAIL}">{EMAIL}</a> - <a href="#cookies" data-cookies>Ustawienia cookies</a></p>
+    <p class="island-copy">© 2026 CarportActive - stalowe wiaty modułowe S235 - Pruszków, Warszawa i Mazowsze - <a href="mailto:{EMAIL}">{EMAIL}</a> - <a href="/polityka-prywatnosci/">Polityka prywatności</a> - <a href="#cookies" data-cookies>Ustawienia cookies</a></p>
   </nav>
 </header>'''
 
