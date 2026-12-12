@@ -96,6 +96,25 @@ def urzad_html(name):
   </div></div>
 </section>'''
 
+# ===== Które miasta pokazujemy Google (index), a które tylko ludziom (noindex) =====
+# Miasto jest otwarte, jeśli ma coś swojego: realizację (tę samą albo najbliższą miejscowość z listy),
+# film w studio/filmy.json, albo już dostawało wyświetlenia w Google. Reszta: noindex + poza sitemap.
+# Nowa realizacja albo film w danym mieście -> przy następnym uruchomieniu miasto otwiera się samo.
+GSC_OPEN = {"lomianki", "jozefow", "blonie", "legionowo", "jablonna", "pruszkow", "mszczonow",
+            "nowy-dwor-mazowiecki", "otwock", "tarczyn", "zielonka"}  # wyświetlenia w GSC 09.09-08.12.2026
+MANUAL_OPEN = {"warszawa", "pruszkow"}  # zawsze otwarte: główny rynek i baza
+
+def case_town(c):
+    """Miejscowość z listy dla realizacji - ta sama albo najbliższa (jak link na stronie realizacji)."""
+    names = [t[0] for t in TOWNS]
+    if c.get("town") in names:
+        return c["town"]
+    la, lo = CASE_POS[c["slug"]]
+    return min(TOWNS, key=lambda x: (x[1] - la) ** 2 + ((x[2] - lo) * 0.61) ** 2)[0]
+
+def open_towns():
+    return ({slug(case_town(c)) for c in CASES} | set(FILMY) | GSC_OPEN | MANUAL_OPEN)
+
 def km(a, b):
     R = 6371; la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
     h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
@@ -222,7 +241,8 @@ def town_page(t):
 {FORM_JS}'''
     return page(f"Wiaty garażowe {name} - montaż, fundamenty, ceny | CarportActive",
                 f"Stalowe wiaty garażowe - {name} i okolice. Firma z Pruszkowa: pomiar, fundamenty i montaż. Najbliższe realizacje, ceny od 16 500 zł brutto.",
-                url, body, og_image=f'/img/realizacje/{cases[0]["imgs"][0]}.jpg', ld=ld)
+                url, body, robots="index, follow" if s in open_towns() else "noindex, follow",
+                og_image=f'/img/realizacje/{cases[0]["imgs"][0]}.jpg', ld=ld)
 
 def hub():
     rows = sorted(TOWNS, key=lambda x: km(x[1:], BASE[1:]))
@@ -251,4 +271,5 @@ if __name__ == "__main__":
     for t in TOWNS:
         d = f"static/okolice/{slug(t[0])}"; os.makedirs(d, exist_ok=True)
         open(f"{d}/index.html", "w", encoding="utf-8").write(town_page(t))
-    print("ok", len(TOWNS))
+    op = sorted(open_towns() & {slug(t[0]) for t in TOWNS})
+    print("ok", len(TOWNS), "| otwarte dla Google:", len(op), "-", ", ".join(op))
