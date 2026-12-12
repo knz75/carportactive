@@ -9,7 +9,6 @@
 8;moduly/sportowy;trening z ciężarem własnego ciała przy domu;trening-z-ciezarem-wlasnego-ciala-przy-domu;gotowy
 9;moduly/sportowy;street workout w ogrodzie - co postawić;street-workout-w-ogrodzie-co-postawic;gotowy
 10;moduly/sportowy;jak urządzić kącik do ćwiczeń przy podjeździe;jak-urzadzic-kacik-do-cwiczen-przy-podjezdzie;gotowy
-11;moduly/sportowy;drabinka szwedzka na dworze dla dzieci i dorosłych;drabinka-szwedzka-na-dworze-dla-dzieci-i-doroslych;gotowy
 12;moduly/sportowy;kółka gimnastyczne - gdzie je zawiesić na zewnątrz;kolka-gimnastyczne-gdzie-je-zawiesic-na-zewnatrz;gotowy
 13;moduly/sportowy;jak zawiesić worek bokserski na zewnątrz;jak-zawiesic-worek-bokserski-na-zewnatrz;gotowy
 14;moduly/sportowy;czy sprzęt do ćwiczeń może stać na dworze cały rok;czy-sprzet-do-cwiczen-moze-stac-na-dworze-caly-rok;gotowy
@@ -40,7 +39,6 @@
 39;moduly/panel-narzedziowy;jak zrobić porządek z narzędziami;jak-zrobic-porzadek-z-narzedziami;gotowy
 40;moduly/panel-narzedziowy;rodzaje wieszaków na narzędzia;rodzaje-wieszakow-na-narzedzia;gotowy
 41;moduly/panel-narzedziowy;gdzie trzymać kosiarkę i podkaszarkę;gdzie-trzymac-kosiarke-i-podkaszarke;gotowy
-43;moduly/panel-narzedziowy;mały warsztat bez garażu;maly-warsztat-bez-garazu;gotowy
 44;moduly/panel-narzedziowy;jak przechowywać narzędzia akumulatorowe;jak-przechowywac-narzedzia-akumulatorowe;gotowy
 45;moduly/panel-narzedziowy;organizacja drobnych części i śrub;organizacja-drobnych-czesci-i-srub;gotowy
 46;moduly/ogrod-wertykalny;ogród wertykalny na zewnątrz - jak zacząć;ogrod-wertykalny-na-zewnatrz-jak-zaczac;gotowy
@@ -61,7 +59,6 @@
 61;moduly/ogrod-wertykalny;zioła blisko kuchni na dworze;ziola-blisko-kuchni-na-dworze;gotowy
 62;moduly/ogrod-wertykalny;kwiaty do pionowych pojemników;kwiaty-do-pionowych-pojemnikow;gotowy
 63;moduly/ogrod-wertykalny;jak często podlewać rośliny w ogrodzie pionowym;jak-czesto-podlewac-rosliny-w-ogrodzie-pionowym;gotowy
-64;moduly/ogrod-wertykalny;naturalna osłona przed wiatrem z roślin;naturalna-oslona-przed-wiatrem-z-roslin;gotowy
 65;moduly/ogrod-wertykalny;bluszcz na wiacie - zalety i wady;bluszcz-na-wiacie-zalety-i-wady;gotowy
 66;moduly/plac-zabaw;plac zabaw w małym ogrodzie;plac-zabaw-w-malym-ogrodzie;gotowy
 67;moduly/plac-zabaw;zadaszony plac zabaw dla dzieci;zadaszony-plac-zabaw-dla-dzieci;gotowy
@@ -115,14 +112,12 @@
 115;moduly/solar-box;panele na carporcie - kierunek i nachylenie;panele-na-carporcie-kierunek-i-nachylenie;gotowy
 116;moduly/solar-box;czy wiata wytrzyma panele i śnieg;czy-wiata-wytrzyma-panele-i-snieg;gotowy
 117;moduly/solar-box;fotowoltaika a samochód elektryczny;fotowoltaika-a-samochod-elektryczny;gotowy
-118;moduly/solar-box;jak nie dziurawić dachu pod fotowoltaikę;jak-nie-dziurawic-dachu-pod-fotowoltaike;gotowy
 119;moduly/solar-box;carport solarny dla dwóch samochodów;carport-solarny-dla-dwoch-samochodow;gotowy
 120;moduly/solar-box;fotowoltaika na wiacie zimą;fotowoltaika-na-wiacie-zima;gotowy
 121;moduly/solar-box;domowa elektrownia przy podjeździe;domowa-elektrownia-przy-podjezdzie;gotowy
 122;moduly/solar-box;co wpływa na produkcję prądu z paneli na wiacie;co-wplywa-na-produkcje-pradu-z-paneli-na-wiacie;gotowy
 123;moduly/solar-box;wiata teraz, panele później - czy to możliwe;wiata-teraz-panele-pozniej-czy-to-mozliwe;gotowy
 124;moduly/solar-box;cień od drzew a panele na wiacie;cien-od-drzew-a-panele-na-wiacie;gotowy
-125;moduly/solar-box;carport fotowoltaiczny - na co zwrócić uwagę;carport-fotowoltaiczny-na-co-zwrocic-uwage;gotowy
 126;dodatki/ca-stand;stojak na narzędzia ogrodowe;stojak-na-narzedzia-ogrodowe;gotowy
 127;dodatki/ca-stand;gdzie trzymać łopatę do śniegu;gdzie-trzymac-lopate-do-sniegu;gotowy
 128;dodatki/ca-stand;łopata przy drzwiach - jak to rozwiązać;lopata-przy-drzwiach-jak-to-rozwiazac;gotowy
@@ -139,7 +134,6 @@
 139;dodatki/ca-stand;organizer na narzędzia do garażu;organizer-na-narzedzia-do-garazu;gotowy
 140;dodatki/ca-stand;metalowy czy drewniany stojak na narzędzia;metalowy-czy-drewniany-stojak-na-narzedzia;gotowy
 141;dodatki/ca-stand;porządek przy wejściu do domu zimą;porzadek-przy-wejsciu-do-domu-zima;gotowy
-142;dodatki/ca-stand;stojak na narzędzia na budowę;stojak-na-narzedzia-na-budowe;gotowy
 144;dodatki/ca-stand;panel na narzędzia na płot;panel-na-narzedzia-na-plot;gotowy
 145;dodatki/ca-stand;zimowy zestaw narzędzi przy domu;zimowy-zestaw-narzedzi-przy-domu;gotowy
 146;moduly/drewutnia;drewutnia przy wiacie garażowej;drewutnia-przy-wiacie-garazowej;czeka na stronę modułu
@@ -187,7 +181,6 @@
 188;wiata;dach wiaty: poliwęglan czy blacha trapezowa;dach-wiaty-poliweglan-czy-blacha-trapezowa;gotowy
 189;wiata;jaki profil stalowy na słupy wiaty;jaki-profil-stalowy-na-slupy-wiaty;gotowy
 190;wiata;ocynk ogniowy czy samo malowanie - ochrona wiaty przed rdzą;ocynk-ogniowy-czy-samo-malowanie-ochrona-wiaty-przed-rdza;gotowy
-191;wiata;wiata z zestawu do samodzielnego montażu - czy warto;wiata-z-zestawu-do-samodzielnego-montazu-czy-warto;gotowy
 192;wiata;odprowadzenie wody z dachu wiaty;odprowadzenie-wody-z-dachu-wiaty;gotowy
 193;wiata;oświetlenie pod wiatą;oswietlenie-pod-wiata;gotowy
 194;wiata;wiata nad wjazdem od strony ulicy;wiata-nad-wjazdem-od-strony-ulicy;gotowy
@@ -225,13 +218,11 @@
 226;moduly/przeslo-zaluzjowe;jak ukryć samochód przed wzrokiem przechodniów;jak-ukryc-samochod-przed-wzrokiem-przechodniow;gotowy
 227;moduly/przeslo-zaluzjowe;wiata z jedną ścianą - z której strony ją zrobić;wiata-z-jedna-sciana-z-ktorej-strony-ja-zrobic;gotowy
 228;moduly/przeslo-zaluzjowe;śnieg wdmuchiwany pod wiatę - jak temu zapobiec;snieg-wdmuchiwany-pod-wiate-jak-temu-zapobiec;gotowy
-229;moduly/przeslo-zaluzjowe;nowoczesna osłona podjazdu;nowoczesna-oslona-podjazdu;gotowy
 230;moduly/przeslo-zaluzjowe;wiata z bocznymi ścianami czy otwarta;wiata-z-bocznymi-scianami-czy-otwarta;gotowy
 231;moduly/przeslo-zaluzjowe;jak dobrać przęsła do elewacji domu;jak-dobrac-przesla-do-elewacji-domu;gotowy
 232;moduly/przeslo-zaluzjowe;osłona z przęseł na ścianie domu;oslona-z-przesel-na-scianie-domu;gotowy
 233;moduly/przeslo-zaluzjowe;ciemny orzech czy jasny orzech - jak wybrać;ciemny-orzech-czy-jasny-orzech-jak-wybrac;gotowy
 234;moduly/przeslo-zaluzjowe;osłona od słońca z boku wiaty;oslona-od-slonca-z-boku-wiaty;gotowy
-235;moduly/przeslo-zaluzjowe;jak zasłonić podjazd bez murowania ściany;jak-zaslonic-podjazd-bez-murowania-sciany;gotowy
 236;montaz;montaż wiaty garażowej - jak wygląda krok po kroku;montaz-wiaty-garazowej-jak-wyglada-krok-po-kroku;gotowy
 237;montaz;ile kosztuje montaż wiaty garażowej;ile-kosztuje-montaz-wiaty-garazowej;gotowy
 238;montaz;montaż wiaty z zestawu - kto to zrobi;montaz-wiaty-z-zestawu-kto-to-zrobi;gotowy
@@ -257,7 +248,6 @@
 259;moduly/zamknieta-wiata;garaż przelotowy - brama z przodu i z tyłu;garaz-przelotowy-brama-z-przodu-i-z-tylu;gotowy
 260;moduly/zamknieta-wiata;jak przejechać na tył działki bez drugiego wjazdu;jak-przejechac-na-tyl-dzialki-bez-drugiego-wjazdu;gotowy
 261;moduly/zamknieta-wiata;wiata z bramą segmentową;wiata-z-brama-segmentowa;gotowy
-262;moduly/zamknieta-wiata;wiata z bramą roletową;wiata-z-brama-roletowa;gotowy
 263;moduly/zamknieta-wiata;brama segmentowa czy roletowa do wiaty;brama-segmentowa-czy-roletowa-do-wiaty;gotowy
 264;moduly/zamknieta-wiata;jak zabezpieczyć wiatę przed kunami;jak-zabezpieczyc-wiate-przed-kunami;gotowy
 265;moduly/zamknieta-wiata;zamykana wiata na rowery i narzędzia;zamykana-wiata-na-rowery-i-narzedzia;gotowy
@@ -265,15 +255,12 @@
 267;moduly/zamknieta-wiata;płyta PIR na ściany wiaty - kiedy warto;plyta-pir-na-sciany-wiaty-kiedy-warto;gotowy
 268;moduly/zamknieta-wiata;wiata z pomieszczeniem gospodarczym;wiata-z-pomieszczeniem-gospodarczym;gotowy
 269;moduly/zamknieta-wiata;nowoczesny garaż blaszany - czy to możliwe;nowoczesny-garaz-blaszany-czy-to-mozliwe;gotowy
-270;moduly/zamknieta-wiata;miejsce na przyczepę albo łódź pod dachem;miejsce-na-przyczepe-albo-lodz-pod-dachem;gotowy
 271;moduly/zamknieta-wiata;wiata zamknięta z trzech stron czy z czterech;wiata-zamknieta-z-trzech-stron-czy-z-czterech;gotowy
 272;wiata;wiata na kampera;wiata-na-kampera;gotowy
-273;wiata;wiata na wysokiego busa;wiata-na-wysokiego-busa;gotowy
 274;wiata;wiata na przyczepę kempingową;wiata-na-przyczepe-kempingowa;gotowy
 275;wiata;wiata na łódź z przyczepą;wiata-na-lodz-z-przyczepa;gotowy
 276;wiata;wiata dla floty firmowej - kilka aut służbowych;wiata-dla-floty-firmowej-kilka-aut-sluzbowych;gotowy
 277;wiata;wysoka wiata - na co uważać przy projekcie;wysoka-wiata-na-co-uwazac-przy-projekcie;gotowy
-278;wiata;wiata za 3 tys. zł - czy to ma sens;wiata-za-3-tys-zl-czy-to-ma-sens;gotowy
 279;wiata;pokrowiec na samochód czy wiata;pokrowiec-na-samochod-czy-wiata;gotowy
 280;wiata;namiot garażowy czy wiata;namiot-garazowy-czy-wiata;gotowy
 281;wiata;jaka może być wiata - nie tylko szary prostokąt;jaka-moze-byc-wiata-nie-tylko-szary-prostokat;gotowy
@@ -286,7 +273,6 @@
 288;inspiracje/wiata-wspornikowa;wiata wspornikowa czy tradycyjna - czym się różnią;wiata-wspornikowa-czy-tradycyjna-czym-sie-roznia;gotowy
 289;inspiracje/wiata-wspornikowa;wiata na samochód dla nowoczesnego domu - jak dobrać wygląd;wiata-na-samochod-dla-nowoczesnego-domu-jak-dobrac-wyglad;gotowy
 290;inspiracje/wiata-wspornikowa;drewniana podbitka pod wiatą - na co zwrócić uwagę;drewniana-podbitka-pod-wiata-na-co-zwrocic-uwage;gotowy
-291;inspiracje/wiata-wspornikowa;oświetlenie LED w dachu wiaty - jak je zaplanować;oswietlenie-led-w-dachu-wiaty-jak-je-zaplanowac;gotowy
 292;inspiracje/wiata-wspornikowa;wiata dwustanowiskowa bez słupa pośrodku - co trzeba wiedzieć;wiata-dwustanowiskowa-bez-slupa-posrodku-co-trzeba-wiedziec;gotowy
 293;inspiracje/wiata-wspornikowa;co wpływa na cenę nietypowej wiaty wspornikowej;co-wplywa-na-cene-nietypowej-wiaty-wspornikowej;gotowy
 294;inspiracje/wiata-wspornikowa;jak przygotować opis i zdjęcia do wyceny nietypowej wiaty;jak-przygotowac-opis-i-zdjecia-do-wyceny-nietypowej-wiaty;gotowy
