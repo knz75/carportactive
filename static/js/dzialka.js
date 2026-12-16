@@ -2,6 +2,7 @@
    Mapa liczona w metrach układu PL-1992 (EPSG:2180): zdjęcie z gotowych kafelków WMTS, ulice i numery z WMS,
    więc skala wiaty jest dokładna. Bez adresu: użytkownik sam przybliża i szuka domu (opcjonalnie miejscowość lub GPS). */
 (function () {
+  function T(s) { return (window.CA_T && window.CA_T[s]) || s; }
   var box = document.getElementById('pmap'); if (!box) return;
   var svg = document.getElementById('psvg');
   function $(id) { return document.getElementById(id); }
@@ -210,22 +211,22 @@
   $('pput').addEventListener('click', function () {
     W = { E: V.E, N: V.N };
     if (V.res > 0.15) zoomTo(Math.max(0.06, Math.min(0.15, A.l * 1.6 / Math.min(size().w, size().h) * 4)));
-    drawWiata(); $('pput').textContent = 'Przenieś wiatę na środek mapy';
+    drawWiata(); $('pput').textContent = T('Przenieś wiatę na środek mapy');
   });
 
   // ---------- szukanie miejscowości (opcjonalnie, bez adresu) i GPS ----------
   $('pfind').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var t = $('pq').value.trim(), out = $('pres'); if (!t) return;
-    out.innerHTML = '<li>Szukam...</li>';
+    out.innerHTML = T('<li>Szukam...</li>');
     findAny(variants(t)).then(function (d) {
       var res = d && d.results ? Object.keys(d.results).map(function (k) { var r = d.results[k]; r._t = d.type; return r; }) : [];
-      if (!res.length) { out.innerHTML = '<li>Nie znaleziono</li>'; return; }
+      if (!res.length) { out.innerHTML = T('<li>Nie znaleziono</li>'); return; }
       out.innerHTML = '';
       // najpierw Mazowsze (tam pracujemy); przy wielu miejscowościach o tej samej nazwie - podpowiedź, żeby dopisać ulicę
       res.sort(function (x, y) { return (/mazowieck/.test(y.voivodeship || y.jednostka || '') ? 1 : 0) - (/mazowieck/.test(x.voivodeship || x.jednostka || '') ? 1 : 0); });
       if (d.type === 'city' && (+d['found objects'] || 0) > res.length) {
-        var hint = document.createElement('li'); hint.textContent = 'Dużo miejscowości o tej nazwie - dopisz ulicę, np. "Nowa Wieś, Lipowa".'; out.appendChild(hint);
+        var hint = document.createElement('li'); hint.textContent = T('Dużo miejscowości o tej nazwie - dopisz ulicę, np. "Nowa Wieś, Lipowa".'); out.appendChild(hint);
       }
       res.slice(0, 10).forEach(function (r) {
         var li = document.createElement('li'), b = document.createElement('button');
@@ -235,7 +236,7 @@
         li.appendChild(b); out.appendChild(li);
       });
       if (res.length === 1) out.querySelector('button').click();
-    }).catch(function () { out.innerHTML = '<li>Wyszukiwarka nie odpowiada - przybliż mapę ręcznie</li>'; });
+    }).catch(function () { out.innerHTML = T('<li>Wyszukiwarka nie odpowiada - przybliż mapę ręcznie</li>'); });
   });
   // wyszukiwarka GUGiK rozumie tylko "Miejscowość, ulica numer" - próbujemy po kolei kilku układów wpisanego tekstu
   function variants(t) {
@@ -278,7 +279,7 @@
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(function (pos) {
       var m = puwg92(pos.coords.latitude, pos.coords.longitude); V.E = m[0]; V.N = m[1]; zoomTo(0.2);
-    }, function () { $('pres').innerHTML = '<li>Brak dostępu do lokalizacji</li>'; });
+    }, function () { $('pres').innerHTML = T('<li>Brak dostępu do lokalizacji</li>'); });
   });
 
   window.addEventListener('resize', view);

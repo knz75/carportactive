@@ -1273,3 +1273,14 @@ html.printing .cfg-sec:not(:first-of-type) { display: none !important; }
 .zgoda-btn button { flex: 1; padding: 10px 8px; border: 1.5px solid var(--ink); background: var(--ink); color: #fff; font: 500 14px var(--body); cursor: pointer; }
 .zgoda-btn button:hover { background: var(--green); border-color: var(--green); }
 @media print { .zgoda { display: none !important; } }
+
+/* przełącznik języka (strony z wersjami językowymi) */
+.lang-sw { position: fixed; top: 64px; right: 25px; z-index: 900; font: 500 12px var(--mono); }
+.lang-sw summary { list-style: none; cursor: pointer; padding: 4px 9px; background: #f7f6f0; color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.35); letter-spacing: .06em; }
+.lang-sw summary::-webkit-details-marker { display: none; }
+.lang-sw summary::after { content: ' \25BE'; }
+.lang-sw[open] summary { background: var(--ink); color: #fff; }
+.lang-list { position: absolute; right: 0; top: 100%; margin-top: 4px; display: flex; flex-direction: column; min-width: 140px; background: #f7f6f0; border: 1px solid var(--ink); box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.lang-list a { padding: 7px 12px; color: var(--ink); text-decoration: none; font: 14px var(--body); }
+.lang-list a:hover, .lang-list a[aria-current] { background: var(--ink); color: #fff; }
+@media print { .lang-sw { display: none; } }

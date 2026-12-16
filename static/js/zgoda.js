@@ -1,6 +1,7 @@
 /* Zgoda na Google Analytics (RODO). Bez zgody nic nie wysyłamy do Google Analytics - skrypt Google ładuje się dopiero po "Zgadzam się".
    Wybór pamiętamy 12 miesięcy. Zmiana decyzji: link "Ustawienia cookies" w stopce (element z atrybutem data-cookies). */
 (function () {
+  function T(s) { return (window.CA_T && window.CA_T[s]) || s; }
   var GA = 'G-GMETJ7HQE9', KEY = 'ca-zgoda', YEAR = 365 * 24 * 3600 * 1000, box = null, loaded = false;
   function read() {
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return v && Date.now() - v.t < YEAR ? v.a : null; } catch (e) { return null; }
@@ -36,9 +37,9 @@
     if (!box) {
       box = document.createElement('div');
       box.className = 'zgoda'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Zgoda na statystyki');
-      box.innerHTML = '<p><b>Statystyki odwiedzin</b>Za Twoją zgodą używamy Google Analytics (pliki cookies), żeby wiedzieć, które strony są czytane, i ulepszać serwis. ' +
-        'Bez zgody strona działa tak samo. Decyzję zmienisz w stopce: „Ustawienia cookies”. <a href="/polityka-prywatnosci/">Polityka prywatności</a></p>' +
-        '<div class="zgoda-btn"><button type="button" data-z="tak">Zgadzam się</button><button type="button" data-z="nie">Nie zgadzam się</button></div>';
+      box.innerHTML = T('<p><b>Statystyki odwiedzin</b>Za Twoją zgodą używamy Google Analytics (pliki cookies), żeby wiedzieć, które strony są czytane, i ulepszać serwis. ') +
+        T('Bez zgody strona działa tak samo. Decyzję zmienisz w stopce: „Ustawienia cookies”. <a href="/polityka-prywatnosci/">Polityka prywatności</a></p>') +
+        T('<div class="zgoda-btn"><button type="button" data-z="tak">Zgadzam się</button><button type="button" data-z="nie">Nie zgadzam się</button></div>');
       box.addEventListener('click', function (ev) { var b = ev.target.closest('[data-z]'); if (b) choose(b.getAttribute('data-z')); });
       // poza <body>: na telefonie body ma zoom (pomniejszony arkusz), a pasek ma być czytelny
       document.documentElement.appendChild(box);

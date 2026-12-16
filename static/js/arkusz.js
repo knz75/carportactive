@@ -4,6 +4,7 @@
    Konstrukcja liczona logiką kalkulatora (sklad_profili): poprzeczki wg nośności blachy T55, słupy co ok. 3 m,
    rzędy słupów pośrednich przy dużej szerokości, kształt prostokąt lub trapez (dwie długości boków). */
 (function () {
+  function T(s) { return (window.CA_T && window.CA_T[s]) || s; }
   var sheet = document.getElementById('rysunek');
   if (!sheet) return;
   var svgA = document.getElementById('view-a'), svgB = document.getElementById('view-b'), svgC = document.getElementById('view-c'), svgD = document.getElementById('view-d');
@@ -357,7 +358,7 @@
   function plusMark(x, y, r, id, on) {
     var a = r * 0.5, d = on ? 'M' + f(x - a * 0.7) + ' ' + f(y - a * 0.7) + 'L' + f(x + a * 0.7) + ' ' + f(y + a * 0.7) + 'M' + f(x + a * 0.7) + ' ' + f(y - a * 0.7) + 'L' + f(x - a * 0.7) + ' ' + f(y + a * 0.7)
                             : 'M' + f(x - a) + ' ' + f(y) + 'L' + f(x + a) + ' ' + f(y) + 'M' + f(x) + ' ' + f(y - a) + 'L' + f(x) + ' ' + f(y + a);
-    return '<g class="dw-plus' + (on ? ' on' : '') + '" data-span="' + id + '"><title>' + (on ? 'Usuń ścianę' : 'Dodaj ścianę') + '</title>' +
+    return '<g class="dw-plus' + (on ? ' on' : '') + '" data-span="' + id + '"><title>' + (on ? T('Usuń ścianę') : T('Dodaj ścianę')) + '</title>' +
       el('circle', { cx: x, cy: y, r: r }) + path(d, 'dw-plus-sign') + '</g>';
   }
   function toggleWall(id) {
@@ -404,7 +405,7 @@
     s += dimH(0, W, yw, FOOT_D, nf(W), 'w');
     s += dimV(0, -S.h, -px(40), 0, nf(S.h), 'h');
     s += handle(W, yw, 'w') + handle(-px(40), -S.h, 'h');
-    if (!touched) s += text(W + px(16), yw + px(4), 'przeciągnij', 'dw-hint', { 'text-anchor': 'start' });
+    if (!touched) s += text(W + px(16), yw + px(4), T('przeciągnij'), 'dw-hint', { 'text-anchor': 'start' });
     return { body: s, vb: [x0, top, E0, bottom - top + (st.fx.length > 2 ? px(30) : 0)] };
   }
 
@@ -814,7 +815,7 @@
   function priceOf(st) {
     var extras = S.opt.shed || S.opt.garage || st.closed.length > 0;
     var exact = (S.h === 2700 && S.l === S.lr && st.fx.length === 2) ? PRICES[S.w + 'x' + S.l] : null;  // rozmiar bazowy
-    if (exact && !extras) return { exact: true, text: exact + ' zł brutto' };
+    if (exact && !extras) return { exact: true, text: exact + T(' zł brutto') };
     var m2 = S.w * (S.l + S.lr) / 2 / 1e6;
     var base = exact ? +exact.replace(/\s/g, '') : baseFit(m2) + steelExtraZl(st);
     var sum = base + WALL_ZL * wallArea(st), hv = heaviestKg(st);
@@ -822,9 +823,9 @@
     // podnośnik, rusztowanie, dłuższy montaż. Pokazujemy tylko dolną granicę ceny ("powyżej"), zaokrągloną w dół do 5 000 zł.
     if (hv > HEAVY_KG) {
       sum += hv > HEAVY2_KG ? HEAVY2_ZL : HEAVY_ZL;
-      return { exact: false, heavy: true, text: 'powyżej ' + zl(Math.floor(sum / 5000) * 5000) + ' zł*' };
+      return { exact: false, heavy: true, text: T('powyżej ') + zl(Math.floor(sum / 5000) * 5000) + ' zł*' };
     }
-    return { exact: false, text: 'ok. ' + zl(Math.round(sum / 100) * 100) + ' zł*' };
+    return { exact: false, text: T('ok. ') + zl(Math.round(sum / 100) * 100) + ' zł*' };
   }
   function setK(key, v) { document.querySelectorAll('[data-k="' + key + '"]').forEach(function (e2) { e2.textContent = v; }); }
   function fillStamp(st) {
@@ -833,28 +834,28 @@
     setK('mass', 'ok. ' + totalMass(st) + ' kg');
     setK('sheet', 'ok. ' + sheetMass() + ' kg');
     var wa = wallArea(st), nw = wallCount(st);
-    setK('walls', nw ? nw + ' szt.' : '-');
+    setK('walls', nw ? nw + T(' szt.') : '-');
     setK('area', m2f(S.w * (S.l + S.lr) / 2 / 1e6));
     var pq = priceOf(st), pr = pq.exact;
     setK('price', pq.text);
     var note = document.querySelector('[data-k="pricenote"]');
-    if (note) { note.hidden = false; note.textContent = pr ? '*Bez fundamentów i montażu.' : pq.heavy ? '*Duża wiata: ciężkie belki dachu (ok. ' + Math.round(heaviestKg(st) / 5) * 5 + ' kg jedna) - dokładną cenę podamy po pomiarze.' : '*Cena orientacyjna.'; }
+    if (note) { note.hidden = false; note.textContent = pr ? T('*Bez fundamentów i montażu.') : pq.heavy ? T('*Duża wiata: ciężkie belki dachu (ok. ') + Math.round(heaviestKg(st) / 5) * 5 + T(' kg jedna) - dokładną cenę podamy po pomiarze.') : T('*Cena orientacyjna.'); }
     var m2 = S.w * (S.l + S.lr) / 2 / 1e6;
-    setK('permit', m2 <= 50 ? 'Do 50 m² bez pozwolenia i zgłoszenia**' : 'Powyżej 50 m² (' + m2f(m2) + ') - zasady sprawdź w urzędzie**');
+    setK('permit', m2 <= 50 ? T('Do 50 m² bez pozwolenia i zgłoszenia**') : T('Powyżej 50 m² (') + m2f(m2) + T(') - zasady sprawdź w urzędzie**'));
     // Uwagi pod rysunkiem: opis aktualnej wiaty (to samo co w wycenie)
     var nW = 0, nG = 0, eq = [];
     st.closed.forEach(function (c) { if (c.sp.shed) return; if (c.kind === 'gate') nG++; else nW++; });
-    if (st.D) eq.push('pomieszczenie gospodarcze z tyłu, głębokość ' + st.D + ' mm');
-    if (S.opt.garage) eq.push('garaż (ściany z 3 stron, bramy: ' + nG + ')');
-    else if (nW) eq.push('ściany z przęseł żaluzjowych: ' + nW);
+    if (st.D) eq.push(T('pomieszczenie gospodarcze z tyłu, głębokość ') + st.D + ' mm');
+    if (S.opt.garage) eq.push(T('garaż (ściany z 3 stron, bramy: ') + nG + ')');
+    else if (nW) eq.push(T('ściany z przęseł żaluzjowych: ') + nW);
     setK('n-dims', S.w + ' × ' + (S.l === S.lr ? S.l : S.l + '/' + S.lr) + ' × ' + S.h + ' mm');
     setK('n-area', m2f(S.w * (S.l + S.lr) / 2 / 1e6));
-    setK('n-posts', st.nPosts + ' szt.');
+    setK('n-posts', st.nPosts + T(' szt.'));
     setK('n-purlins', st.n + ' szt. (' + beamNames(st, 'cross') + ')');
     var mid = st.rows.length > 2 ? beamNames({ rows: st.rows.slice(1, -1), n: 0, fx: st.fx, purlinLen: 0 }, 'long') : '';
-    setK('n-longs', mid ? ', podłużnica środkowa ' + mid : '');
-    setK('n-gut', S.opt.gut ? ', rynna i rura spustowa Ø90 za słupem' : ', bez rynny');
-    setK('n-equip', eq.length ? eq.join(', ') : 'bez ścian');
+    setK('n-longs', mid ? T(', podłużnica środkowa ') + mid : '');
+    setK('n-gut', S.opt.gut ? T(', rynna i rura spustowa Ø90 za słupem') : T(', bez rynny'));
+    setK('n-equip', eq.length ? eq.join(', ') : T('bez ścian'));
     document.querySelectorAll('.st-code, .g-extra span').forEach(function (e2) { e2.textContent = code; });
   }
 
@@ -915,7 +916,7 @@
     if (tech) tech.addEventListener('click', function () {
       var on = document.documentElement.classList.toggle('show-tech');
       tech.setAttribute('aria-expanded', on ? 'true' : 'false');
-      tech.innerHTML = on ? 'Schowaj rysunek techniczny &#8593;' : 'Pokaż rysunek techniczny &#8595;';
+      tech.innerHTML = on ? T('Schowaj rysunek techniczny &#8593;') : T('Pokaż rysunek techniczny &#8595;');
       draw();
     });
     mobSync();
@@ -958,7 +959,7 @@
       var key = t.getAttribute('data-dim'), box = t.getBoundingClientRect(), host = svg.parentNode, hb = host.getBoundingClientRect();
       var inp = document.createElement('input'), lim = limOf(key);
       inp.type = 'number'; inp.className = 'dw-input'; inp.value = key === 'lmax' ? Lmax() : key === 'sd' ? shedD() : S[key]; inp.step = STEP; inp.min = lim[0]; inp.max = lim[1];
-      inp.setAttribute('aria-label', { w: 'Szerokość, mm', lmax: 'Długość, mm', h: 'Wysokość, mm', sd: 'Głębokość pomieszczenia, mm' }[key]);
+      inp.setAttribute('aria-label', { w: T('Szerokość, mm'), lmax: T('Długość, mm'), h: T('Wysokość, mm'), sd: T('Głębokość pomieszczenia, mm') }[key]);
       inp.style.left = (box.left - hb.left + box.width / 2) / ZM() + 'px';
       inp.style.top = (box.top - hb.top + box.height / 2) / ZM() + 'px';
       host.appendChild(inp); inp.focus(); inp.select();

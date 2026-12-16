@@ -2,6 +2,7 @@
    zapytanie api/generate: zdjęcie, kratki, model, e-mail, telefon, życzenia, zgoda), zmieniony tylko układ:
    kroki w tabeli po lewej, zdjęcie z siatką jako główny widok, oczekiwanie i wyniki w tym samym polu. */
 (function () {
+  function T(s) { return (window.CA_T && window.CA_T[s]) || s; }
   const $ = id => document.getElementById(id);
   if (!$("aiview")) return;
   document.querySelectorAll(".bp-wait,.bp-empty").forEach(svg => svg.innerHTML = $("bp").innerHTML);
@@ -19,7 +20,7 @@
   }
   function update() {
     const n = selected.size;
-    $("count").textContent = n ? `Zaznaczono kratek: ${n}` : "Nie zaznaczono miejsca";
+    $("count").textContent = n ? T("Zaznaczono kratek: ") + n : T("Nie zaznaczono miejsca");
     $("s3").classList.toggle("off", !n);
     $("s4").classList.toggle("off", !n);
   }
@@ -41,9 +42,9 @@
     $("tries").textContent = left ? `Wykorzystano ${MAX_TRIES} z ${MAX_TRIES} prób na dobę.` : `Próba ${u + 1} z ${MAX_TRIES} na dobę`;
     $("tries2").textContent = `Wykorzystano ${u} z ${MAX_TRIES} prób na dobę.`;
     $("go").disabled = left;
-    $("go").textContent = left ? "Limit na dziś wykorzystany" : "Pokaż wizualizację";
+    $("go").textContent = left ? T("Limit na dziś wykorzystany") : T("Pokaż wizualizację");
     $("again").hidden = left;
-    if (left) $("err").innerHTML = 'Kolejne próby jutro. Chcesz więcej wariantów od razu? <a href="#kontakt">Napisz do nas</a> - przygotujemy projekt.';
+    if (left) $("err").innerHTML = T('Kolejne próby jutro. Chcesz więcej wariantów od razu? <a href="#kontakt">Napisz do nas</a> - przygotujemy projekt.');
   }
   function clearCells() { selected.clear(); document.querySelectorAll(".cell.on").forEach(c => c.classList.remove("on")); update(); }
   $("clear").onclick = clearCells;
@@ -64,10 +65,10 @@
       $("preview").src = URL.createObjectURL(blob);
       $("stage").hidden = false; $("empty").hidden = true; fitGrid();
       $("s2").classList.remove("off");
-      $("repick").hidden = false; $("s1hint").textContent = "Zdjęcie dodane. Zaznacz miejsce na słupy (krok 2).";
+      $("repick").hidden = false; $("s1hint").textContent = T("Zdjęcie dodane. Zaznacz miejsce na słupy (krok 2).");
       clearCells();
     } catch {
-      alert("Nie udało się otworzyć zdjęcia. Spróbuj zdjęcia w formacie JPG.");
+      alert(T("Nie udało się otworzyć zdjęcia. Spróbuj zdjęcia w formacie JPG."));
     }
     e.target.value = "";
   };
@@ -77,11 +78,11 @@
     const email = $("email").value.trim();
     const err = m => { $("err").textContent = m; };
     if (used() >= MAX_TRIES) return showTries();
-    if (!blob) return err("Dodaj zdjęcie.");
-    if (!selected.size) return err("Zaznacz na zdjęciu miejsce na wiatę.");
+    if (!blob) return err(T("Dodaj zdjęcie."));
+    if (!selected.size) return err(T("Zaznacz na zdjęciu miejsce na wiatę."));
     if (!size) return err("Wybierz model wiaty.");
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err("Sprawdź adres e-mail.");
-    if (!$("consent").checked) return err("Zaznacz zgodę na przetwarzanie danych.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return err(T("Sprawdź adres e-mail."));
+    if (!$("consent").checked) return err(T("Zaznacz zgodę na przetwarzanie danych."));
     err("");
 
     const fd = new FormData();
@@ -97,11 +98,11 @@
     try {
       const r = await fetch("api/generate", {method: "POST", body: fd});
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.detail || "Coś poszło nie tak. Spróbuj ponownie za chwilę.");
+      if (!r.ok) throw new Error(d.detail || T("Coś poszło nie tak. Spróbuj ponownie za chwilę."));
       const box = $("results"); box.innerHTML = "";
       if (!d.images || !d.images.length) {
         const p = document.createElement("p"); p.className = "empty";
-        p.textContent = d.note || "Tym razem AI nie przygotowało wizualizacji. Twoje zgłoszenie dotarło do nas - specjalista przygotuje projekt ręcznie.";
+        p.textContent = d.note || T("Tym razem AI nie przygotowało wizualizacji. Twoje zgłoszenie dotarło do nas - specjalista przygotuje projekt ręcznie.");
         box.appendChild(p);
       }
       (d.images || []).forEach((src, i) => {
@@ -126,7 +127,7 @@
     }
   };
   const TOUCH = matchMedia("(pointer: coarse)").matches;
-  const SAVE_LABEL = TOUCH ? "Zapisz lub udostępnij" : "Pobierz zdjęcie";
+  const SAVE_LABEL = TOUCH ? T("Zapisz lub udostępnij") : T("Pobierz zdjęcie");
   async function saveImage(src, name) {
     try {
       const blob = await (await fetch(src)).blob();

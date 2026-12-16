@@ -1,6 +1,7 @@
 
 /* узкие экраны (телефон): лист рисуется как на 1000 px и целиком уменьшается под ширину экрана - никакой отдельной "телефонной" версии */
 (function () {
+  function T(s) { return (window.CA_T && window.CA_T[s]) || s; }
   var DESIGN = 1000;
   var printing = false;
   function fitZoom() {
@@ -203,7 +204,7 @@
   }
   function build() {
     box = document.createElement('div');
-    box.className = 'lightbox'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Podgląd zdjęcia');
+    box.className = 'lightbox'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', T('Podgląd zdjęcia'));
     box.innerHTML = '<div class="lb-card"><button class="lb-btn lb-close" type="button" aria-label="Zamknij">&#10005;</button>' +
       '<button class="lb-btn lb-prev" type="button" aria-label="Poprzednie">&#8592;</button><button class="lb-btn lb-next" type="button" aria-label="Następne">&#8594;</button>' +
       '<img alt=""><div class="lb-cap"><span></span><span></span></div></div>';
@@ -244,7 +245,7 @@
   function stem(w) { return w.length > 5 ? w.slice(0, w.length - 2) : (w.length > 3 ? w.slice(0, w.length - 1) : w); }
   function plural(n) { return n === 1 ? ' wynik' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? ' wyniki' : ' wyników'); }
   var empty = document.createElement('p'); empty.className = 'plist-empty'; empty.hidden = true;
-  empty.innerHTML = 'Nic nie znaleziono. <button type="button">Pokaż wszystkie porady</button>';
+  empty.innerHTML = T('Nic nie znaleziono. <button type="button">Pokaż wszystkie porady</button>');
   wrap.querySelector('.pcards').after(empty);
   empty.querySelector('button').addEventListener('click', function () { input.value = ''; cat = ''; chips.forEach(function (x) { x.classList.toggle('on', !x.dataset.cat); }); shown = PAGE; apply(); });
   function apply() {

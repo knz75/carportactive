@@ -82,6 +82,11 @@ def sitemap(arts):
                    if 'name="robots" content="noindex' not in open(x, encoding="utf-8").read())  # noindex nie idzie do sitemap
     rows = [f"  <url><loc>{SITE}{u}</loc></url>" for u in BASE_URLS]
     rows += [f"  <url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>" for u, d in extra]
+    # wersje językowe (src/make_jezyki.py): /en/, /de/...
+    for lang in ("en", "de", "uk", "ru", "es", "fr", "it", "tr"):
+        for x in sorted(glob.glob(os.path.join(STATIC, lang, "**", "index.html"), recursive=True)):
+            u = "/" + os.path.relpath(os.path.dirname(x), STATIC).replace(os.sep, "/") + "/"
+            rows.append(f"  <url><loc>{SITE}{u}</loc></url>")
     if arts:
         rows.append(f"  <url><loc>{SITE}/poradnik/</loc><lastmod>{today}</lastmod></url>")
         rows += [f"  <url><loc>{SITE}/poradnik/{a['adres']}/</loc><lastmod>{a['wydano']}</lastmod></url>" for a in arts]
