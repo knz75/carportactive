@@ -192,6 +192,7 @@
 
 /* Просмотр фото на листе: клик по фото открывает карточку с крестиком, стрелками и Esc (а не голый файл) */
 (function () {
+  function T(s) { return (window.CA_T && window.CA_T[s]) || s; }
   var IMG = /\.(jpe?g|png|webp)(\?.*)?$/i;
   var box = null, list = [], idx = 0;
   function items() {
@@ -237,6 +238,7 @@
 
 /* Poradnik: поиск, темы и порции по 20 (все ссылки остаются в HTML для индексации) */
 (function () {
+  function T(s) { return (window.CA_T && window.CA_T[s]) || s; }
   var wrap = document.querySelector('.plist'); if (!wrap) return;
   var root = document, book = !!document.querySelector('.fg-book');
   var items = Array.prototype.slice.call(root.querySelectorAll('.pcards li')), input = root.querySelector('.plist-bar input'), chips = root.querySelectorAll('.chips button');

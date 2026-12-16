@@ -27,7 +27,7 @@ SEKCJE = [
         "Google może przetwarzać dane także poza Europejskim Obszarem Gospodarczym, zgodnie ze swoimi zasadami."]),
     ("Pamięć przeglądarki", [
         "Zapisujemy w niej tylko Twój wybór w sprawie cookies (na 12 miesięcy), licznik wizualizacji (limit dzienny) "
-        "i to, że zamknąłeś powitalną karteczkę. Nie służy to do śledzenia."]),
+        "i to, że zamknąłeś powitalną karteczkę, oraz wybrany język strony. Nie służy to do śledzenia."]),
     ("Jak długo", [
         "Dane przechowujemy tak długo, jak są potrzebne do kontaktu w sprawie zapytania. Możesz w każdej chwili poprosić o ich usunięcie."]),
     ("Twoje prawa", [

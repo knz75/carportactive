@@ -23,7 +23,7 @@ PAGES = ["/", "/wiaty/", "/konfigurator/", "/moduly/",
          "/moduly/przechowalnia-rowerow/", "/moduly/solar-box/", "/moduly/przeslo-zaluzjowe/", "/moduly/zamknieta-wiata/",
          "/dodatki/ca-stand/", "/realizacje/", "/inspiracje/", "/inspiracje/wiata-wspornikowa/",
          "/inspiracje/wiata-ukosne-podpory/", "/zadaszenia/", "/zadaszenia/pinela-carport/", "/montaz/",
-         "/ai/", "/wiata-na-dzialce/"]
+         "/ai/", "/wiata-na-dzialce/", "/polityka-prywatnosci/"]
 
 INLINE = {"a", "strong", "em", "b", "i", "span", "br", "sup", "sub", "small", "code", "abbr", "mark", "s", "u", "wbr"}
 TOKEN = re.compile(r"(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)", re.S | re.I)
@@ -173,7 +173,8 @@ def localize(doc, url, code, locale, d):
                  lambda m: f'href="/{code}{m.group(1)}{m.group(2) or ""}"' if m.group(1) in tr else m.group(0), doc)
     doc = re.sub(r'href="(#[^"]*)"', r'href="\1"', doc)
     # słownik dla skryptów (arkusz.js, ai.js...) - teksty rysowane w przeglądarce
-    js = {k: v for k, v in d.items() if k.startswith("js:")}
+    js = {k: re.sub(r'href="(/[^"#?]*)"', lambda m: f'href="/{code}{m.group(1)}"' if m.group(1) in tr else m.group(0), v)
+          for k, v in d.items() if k.startswith("js:")}
     tag = f'<script>window.CA_LANG="{code}";window.CA_T={json.dumps({k[3:]: v for k, v in js.items()}, ensure_ascii=False)};</script>'
     doc = doc.replace("</head>", tag + "\n</head>", 1)
     doc = doc.replace("<body>", "<body>\n" + switcher(url, code), 1)
@@ -210,7 +211,21 @@ def build():
             out = os.path.join(STATIC, code, url.strip("/"), "index.html")
             os.makedirs(os.path.dirname(out), exist_ok=True)
             open(out, "w", encoding="utf-8").write(localize(src, url, code, locale, d))
+        # słownik dla stron tylko po polsku (Poradnik, miejscowości): menu, przyciski, stopka - tłumaczy zgoda.js
+        shell = {k: v for k, v in d.items() if k.startswith("js:") or len(k) <= 400}
+        os.makedirs(os.path.join(STATIC, "i18n"), exist_ok=True)
+        json.dump(shell, open(os.path.join(STATIC, "i18n", code + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(code, len(d), "fraz")
+    # świeże ?v= na wszystkich stronach (zgoda.js z obsługą języka jest na każdej stronie)
+    skip = {os.path.join(STATIC, c) for c, _, _ in LANGS}
+    for root, dirs, files in os.walk(STATIC):
+        dirs[:] = [x for x in dirs if os.path.join(root, x) not in skip]
+        if "index.html" in files:
+            f = os.path.join(root, "index.html")
+            a = open(f, encoding="utf-8").read()
+            b = fresh(a)
+            if a != b:
+                open(f, "w", encoding="utf-8").write(b)
 
 
 if __name__ == "__main__":
