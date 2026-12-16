@@ -665,6 +665,7 @@ body:has(> .desk) { background: #1d2124 radial-gradient(ellipse 90% 60% at 50% 0
 .book-pages .tile p, .book-pages .model p { font-size: 15px; line-height: 1.5; }
 .book-pages .gallery img { display: inline-block; width: 47.5%; vertical-align: top; margin: 0 1.5% 12px 0; }
 .book-pages .pcards li { display: block; }
+.book-pages .pcards li[hidden] { display: none; }
 .book-pages .solution { display: flex; gap: 14px; align-items: flex-start; }
 .book-pages .solution img { width: 120px; height: auto; flex: none; min-height: 0; }
 .book-pages .solution-text { flex: 1; min-width: 0; }
