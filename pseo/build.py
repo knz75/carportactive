@@ -85,6 +85,7 @@ def sitemap(arts):
     # wersje językowe (src/make_jezyki.py): /en/, /de/...
     for lang in ("en", "de", "uk", "ru", "es", "fr", "it", "tr"):
         for x in sorted(glob.glob(os.path.join(STATIC, lang, "**", "index.html"), recursive=True)):
+            if 'noindex' in open(x, encoding='utf-8').read(): continue
             u = "/" + os.path.relpath(os.path.dirname(x), STATIC).replace(os.sep, "/") + "/"
             rows.append(f"  <url><loc>{SITE}{u}</loc></url>")
     if arts:
